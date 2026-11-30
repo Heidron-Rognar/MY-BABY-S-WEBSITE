@@ -12,6 +12,8 @@ export const MAX_THUMB_BYTES = 150_000;
 // Bump this when the default content types change: existing sites get the new list once.
 export const CONTENT_TYPES_VERSION = 2;
 
+export const POSTED_CONTROLS = ["button", "checkbox"];
+
 export const DEFAULT_SETTINGS = {
   app_name: "Caption Studio",
   brand_icon: { mode: "theme" },
@@ -23,6 +25,7 @@ export const DEFAULT_SETTINGS = {
   digest_hour: 8, // daily "today's posts" message at 8 AM local time; -1 = off
   digest_when_empty: false,
   nudge_unposted: true, // "did you post it?" 2h after the time if not marked posted
+  posted_control: "button", // how cards are marked posted: "button" (✓ Posted) or "checkbox"
   timezone: "Asia/Manila",
   telegram_chat_id: "",
   bot_username: "",
@@ -73,6 +76,7 @@ export function normalizeSettings(raw = {}) {
   }
   if (raw.digest_when_empty !== undefined) s.digest_when_empty = Boolean(raw.digest_when_empty);
   if (raw.nudge_unposted !== undefined) s.nudge_unposted = Boolean(raw.nudge_unposted);
+  if (raw.posted_control !== undefined) s.posted_control = POSTED_CONTROLS.includes(raw.posted_control) ? raw.posted_control : DEFAULT_SETTINGS.posted_control;
   if (raw.timezone !== undefined) s.timezone = isValidTimeZone(raw.timezone) ? raw.timezone : DEFAULT_SETTINGS.timezone;
   if (raw.telegram_chat_id !== undefined) {
     const id = str(raw.telegram_chat_id, 32);

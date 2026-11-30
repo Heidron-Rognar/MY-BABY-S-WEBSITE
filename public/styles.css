@@ -980,15 +980,6 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 /* ================================================================== */
 .posted-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
 .posted-bar .spacer, .bulk-bar .spacer { flex: 1; }
-.card-check {
-  flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid color-mix(in srgb, var(--muted) 70%, transparent);
-  background: var(--surface); cursor: pointer; padding: 0; display: grid; place-items: center; margin-right: 2px;
-}
-.card-check:hover { border-color: var(--accent); }
-.card-check[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
-.card-check[aria-checked="true"]::after {
-  content: ""; width: 10px; height: 6px; border: solid #fff; border-width: 0 0 2.5px 2.5px; transform: translate(0, -1px) rotate(-45deg);
-}
 .card.selected { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
 .bulk-bar {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 30;
@@ -1006,14 +997,8 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 }
 
 /* theme touches */
-[data-theme="cyber"] .card-check { border-radius: 0; background: transparent; border-color: var(--muted); }
-[data-theme="cyber"] .card-check[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
-[data-theme="cyber"] .card-check[aria-checked="true"]::after { border-color: #111; }
 [data-theme="cyber"] .card.selected { box-shadow: none; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
 [data-theme="cyber"] .bulk-bar { border-radius: 0; background: #0f1012; border-color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
-[data-theme="matcha"] .card-check { border-radius: 4px; background: #fffdf6; }
-[data-theme="matcha"] .card-check[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
-[data-theme="matcha"] .card-check[aria-checked="true"]::after { border-color: #fbf8ef; }
 [data-theme="matcha"] .card.selected { box-shadow: 0 0 0 2px var(--accent), 0 3px 0 -1px var(--surface), 0 3px 0 0 var(--line), 0 6px 0 -1px var(--surface), 0 6px 0 0 var(--line); }
 [data-theme="matcha"] .bulk-bar { border-radius: 10px; font-style: italic; }
 
@@ -1078,3 +1063,103 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 :is(.topbar .brand, .brand-icon-controls) .brand-mark[data-icon-mode]::before,
 :is(.topbar .brand, .brand-icon-controls) .brand-mark[data-icon-mode]::after { content: none; }
 :is(.topbar .brand, .brand-icon-controls) .brand-mark[data-icon-mode="image"] img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* ================================================================== */
+/* Delete buttons, checkbox-style "mark as posted", Undo toasts         */
+/* ================================================================== */
+.mini-btn.danger { color: var(--danger); }
+.mini-btn.danger:hover { background: color-mix(in srgb, var(--danger) 10%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.mini-btn svg { fill: currentColor; }
+
+.card.checking-off { opacity: 0.6; transition: opacity 0.3s ease; }
+.card.checking-off .card-caption, .card.checking-off .card-title { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+
+.toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 12px; justify-content: center; }
+.toast-action {
+  border: 0; background: transparent; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer; padding: 2px 4px; border-radius: 6px;
+}
+.toast-action:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+
+/* Settings → choose Posted button or checkbox */
+.posted-control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 6px 0 8px; }
+.posted-control-card {
+  display: grid; gap: 6px; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line);
+  background: var(--surface); color: var(--text); cursor: pointer; font: inherit;
+}
+.posted-control-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.posted-control-card[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.posted-control-card b { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.posted-control-card[aria-checked="true"] b::after { content: "✓"; color: var(--accent); margin-left: auto; }
+.posted-control-card small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.pc-preview { display: flex; align-items: center; gap: 8px; min-height: 30px; pointer-events: none; }
+.pc-preview .card-check { cursor: default; }
+[data-theme="cyber"] .posted-control-card { border-radius: 0; background: transparent; }
+[data-theme="bookish"] .posted-control-card { border-radius: 3px; }
+[data-theme="matcha"] .posted-control-card { border-radius: 8px; background: var(--surface); }
+
+/* ================================================================== */
+/* Themed checkboxes (Posted-view selection + "mark as posted")         */
+/* Every theme gets a hand-drawn, inked box with a pen tick that draws   */
+/* itself in; Cyber gets a notched neon HUD box instead.                 */
+/* ================================================================== */
+.card-check {
+  --check-ink: color-mix(in srgb, var(--text) 55%, transparent); /* the box outline */
+  --check-tick: var(--accent);                                    /* the pen tick */
+  --check-paper: var(--surface);
+  flex: none; width: 28px; height: 28px; margin: -3px 0 -3px -3px; padding: 0; border: 0; border-radius: 6px;
+  background: transparent; cursor: pointer; display: grid; place-items: center; color: var(--check-ink);
+}
+.card-check:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 1px; }
+.check-art { width: 28px; height: 28px; overflow: visible; display: block; }
+.check-art .cy { display: none; }
+
+/* hand-drawn (default for every non-Cyber theme) */
+.hd-frame { fill: var(--check-paper); stroke: var(--check-ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s ease, fill 0.2s ease; }
+.hd-tick {
+  fill: none; stroke: var(--check-tick); stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.32s cubic-bezier(.6, .05, .4, 1), opacity 0.2s ease;
+}
+.card-check:hover .hd-frame { stroke: var(--check-tick); }
+/* a faint pencil tick previews what tapping does */
+.post-check:hover .hd-tick, .post-check:focus-visible .hd-tick { stroke-dashoffset: 0; opacity: 0.28; }
+.card-check[aria-checked="true"] .hd-frame { stroke: var(--check-tick); fill: color-mix(in srgb, var(--check-tick) 9%, var(--check-paper)); }
+.card-check[aria-checked="true"] .hd-tick { stroke-dashoffset: 0; opacity: 1; }
+.card-check[aria-checked="true"] .check-art { animation: hd-wiggle 0.36s ease; }
+@keyframes hd-wiggle { 35% { transform: rotate(-6deg) scale(1.08); } 70% { transform: rotate(3deg); } }
+
+/* per-theme ink & pen colors */
+[data-theme="matcha"] .card-check { --check-ink: color-mix(in srgb, var(--ink) 70%, transparent); --check-paper: #fffdf6; }
+[data-theme="bookish"] .card-check { --check-ink: color-mix(in srgb, var(--text) 70%, transparent); --check-paper: color-mix(in srgb, var(--surface) 80%, #fffaf0); } /* quill & burgundy ink */
+[data-theme="christmas"] .card-check { --check-ink: color-mix(in srgb, var(--ok) 75%, transparent); } /* evergreen box, cranberry tick */
+[data-theme="beach"] .card-check { --check-ink: color-mix(in srgb, var(--text) 50%, transparent); } /* sea-glass teal tick */
+
+/* Cyber: notched HUD box, neon fill + glitch on check */
+[data-theme="cyber"] .card-check { border-radius: 0; --check-tick: var(--accent); }
+[data-theme="cyber"] .check-art .hd { display: none; }
+[data-theme="cyber"] .check-art .cy { display: inline; }
+.cy-frame { fill: transparent; stroke: var(--muted); stroke-width: 1.4; stroke-linejoin: miter; transition: stroke 0.15s ease, fill 0.15s ease; }
+.cy-corners { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: square; opacity: 0; transition: opacity 0.15s ease; }
+.cy-tick { fill: none; stroke: #111; stroke-width: 2.6; stroke-linecap: square; stroke-linejoin: miter; opacity: 0; }
+.cy-scan { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0; }
+[data-theme="cyber"] .card-check:hover .cy-frame { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 12%, transparent); }
+[data-theme="cyber"] .card-check:hover .cy-corners { opacity: 1; }
+[data-theme="cyber"] .post-check:hover .cy-tick { opacity: 0.55; stroke: var(--accent); }
+[data-theme="cyber"] .card-check[aria-checked="true"] .cy-frame { stroke: var(--accent); fill: var(--accent); }
+[data-theme="cyber"] .card-check[aria-checked="true"] .cy-tick { opacity: 1; stroke: #111; }
+[data-theme="cyber"] .card-check[aria-checked="true"] .cy-corners { opacity: 1; }
+[data-theme="cyber"] .card-check[aria-checked="true"] .check-art { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 70%, transparent)); animation: cy-glitch 0.32s steps(2, end); }
+[data-theme="cyber"] .card-check[aria-checked="true"] .cy-scan { animation: cy-scan 0.4s ease-out; }
+@keyframes cy-glitch {
+  0% { transform: translate(0); opacity: 0.4; }
+  25% { transform: translate(-2px, 1px); clip-path: inset(0 0 55% 0); }
+  50% { transform: translate(2px, -1px); clip-path: inset(45% 0 0 0); opacity: 1; }
+  75% { transform: translate(-1px, 0); clip-path: none; }
+  100% { transform: translate(0); }
+}
+@keyframes cy-scan { 0% { opacity: 1; transform: translateY(-9px); } 100% { opacity: 0; transform: translateY(11px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hd-tick { transition: none; }
+  .card-check[aria-checked="true"] .check-art, [data-theme="cyber"] .card-check[aria-checked="true"] .cy-scan { animation: none; }
+}
