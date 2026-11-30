@@ -495,6 +495,20 @@ $("#search").addEventListener("input", (e) => {
 const ICON_COPY = `<svg viewBox="0 0 24 24"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8V3Zm-3 4h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v10h10V9H5Z"/></svg>`;
 const ICON_CHECK = `<svg viewBox="0 0 24 24"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>`;
 
+/* Checkbox artwork: a hand-drawn ink box + pen tick for most themes, and a notched neon HUD box for Cyber (CSS picks one). */
+const CHECK_ART = `<svg class="check-art" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+  <g class="hd">
+    <path class="hd-frame" d="M5.4 6.7C9.6 5.1 16.7 6.2 22.5 5.2c1 5.3-.4 11.7.7 17.2-6.3.9-11.8-.5-17.5.7-.9-5.9.5-11.5-.7-17.2l2 1.3"/>
+    <path class="hd-tick" pathLength="1" d="M8.7 14.4c1.4 1 2.7 2.8 3.7 5 2.3-5.6 6.3-11 13-16.2"/>
+  </g>
+  <g class="cy">
+    <path class="cy-frame" d="M8 4h16v15l-5 5H4V8z"/>
+    <path class="cy-corners" d="M1.5 6V1.5H6M26.5 22v4.5H22"/>
+    <path class="cy-scan" d="M5 14h18"/>
+    <path class="cy-tick" d="M8.5 14.5l3.6 3.6 7.4-8.2"/>
+  </g>
+</svg>`;
+
 /** "button" = the ✓ Posted pill on each card, "checkbox" = a tick box on each card (chosen in Settings). */
 const postedControl = () => (state.settings?.posted_control === "checkbox" ? "checkbox" : "button");
 
@@ -512,9 +526,9 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
       <div class="card-top">
         ${
           selectable
-            ? `<button type="button" class="card-check" data-act="select" role="checkbox" aria-checked="${state.selected.has(p.id)}" aria-label="Select this post"></button>`
+            ? `<button type="button" class="card-check" data-act="select" role="checkbox" aria-checked="${state.selected.has(p.id)}" aria-label="Select this post">${CHECK_ART}</button>`
             : postCheck
-              ? `<button type="button" class="card-check post-check" data-act="posted" role="checkbox" aria-checked="false" aria-label="Mark as posted" title="Mark as posted"></button>`
+              ? `<button type="button" class="card-check post-check" data-act="posted" role="checkbox" aria-checked="false" aria-label="Mark as posted" title="Mark as posted">${CHECK_ART}</button>`
               : ""
         }
         ${when ? `<span class="card-time">${esc(when)}</span>` : ""}
@@ -1969,7 +1983,7 @@ async function renderSettings(view) {
           <b>“Posted” button</b><small>Tap the ✓ Posted pill at the bottom of a card.</small>
         </button>
         <button type="button" class="posted-control-card" role="radio" data-posted-control="checkbox" aria-checked="${postedControl() === "checkbox"}">
-          <span class="pc-preview" aria-hidden="true"><span class="card-check"></span><span class="card-check" aria-checked="true"></span></span>
+          <span class="pc-preview" aria-hidden="true"><span class="card-check post-check">${CHECK_ART}</span><span class="card-check post-check" aria-checked="true">${CHECK_ART}</span></span>
           <b>Checkbox</b><small>Tick the box at the top-left of a card, like a to-do list.</small>
         </button>
       </div>

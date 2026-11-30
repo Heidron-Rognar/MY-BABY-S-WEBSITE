@@ -98,7 +98,7 @@
 [data-theme="bookish"] .card-title { font-size: 22px; margin-top: 9px; }
 [data-theme="bookish"] .card-caption { line-height: 1.7; }
 [data-theme="bookish"] .card-thumb { border-radius: 1px; border: 3px solid #fff; box-shadow: 0 1px 4px #382e2826; }
-[data-theme="bookish"] :is(.badge, .status, .mini-btn, .card-check) { border-radius: 2px; }
+[data-theme="bookish"] :is(.badge, .status, .mini-btn) { border-radius: 2px; }
 [data-theme="bookish"] .status { font-size: 10px; letter-spacing: 0.1em; font-weight: 600; }
 [data-theme="bookish"] .status-idea { background: #eae1e9; color: #72536e; }
 [data-theme="bookish"] .empty-state h3 { font-size: 28px; font-style: italic; }
