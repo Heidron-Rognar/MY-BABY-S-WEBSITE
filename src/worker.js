@@ -207,6 +207,23 @@ async function signedImageUrl(env, origin, id) {
 
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 
+/** Delete posts with their images and sent-reminder history. Returns how many posts were removed. */
+async function deletePosts(env, ids) {
+  const stmts = [];
+  // D1 allows max 100 bound values per statement, so go in chunks.
+  for (let i = 0; i < ids.length; i += 90) {
+    const chunk = ids.slice(i, i + 90);
+    const marks = chunk.map(() => "?").join(",");
+    stmts.push(
+      env.DB.prepare(`DELETE FROM posts WHERE id IN (${marks})`).bind(...chunk),
+      env.DB.prepare(`DELETE FROM reminders_sent WHERE post_id IN (${marks})`).bind(...chunk),
+      env.DB.prepare(`DELETE FROM images WHERE post_id IN (${marks})`).bind(...chunk)
+    );
+  }
+  const results = await env.DB.batch(stmts);
+  return results.filter((_, i) => i % 3 === 0).reduce((n, r) => n + (r.meta?.changes ?? 0), 0);
+}
+
 async function setPostStatus(env, id, status) {
   const now = new Date().toISOString();
   await env.DB.prepare(
@@ -823,6 +840,15 @@ async function handleApi(request, env, url) {
     return json({ ok: true, updated });
   }
 
+  // Permanently delete captions (and their photos + reminder history): { ids: [1,2,3] }.
+  if (path === "/api/posts/delete" && method === "POST") {
+    const body = (await readJson(request)) || {};
+    const ids = [...new Set((Array.isArray(body.ids) ? body.ids : []).map(Number).filter((n) => Number.isInteger(n) && n > 0))];
+    if (!ids.length) return error("Pick at least one caption");
+    if (ids.length > 1000) return error("Too many captions at once");
+    return json({ ok: true, deleted: await deletePosts(env, ids) });
+  }
+
   // Calendar moves only change the schedule. Protect against stale tabs and posted history.
   const moveMatch = path.match(/^\/api\/posts\/(\d+)\/reschedule$/);
   if (moveMatch && method === "POST") {
@@ -883,11 +909,7 @@ async function handleApi(request, env, url) {
     }
 
     if (method === "DELETE") {
-      await env.DB.batch([
-        env.DB.prepare("DELETE FROM posts WHERE id = ?").bind(id),
-        env.DB.prepare("DELETE FROM reminders_sent WHERE post_id = ?").bind(id),
-        env.DB.prepare("DELETE FROM images WHERE post_id = ?").bind(id),
-      ]);
+      await deletePosts(env, [id]);
       return json({ ok: true });
     }
   }
@@ -1020,6 +1042,7 @@ async function handleApi(request, env, url) {
       "digest_hour",
       "digest_when_empty",
       "nudge_unposted",
+      "posted_control",
       "timezone",
       "telegram_chat_id",
     ];

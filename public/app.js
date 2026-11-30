@@ -257,12 +257,25 @@ function typeColor(type) {
   return pal[h % pal.length];
 }
 
-function toast(msg, kind = "") {
+function toast(msg, kind = "", action = null) {
   const el = document.createElement("div");
   el.className = `toast ${kind}`;
   el.textContent = msg;
+  if (action) {
+    // An action toast (e.g. "Undo") stays a little longer and can be tapped.
+    el.classList.add("has-action");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toast-action";
+    btn.textContent = action.label;
+    btn.addEventListener("click", () => {
+      el.remove();
+      action.run();
+    }, { once: true });
+    el.append(" ", btn);
+  }
   $("#toasts").append(el);
-  setTimeout(() => el.remove(), 2600);
+  setTimeout(() => el.remove(), action ? 5000 : 2600);
 }
 
 async function copyText(text) {
@@ -481,6 +494,10 @@ $("#search").addEventListener("input", (e) => {
 
 const ICON_COPY = `<svg viewBox="0 0 24 24"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8V3Zm-3 4h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v10h10V9H5Z"/></svg>`;
 const ICON_CHECK = `<svg viewBox="0 0 24 24"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>`;
+const ICON_TRASH = `<svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg>`;
+
+/** "button" = the ✓ Posted pill on each card, "checkbox" = a tick box on each card (chosen in Settings). */
+const postedControl = () => (state.settings?.posted_control === "checkbox" ? "checkbox" : "button");
 
 function cardHTML(p, { showDate = false, selectable = false } = {}) {
   const color = typeColor(p.content_type);
@@ -488,6 +505,7 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
   const when = d ? (showDate ? `${fmtDate(d)} · ${fmtTime(d)}` : fmtTime(d)) : "";
   const overdue = d && d < new Date() && p.status !== "posted";
   const caption = p.caption.trim();
+  const postCheck = !selectable && p.status !== "posted" && postedControl() === "checkbox";
   return `
   <article class="card${selectable && state.selected.has(p.id) ? " selected" : ""}" tabindex="0" data-id="${p.id}" style="--type-color:${color}">
     <div class="card-bar"></div>
@@ -496,7 +514,9 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
         ${
           selectable
             ? `<button type="button" class="card-check" data-act="select" role="checkbox" aria-checked="${state.selected.has(p.id)}" aria-label="Select this post"></button>`
-            : ""
+            : postCheck
+              ? `<button type="button" class="card-check post-check" data-act="posted" role="checkbox" aria-checked="false" aria-label="Mark as posted" title="Mark as posted"></button>`
+              : ""
         }
         ${when ? `<span class="card-time">${esc(when)}</span>` : ""}
         ${d && p.status !== "posted" ? `<span class="muted small" ${overdue ? 'style="color:var(--danger)"' : ""}>${esc(relativeFromNow(d))}</span>` : ""}
@@ -521,7 +541,8 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
         ${(p.platforms || []).map((x) => `<span class="badge">${esc(x)}</span>`).join("")}
         <span class="spacer"></span>
         ${caption ? `<button class="mini-btn" data-act="copy" title="Copy caption">${ICON_COPY}Copy</button>` : ""}
-        ${p.status !== "posted" ? `<button class="mini-btn ok" data-act="posted" title="Mark as posted">${ICON_CHECK}Posted</button>` : ""}
+        ${p.status !== "posted" && !postCheck ? `<button class="mini-btn ok" data-act="posted" title="Mark as posted">${ICON_CHECK}Posted</button>` : ""}
+        <button class="mini-btn danger icon-only" data-act="delete-post" title="Delete caption" aria-label="Delete caption">${ICON_TRASH}</button>
       </div>
     </div>
   </article>`;
@@ -634,8 +655,8 @@ function renderPosted(view) {
   } else {
     body = `<p class="muted small" style="margin:0 4px 10px">${
       archivedTab
-        ? "Archived posts are hidden from Posted and the calendar. Tick some to restore them."
-        : "Tick posts to archive just those, or use “Archive all”. Archived posts are kept, not deleted."
+        ? "Archived posts are hidden from Posted and the calendar. Tick some to restore or permanently delete them."
+        : "Tick posts to archive or delete just those, or use “Archive all”. Archived posts are kept; deleted ones are gone for good."
     }</p>
     <div class="cards">${posts.map((p) => cardHTML(p, { showDate: true, selectable: true })).join("")}</div>`;
   }
@@ -662,6 +683,7 @@ function updateSelectionUI() {
     ${n < total ? `<button type="button" class="link-btn" data-act="select-all">Select all ${total}</button>` : ""}
     <span class="spacer"></span>
     <button type="button" class="btn btn-ghost btn-sm" data-act="clear-selection">Cancel</button>
+    <button type="button" class="btn btn-danger-ghost btn-sm" data-act="delete-selected">🗑️ Delete ${n}</button>
     <button type="button" class="btn btn-primary btn-sm" data-act="${archivedTab ? "unarchive-selected" : "archive-selected"}">${
       archivedTab ? "↩︎ Restore" : "🗄️ Archive"
     } ${n}</button>`;
@@ -676,6 +698,31 @@ async function setArchived(body, msg) {
     toast(msg(r.updated));
   } catch (err) {
     toast(err.message, "error");
+  }
+}
+
+/** Permanently delete captions (after confirming). Returns true when something was deleted. */
+async function deleteCaptions(ids) {
+  if (!ids.length) return false;
+  const posts = ids.map((id) => state.posts.find((p) => p.id === id)).filter(Boolean);
+  const photos = posts.reduce((n, p) => n + (p.images?.length || 0), 0);
+  const what = ids.length === 1 ? "this caption" : `these ${ids.length} captions`;
+  const extra = photos ? `\n${ids.length === 1 ? "Its" : "Their"} ${photos} attached photo${photos === 1 ? "" : "s"} will be deleted too.` : "";
+  const tip = posts.some((p) => p.status === "posted" && !p.archived_at) ? "\n\nTip: Archive hides posts without deleting them." : "";
+  if (!confirm(`Permanently delete ${what}?${extra}\n\nThis can't be undone.${tip}`)) return false;
+  try {
+    if (ids.length === 1) await api(`/api/posts/${ids[0]}`, { method: "DELETE" });
+    else await api("/api/posts/delete", { method: "POST", body: { ids } });
+    const gone = new Set(ids);
+    state.posts = state.posts.filter((p) => !gone.has(p.id));
+    for (const id of ids) state.selected.delete(id);
+    updateCounts();
+    render();
+    toast(ids.length === 1 ? "Caption deleted" : `Deleted ${ids.length} captions`);
+    return true;
+  } catch (err) {
+    toast(err.message, "error");
+    return false;
   }
 }
 
@@ -710,6 +757,11 @@ async function handlePostedAction(act) {
   }
   if (a === "unarchive-selected") {
     await setArchived({ archived: false, ids: [...state.selected] }, (n) => `Restored ${plural(n)} to Posted`);
+    return true;
+  }
+  if (a === "delete-selected") {
+    const ids = [...state.selected];
+    await deleteCaptions(ids);
     return true;
   }
   if (a === "archive-all") {
@@ -901,6 +953,7 @@ $("#view").addEventListener("click", async (e) => {
     if (await handlePostedAction(act)) return;
     if (act.dataset.act === "copy" && post) return copyText(post.caption);
     if (act.dataset.act === "posted" && post) return markPosted(post, act);
+    if (act.dataset.act === "delete-post" && post) return deleteCaptions([post.id]);
     if (act.dataset.act === "new") return openEditor(null);
     if (act.dataset.act === "new-on-day") return openEditor(null, { day: act.dataset.day });
   }
@@ -1009,13 +1062,41 @@ function confettiFrom(el) {
   confetti(r.left + r.width / 2, r.top + r.height / 2);
 }
 
+const markingPosted = new Set();
 async function markPosted(post, fromEl) {
+  if (markingPosted.has(post.id)) return;
+  markingPosted.add(post.id);
+  const previous = post.status;
+  const isCheck = fromEl?.classList.contains("post-check");
+  if (isCheck) {
+    // Show the tick immediately so the checkbox feels responsive.
+    fromEl.setAttribute("aria-checked", "true");
+    fromEl.closest(".card")?.classList.add("checking-off");
+  }
   try {
     const { post: updated } = await api(`/api/posts/${post.id}`, { method: "PATCH", body: { status: "posted" } });
     confettiFrom(fromEl);
     upsertLocal(updated);
+    if (isCheck) await new Promise((r) => setTimeout(r, 350)); // let the tick show before the card moves to Posted
     render();
-    toast("Marked as posted 🎉");
+    toast("Marked as posted 🎉", "", { label: "Undo", run: () => undoPosted(updated.id, previous) });
+  } catch (err) {
+    if (isCheck) {
+      fromEl.setAttribute("aria-checked", "false");
+      fromEl.closest(".card")?.classList.remove("checking-off");
+    }
+    toast(err.message, "error");
+  } finally {
+    markingPosted.delete(post.id);
+  }
+}
+
+async function undoPosted(id, status) {
+  try {
+    const { post: restored } = await api(`/api/posts/${id}`, { method: "PATCH", body: { status: status === "posted" ? "ready" : status } });
+    upsertLocal(restored);
+    render();
+    toast("Moved back — not posted");
   } catch (err) {
     toast(err.message, "error");
   }
@@ -1881,6 +1962,22 @@ async function renderSettings(view) {
     </section>
 
     <section class="panel">
+      <h2>✅ Marking captions as posted</h2>
+      <p class="muted">Choose what each caption card shows for marking it as posted. Syncs across your devices.</p>
+      <div class="posted-control-grid" id="posted-control" role="radiogroup" aria-label="How to mark captions as posted">
+        <button type="button" class="posted-control-card" role="radio" data-posted-control="button" aria-checked="${postedControl() === "button"}">
+          <span class="pc-preview" aria-hidden="true"><span class="mini-btn ok">${ICON_CHECK}Posted</span></span>
+          <b>“Posted” button</b><small>Tap the ✓ Posted pill at the bottom of a card.</small>
+        </button>
+        <button type="button" class="posted-control-card" role="radio" data-posted-control="checkbox" aria-checked="${postedControl() === "checkbox"}">
+          <span class="pc-preview" aria-hidden="true"><span class="card-check"></span><span class="card-check" aria-checked="true"></span></span>
+          <b>Checkbox</b><small>Tick the box at the top-left of a card, like a to-do list.</small>
+        </button>
+      </div>
+      <p class="muted small">Either way you can undo right after, and delete any caption with the 🗑️ button on its card.</p>
+    </section>
+
+    <section class="panel">
       <h2>⏰ When should I remind you?</h2>
       <div class="check-grid" id="offsets">
         ${REMINDER_CHOICES.map(
@@ -2111,6 +2208,13 @@ function bindSettings() {
     saveSettings({ timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }).then(() => render())
   );
   $("#nudge").addEventListener("change", (e) => saveSettings({ nudge_unposted: e.target.checked }));
+  $("#posted-control").addEventListener("click", async (e) => {
+    const card = e.target.closest("[data-posted-control]");
+    if (!card || card.dataset.postedControl === postedControl()) return;
+    const choice = card.dataset.postedControl;
+    const ok = await saveSettings({ posted_control: choice }, choice === "checkbox" ? "Cards now show a checkbox ☑️" : "Cards now show the Posted button");
+    if (ok) $$("#posted-control [data-posted-control]").forEach((c) => c.setAttribute("aria-checked", String(c.dataset.postedControl === postedControl())));
+  });
   $("#digest-empty").addEventListener("change", (e) => saveSettings({ digest_when_empty: e.target.checked }));
   $("#app-name").addEventListener("change", (e) => saveSettings({ app_name: e.target.value }));
   initBrandIconControls({ setting: state.settings.brand_icon, save: (brand_icon) => saveSettings({ brand_icon }, "Title icon saved") });

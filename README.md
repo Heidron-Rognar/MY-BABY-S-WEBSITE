@@ -10,6 +10,8 @@ One place for all your social media captions: no more Google Docs, random notes,
 - **Schedule them** with a date and time, a **content type** (Showcase, Relatable, Trend, Motivational, Feedbacks, Educational, Personal/Brand, Mini Quiz; editable in Settings), and **platforms**.
 - **Attach photos** (up to 10 per post). Paste, drag & drop or pick from your gallery. They're resized in your browser to max 2048 px so they fit the free database, and sent to you on Telegram at posting time. Videos aren't supported (too big for free storage), so paste a Drive link in the notes instead.
 - **See everything**: an Upcoming list, a month **Calendar**, **Ideas & drafts** (captions with no date yet), and a **Posted** archive you can search and reuse.
+- **Mark as posted your way**: **Settings → Marking captions as posted** lets you pick the **✓ Posted** button or a **checkbox** on each card (synced across devices). Either way, an **Undo** appears right after.
+- **Delete captions**: every card has a 🗑️ button, and in **Posted**/**Archived** you can tick several and press **Delete**. Deleting is permanent (photos included); **Archive** hides posted captions without deleting them. Deleted posted captions no longer count toward the Posted counter.
 - **Get Telegram reminders**:
   - before each post (default: 1 day before, 1 hour before, and at posting time)
   - **custom times** like 45 minutes or 2 hours before, either for all posts (Settings) or for a single post (in the editor, choose Reminders → Custom)
