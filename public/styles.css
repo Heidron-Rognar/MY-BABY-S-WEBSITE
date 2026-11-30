@@ -1084,8 +1084,6 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 /* ================================================================== */
 .mini-btn.danger { color: var(--danger); }
 .mini-btn.danger:hover { background: color-mix(in srgb, var(--danger) 10%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
-.mini-btn.icon-only { padding: 4px 7px; }
-.mini-btn.icon-only svg { width: 15px; height: 15px; }
 .mini-btn svg { fill: currentColor; }
 
 /* Ticking the checkbox marks a caption posted; a faint tick on hover hints at that. */

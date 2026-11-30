@@ -494,7 +494,6 @@ $("#search").addEventListener("input", (e) => {
 
 const ICON_COPY = `<svg viewBox="0 0 24 24"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8V3Zm-3 4h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v10h10V9H5Z"/></svg>`;
 const ICON_CHECK = `<svg viewBox="0 0 24 24"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>`;
-const ICON_TRASH = `<svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg>`;
 
 /** "button" = the ✓ Posted pill on each card, "checkbox" = a tick box on each card (chosen in Settings). */
 const postedControl = () => (state.settings?.posted_control === "checkbox" ? "checkbox" : "button");
@@ -542,7 +541,7 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
         <span class="spacer"></span>
         ${caption ? `<button class="mini-btn" data-act="copy" title="Copy caption">${ICON_COPY}Copy</button>` : ""}
         ${p.status !== "posted" && !postCheck ? `<button class="mini-btn ok" data-act="posted" title="Mark as posted">${ICON_CHECK}Posted</button>` : ""}
-        <button class="mini-btn danger icon-only" data-act="delete-post" title="Delete caption" aria-label="Delete caption">${ICON_TRASH}</button>
+        <button class="mini-btn danger" data-act="delete-post" title="Delete caption">Delete</button>
       </div>
     </div>
   </article>`;
@@ -683,7 +682,7 @@ function updateSelectionUI() {
     ${n < total ? `<button type="button" class="link-btn" data-act="select-all">Select all ${total}</button>` : ""}
     <span class="spacer"></span>
     <button type="button" class="btn btn-ghost btn-sm" data-act="clear-selection">Cancel</button>
-    <button type="button" class="btn btn-danger-ghost btn-sm" data-act="delete-selected">🗑️ Delete ${n}</button>
+    <button type="button" class="btn btn-danger-ghost btn-sm" data-act="delete-selected">Delete ${n}</button>
     <button type="button" class="btn btn-primary btn-sm" data-act="${archivedTab ? "unarchive-selected" : "archive-selected"}">${
       archivedTab ? "↩︎ Restore" : "🗄️ Archive"
     } ${n}</button>`;
@@ -1974,7 +1973,7 @@ async function renderSettings(view) {
           <b>Checkbox</b><small>Tick the box at the top-left of a card, like a to-do list.</small>
         </button>
       </div>
-      <p class="muted small">Either way you can undo right after, and delete any caption with the 🗑️ button on its card.</p>
+      <p class="muted small">Either way you can undo right after, and delete any caption with the Delete button on its card.</p>
     </section>
 
     <section class="panel">
