@@ -19,6 +19,12 @@ import {
   validateStampPlacement,
   validateStampPreferences,
   DEFAULT_STAMP_PLACEMENT,
+  BOUQUET_STAMP_ID,
+  BOUQUET_STAMP_MESSAGE,
+  BOUQUET_UNLOCK_KEY,
+  BOUQUET_GIFT_SEEN_KEY,
+  BOUQUET_STAMP_STYLE,
+  isBouquetStampUnlocked,
 } from "../public/stamp-catalog.js";
 import { stampSvg, stampImageUrl } from "../public/stamp-art.js";
 import { tubbyCatSvg } from "../public/rare-stamp-art.js";
@@ -65,6 +71,25 @@ test("rare artwork shows couple selfie, dog, boy scout, house with balloons, and
   assert.equal(RARE_STAMP_DATE_LABEL, "22 NOV 2026");
 });
 
+test("the exact one-time bouquet note accompanies a one-of-a-kind flower stamp", () => {
+  assert.equal(BOUQUET_GIFT_SEEN_KEY, "cs-bouquet-gift-seen");
+  assert.equal(BOUQUET_STAMP_MESSAGE, "Just because. I love you so much, creating this from office since i miss you too much!");
+  assert.equal(BOUQUET_STAMP_STYLE.id, BOUQUET_STAMP_ID);
+  assert.equal(BOUQUET_STAMP_STYLE.kind, "bouquet");
+  assert.equal(BOUQUET_STAMP_STYLE.rarity, "one-of-a-kind");
+  assert.equal(validateStampPlacement({ ...DEFAULT_STAMP_PLACEMENT, style: BOUQUET_STAMP_ID }).style, BOUQUET_STAMP_ID);
+  assert.equal(validateStampPreferences({ enabled: true, style: BOUQUET_STAMP_ID }).style, BOUQUET_STAMP_ID);
+  const svg = stampSvg(BOUQUET_STAMP_ID);
+  assert.match(svg, /^<svg xmlns=/);
+  assert.match(svg, /JUST BECAUSE/);
+  assert.match(svg, /A BOUQUET FOR YOU/);
+  assert.match(svg, /ONE OF A KIND · RARE/);
+  assert.match(svg, /<ellipse cx="0" cy="-/);
+  assert.doesNotMatch(svg, /undefined|NaN|<script|<foreignObject|<image|https?:\/\/(?!www\.w3\.org\/2000\/svg)/);
+  assert.ok(svg.length < 12000);
+  assert.equal(stampSvg(BOUQUET_STAMP_ID, "2026-11-12"), svg);
+});
+
 test("posted count includes archived history and only counts posted status", () => {
   assert.equal(postedCaptionCount([]), 0);
   assert.equal(postedCaptionCount(null), 0);
@@ -83,23 +108,30 @@ test("Tubby only visits at exactly 13 posted captions", () => {
   assert.equal(isRareStampGoal(100), false);
 });
 
-test("rare stamp and special patch stay hidden from the picker until unlocked, then join the collection", () => {
+test("rare, bouquet and special gifts stay hidden from the picker until unlocked", () => {
   const lockedStore = { getItem: () => null };
   const rareStore = { getItem: (k) => (k === "cs-rare-stamp-unlocked" ? "1" : null) };
+  const bouquetStore = { getItem: (k) => (k === BOUQUET_UNLOCK_KEY ? "1" : null) };
   const bothStore = { getItem: (k) => (k === "cs-rare-stamp-unlocked" || k === "cs-badog-patrol-unlocked" ? "1" : null) };
+  const allStore = { getItem: (k) => ["cs-rare-stamp-unlocked", "cs-badog-patrol-unlocked", BOUQUET_UNLOCK_KEY].includes(k) ? "1" : null };
   assert.equal(isRareStampUnlocked(lockedStore), false);
   assert.equal(isRareStampUnlocked(rareStore), true);
   assert.equal(isRareStampUnlocked({ getItem: () => { throw new Error("blocked"); } }), false);
   assert.equal(isBadogPatrolUnlocked(lockedStore), false);
   assert.equal(isBadogPatrolUnlocked(bothStore), true);
+  assert.equal(isBouquetStampUnlocked(lockedStore), false);
+  assert.equal(isBouquetStampUnlocked(bouquetStore), true);
   assert.equal(visibleStampStyles(lockedStore).length, 270);
-  assert.equal(visibleStampStyles(lockedStore).some((s) => s.kind === "rare"), false);
-  assert.equal(visibleStampStyles(lockedStore).some((s) => s.special), false);
+  assert.equal(visibleStampStyles(lockedStore).some((s) => s.kind === "rare" || s.kind === "bouquet" || s.special), false);
   assert.equal(visibleStampStyles(rareStore).length, 271);
   assert.equal(visibleStampStyles(rareStore).some((s) => s.id === RARE_STAMP_ID), true);
-  assert.equal(visibleStampStyles(rareStore).some((s) => s.special), false);
+  assert.equal(visibleStampStyles(rareStore).some((s) => s.special || s.kind === "bouquet"), false);
+  assert.equal(visibleStampStyles(bouquetStore).length, 271);
+  assert.equal(visibleStampStyles(bouquetStore).some((s) => s.id === BOUQUET_STAMP_ID), true);
   assert.equal(visibleStampStyles(bothStore).length, 272);
   assert.equal(visibleStampStyles(bothStore).some((s) => s.id === BADOG_PATROL_ID), true);
+  assert.equal(visibleStampStyles(allStore).length, 273);
+  assert.equal(visibleStampStyles(allStore).some((s) => s.id === BOUQUET_STAMP_ID), true);
 });
 
 test("Badog Patrol special patch: exactly 30, verbatim message, circular patch with lettering", () => {
@@ -158,6 +190,10 @@ test("rare glow, cat walk, plain counter and unlock window styles are wired", ()
   assert.match(css, /badog-badge/);
   assert.match(css, /special-glow/);
   assert.match(css, /\.completion-stamp\.special/);
+  assert.match(css, /\.completion-stamp\.bouquet/);
+  assert.match(css, /bouquet-glow/);
+  assert.match(css, /#stamp-big-preview\[data-kind="bouquet"\]/);
+  assert.match(css, /rare-bouquet-love/);
   // Plain counter: number only — no goal, no bar, no dots, no hint text.
   assert.doesNotMatch(css, /pc-goal|pc-bar|pc-dots|pc-hint/);
   const js = readFileSync(new URL("../public/rare-stamp.js", import.meta.url), "utf8");
@@ -167,10 +203,13 @@ test("rare glow, cat walk, plain counter and unlock window styles are wired", ()
   assert.match(js, /isBadogPatrolGoal/);
   assert.match(js, /RARE_STAMP_MESSAGE/);
   assert.match(js, /BADOG_PATROL_MESSAGE/);
+  assert.match(js, /BOUQUET_STAMP_MESSAGE/);
+  assert.match(js, /presentBouquetGift/);
   assert.doesNotMatch(js, /hintFor|questPanel|13\/13/);
   const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
   assert.match(html, /rare-stamp\.css/);
   const app = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
   assert.match(app, /initRareStamp/);
   assert.match(app, /rareStamp\?\.refresh\(\)/);
+  assert.match(app, /rareStamp\?\.presentBouquetGift\(\)/);
 });

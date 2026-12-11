@@ -1,4 +1,4 @@
-// 100 postage + 100 wax + 50 retro caps + 20 embroidered patches + 1 rare one-of-a-kind + 1 special patch.
+// 100 postage + 100 wax + 50 retro caps + 20 embroidered patches + 1 rare stamp + 1 rare bouquet gift + 1 special patch.
 import { PATCH_STYLES } from "./patch-catalog.js";
 import { BRIGHT_YEARS_STYLES } from "./bright-years-catalog.js";
 import { PEARL_WAX_STYLES } from "./pearl-wax-catalog.js";
@@ -25,6 +25,25 @@ export const RARE_STAMP_STYLE = Object.freeze({
   color: "#7a3ea8",
   art: "up-love-selfie",
   tags: "rare one of a kind up selfie couple dog boy scout house balloons henlo love immigration adventure",
+});
+
+// One-time, first-visit gift: a rare bouquet stamp delivered with a personal note.
+export const BOUQUET_STAMP_ID = "rare-bouquet-love";
+export const BOUQUET_STAMP_MESSAGE = "Just because. I love you so much, creating this from office since i miss you too much!";
+export const BOUQUET_UNLOCK_KEY = "cs-bouquet-stamp-unlocked";
+export const BOUQUET_UNLOCKED_AT_KEY = "cs-bouquet-stamp-unlocked-at";
+export const BOUQUET_GIFT_SEEN_KEY = "cs-bouquet-gift-seen";
+export const BOUQUET_STAMP_STYLE = Object.freeze({
+  id: BOUQUET_STAMP_ID,
+  kind: "bouquet",
+  rarity: "one-of-a-kind",
+  collectionId: "rare-bouquet",
+  collection: "Rare bouquet gifts",
+  name: "A Bouquet, Just Because · Rare gift",
+  title: "A Bouquet, Just Because",
+  color: "#d94b91",
+  art: "bouquet-love",
+  tags: "rare bouquet flower flowers floral blossoms love gift just because roses petals one of a kind",
 });
 
 // Special embroidered patch: delivered by Tubby at exactly 30 posted captions (see rare-stamp.js).
@@ -85,6 +104,7 @@ export const STAMP_STYLES = Object.freeze([
   ...BRIGHT_YEARS_STYLES,
   ...PATCH_STYLES,
   RARE_STAMP_STYLE,
+  BOUQUET_STAMP_STYLE,
   BADOG_PATROL_STYLE,
 ]);
 export const STAMP_IDS = new Set(STAMP_STYLES.map((s) => s.id));
@@ -154,9 +174,18 @@ export function isBadogPatrolUnlocked(storage) {
     return false;
   }
 }
+export function isBouquetStampUnlocked(storage) {
+  try {
+    const store = storage ?? globalThis.localStorage;
+    return store?.getItem(BOUQUET_UNLOCK_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 export function visibleStampStyles(storage) {
   return STAMP_STYLES.filter((s) => {
     if (s.kind === "rare") return isRareStampUnlocked(storage);
+    if (s.kind === "bouquet") return isBouquetStampUnlocked(storage);
     if (s.special) return isBadogPatrolUnlocked(storage);
     return true;
   });

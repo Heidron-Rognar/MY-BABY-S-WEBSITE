@@ -345,7 +345,7 @@ async function boot() {
       getPosts: () => state.posts,
       onUnlock: (delivery) => {
         confetti();
-        toast(delivery?.key === "cs-badog-patrol-unlocked" ? "Special patch delivered! 🐾" : "Rare stamp unlocked! ✨");
+        toast(delivery?.gift ? "Your rare bouquet is here! 💐" : delivery?.key === "cs-badog-patrol-unlocked" ? "Special patch delivered! 🐾" : "Rare stamp unlocked! ✨");
         render();
       },
     });
@@ -354,6 +354,7 @@ async function boot() {
   await loadPosts();
   renderRecoveryBanner();
   route();
+  rareStamp?.presentBouquetGift();
 }
 
 $("#login-form").addEventListener("submit", async (e) => {

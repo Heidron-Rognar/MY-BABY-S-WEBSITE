@@ -50,7 +50,7 @@ Moves preserve the **device-local wall-clock posting time**, caption content, ph
 
 ## Movable calendar completion stamps
 
-The calendar now includes an optional **A little well done** stamp collection: **50 world-place postage designs**, **50 literary postage designs**, **50 engraved wax seals** (10 emblems in five wax finishes), **50 retro soda bottle caps**, **50 pearly storybook wax seals**, **20 embroidered patches**, **1 rare one-of-a-kind stamp**, and **1 special embroidered patch**. All 272 designs are original, bundled vector artwork, with no external image service or font requirement. They are decorative studio stamps, not real postage.
+The calendar now includes an optional **A little well done** stamp collection: **50 world-place postage designs**, **50 literary postage designs**, **50 engraved wax seals** (10 emblems in five wax finishes), **50 retro soda bottle caps**, **50 pearly storybook wax seals**, **20 embroidered patches**, **1 rare one-of-a-kind stamp**, **1 rare bouquet gift**, and **1 special embroidered patch**. All 273 designs are original, bundled vector artwork, with no external image service or font requirement. They are decorative studio stamps, not real postage.
 
 Wax seals use original botanical/ornamental engravings, an irregular poured-wax edge, inset impressions and subtle textured highlights. Existing wax IDs and saved choices are preserved; the 50 postage designs are unchanged.
 
@@ -64,6 +64,14 @@ Book identification/theme reference: [Simon & Schuster — The Bright Years by S
 
 The **Embroidered patches** collection adds **20 distinct compositions** across flowers, skies, beach shells, books, calligraphy, art and matcha, often combining themes. The original vector artwork uses colored cloth weave, directional satin-thread patterns, petal/leaf veins, tiny stitches, thread highlights and raised merrow-style borders. Designs have varied silhouettes (oval, round, arched, shield, scalloped and rounded-square) and individual color palettes rather than template recolors. Filter **Embroidered patches · 20 designs**, then search a theme such as *matcha*, *skies*, *beach*, *books* or *calligraphy*. Patch previews are larger for detail inspection; calendar decorations still fit their reserved space. Per-day choice, dragging, keyboard movement, rotation and saved position work exactly like the existing decorations. All previous 250 artworks are unchanged.
 
+### One-time bouquet gift
+
+On the first authenticated studio visit on a device, a quick gift window appears once with this exact note:
+
+> Just because. I love you so much, creating this from office since i miss you too much!
+
+The window presents an original **bouquet flower stamp** at the same time. The stamp is unlocked immediately, then stays in that device's collection under **Rare bouquet · One of a kind · 1 gift**. It features a luminous, foil-accented bouquet with “ONE OF A KIND · RARE” lettering and a softly animated orchid/rose/ice-blue glow in the calendar, picker gallery, preview and gift window. No caption-count milestone is required. Closing the note does not remove the stamp; the one-time display is remembered locally.
+
 ### Rare one-of-a-kind: Henlo My Love (Tubby's quest)
 
 A single custom stamp — **Henlo My Love · Rare · One of a kind** (`rare-henlo-love`, kind `rare`) — shows an original scene inspired by *Up*: a couple taking a selfie, a dog with a collar, a boy scout with sash and neckerchief, and a house lifted by colorful balloons in the background. It carries a blue immigration-style cancellation dated **22 NOV 2026** (November 22, 2026) reading “ADMITTED WITH LOVE”, plus “13 POSTED · UNLOCKED WITH LOVE”. The artwork is original vector illustration, not a film still or official merchandise.
@@ -76,7 +84,7 @@ A single custom stamp — **Henlo My Love · Rare · One of a kind** (`rare-henl
 
 “Show all words” skips the reveal; reduced-motion users see all words at once. Opening the window marks the stamp unlocked on that device (`localStorage`, like the theme) and fires confetti — Tubby never returns after that, even if the count later changes.
 
-**Collection & glow:** after unlocking, the rare stamp joins the picker under **Rare · One of a kind · 1 design** (hidden before unlock, so the surprise is kept; the picker then shows 271 styles instead of 270). It uses the same per-day choice, dragging, keyboard movement, rotation and saved placement as other stamps, but glows differently: an animated pink/gold/purple halo (`rare-glow`) instead of the static drop-shadow of postage, wax and patches — in the calendar bay, the picker gallery and the large preview. The server accepts its ID through the existing stamp validators, so a day chosen on one device renders on another.
+**Collection & glow:** after the 13-caption unlock, Henlo My Love joins the picker under **Rare · One of a kind · 1 design** (hidden until the milestone is claimed). It uses the same per-day choice, dragging, keyboard movement, rotation and saved placement as other stamps, with an animated pink/gold/purple halo (`rare-glow`) in the calendar bay, gallery and large preview. The first-visit bouquet gift is a separate rare collection entry. The server accepts each stamp ID through the existing validators, so a day chosen on one device renders on another.
 
 ### Special embroidered patch: Badog Patrol (Tubby's 30 delivery)
 
@@ -84,7 +92,7 @@ At **exactly 30 posted captions**, the same pixel Tubby cat enters the screen ag
 
 > Henlo love, i hope you re doing well there, Keep on living marami pa tayong gagawin together ahihi. Nothing special sa number just checking on you lang. I love you!
 
-Opening the window marks the patch unlocked on that device (`localStorage`, like the rare stamp) and fires confetti. After unlocking, the patch joins the picker under **Special · Badog Patrol · 1 design** (hidden before unlock; the picker then shows 272 styles) with its own distinct glow — an animated amber/teal/orange halo (`special-glow`) in the calendar bay, gallery and large preview, distinct from both the rare stamp's pink/purple glow and plain patches. The same exact-number rule applies: at 29 or 31 Tubby does not appear, and the delivery is missed once the count moves past 30 without opening the window.
+Opening the window marks the patch unlocked on that device (`localStorage`, like the rare stamp) and fires confetti. After unlocking, the patch joins the picker under **Special · Badog Patrol · 1 design** (hidden before unlock; the picker shows 273 styles once the bouquet gift and 13-caption rare stamp are also unlocked) with its own distinct glow — an animated amber/teal/orange halo (`special-glow`) in the calendar bay, gallery and large preview, distinct from both rare stamps and plain patches. The same exact-number rule applies: at 29 or 31 Tubby does not appear, and the delivery is missed once the count moves past 30 without opening the window.
 
 ### When a stamp appears
 
@@ -92,7 +100,7 @@ A day earns one stamp when it has **at least one scheduled caption and every cap
 
 ### Choosing and arranging
 
-- Tap any completed day’s stamp, or use **Choose a completed day → Choose stamp for this day · 270 styles** (271 after the rare stamp is unlocked, 272 after the special patch is also unlocked). Browse/search all designs and press **Use for this day only**. This saves an individual choice without changing other days, the shared default, or that day’s position/tilt. No Arrange mode is needed; Cancel makes no change.
+- Tap any completed day’s stamp, or use **Choose a completed day → Choose stamp for this day · 270 styles** before the bouquet is claimed (271 after the one-time bouquet gift, 272 after the 13-caption rare stamp, and 273 after the special patch). Browse/search all designs and press **Use for this day only**. This saves an individual choice without changing other days, the shared default, or that day’s position/tilt. No Arrange mode is needed; Cancel makes no change.
 - **Change shared default** is a separate, explicitly labeled action. It affects only days without their own stamp choice; individually chosen stamps remain unchanged.
 - Choose **Arrange stamps** to move stamps using a mouse or finger. Select a completed day in the inspector, or select its stamp. Focus a stamp and use arrow keys (Shift for larger steps), or use the directional buttons. Adjust **Tilt** between −18° and +18°.
 - The day picker sets an individual style; **Use default style for this day** removes that style override. **Reset position** restores corner placement and the default tilt while keeping the day’s selected style.
