@@ -1,4 +1,4 @@
-// Rare one-of-a-kind stamp + special embroidered patch: Tubby cat deliveries + plain posted counter.
+// Rare and special milestone deliveries, the first-visit bouquet gift, and the plain posted counter.
 // Tubby enters ONLY at exactly 13 (rare stamp) or exactly 30 (Badog Patrol patch), and only until unlocked.
 import {
   RARE_STAMP_ID,
@@ -15,6 +15,12 @@ import {
   isBadogPatrolGoal,
   isRareStampUnlocked,
   isBadogPatrolUnlocked,
+  BOUQUET_STAMP_ID,
+  BOUQUET_STAMP_MESSAGE,
+  BOUQUET_UNLOCK_KEY,
+  BOUQUET_UNLOCKED_AT_KEY,
+  BOUQUET_GIFT_SEEN_KEY,
+  isBouquetStampUnlocked,
 } from "./stamp-catalog.js";
 import { stampImageUrl } from "./stamp-art.js";
 import { tubbyCatSvg } from "./rare-stamp-art.js";
@@ -61,6 +67,20 @@ export function initRareStamp({ getPosts, onUnlock } = {}) {
       dateLine: `Special embroidered patch · delivered at 30 posted captions`,
     },
   ];
+  const bouquetGift = {
+    key: BOUQUET_UNLOCK_KEY,
+    unlockedAtKey: BOUQUET_UNLOCKED_AT_KEY,
+    isUnlocked: () => isBouquetStampUnlocked(),
+    gift: true,
+    quick: true,
+    title: "A little bouquet, just because 💐",
+    sub: "A rare one-of-a-kind flower stamp",
+    image: stampImageUrl(BOUQUET_STAMP_ID),
+    alt: "A luminous bouquet of pink, violet and golden flowers on a rare one-of-a-kind stamp",
+    badge: `<div class="rare-immigration-badge bouquet-badge" aria-hidden="true"><small>RARE BOUQUET</small><b>ONE OF ONE</b><span>JUST BECAUSE</span></div>`,
+    message: BOUQUET_STAMP_MESSAGE,
+    dateLine: "A little gift · just because · one of a kind",
+  };
 
   function setUnlocked(delivery) {
     try {
@@ -103,24 +123,21 @@ export function initRareStamp({ getPosts, onUnlock } = {}) {
   let wordTimer = null;
   function buildDialog(delivery) {
     const dialog = document.createElement("dialog");
-    dialog.className = "rare-stamp-dialog";
+    dialog.className = `rare-stamp-dialog${delivery.gift ? " bouquet-gift-dialog" : ""}`;
     dialog.setAttribute("aria-labelledby", `rare-stamp-title-${delivery.key}`);
     const words = delivery.message.split(/\s+/).filter(Boolean);
+    const messageMarkup = `<p class="rare-message" aria-label="${esc(delivery.message)}">${words.map((w) => `<span class="w" aria-hidden="true">${esc(w)}</span>`).join(" ")}</p>`;
+    const stampMarkup = `<div class="rare-stamp-wrap"><img src="${delivery.image}" alt="${esc(delivery.alt)}" />${delivery.badge}</div>`;
     dialog.innerHTML = `
       <div class="rare-dialog-inner">
         <p class="rare-dialog-sub">${delivery.sub}</p>
         <h2 id="rare-stamp-title-${delivery.key}">${esc(delivery.title)}</h2>
-        <div class="rare-stamp-wrap">
-          <img src="${delivery.image}" alt="${esc(delivery.alt)}" />
-          ${delivery.badge}
-        </div>
-        <p class="rare-message" aria-label="${esc(delivery.message)}">
-          ${words.map((w) => `<span class="w" aria-hidden="true">${esc(w)}</span>`).join(" ")}
-        </p>
+        ${delivery.gift ? messageMarkup : stampMarkup}
+        ${delivery.gift ? stampMarkup : messageMarkup}
         <p class="rare-dialog-date">${esc(delivery.dateLine)}</p>
         <div class="rare-dialog-actions">
           <button type="button" class="btn btn-ghost btn-sm rare-show-all">Show all words</button>
-          <button type="button" class="btn btn-primary rare-close">Keep it forever 💖</button>
+          <button type="button" class="btn btn-primary rare-close">${delivery.gift ? "Keep this bouquet 💐" : "Keep it forever 💖"}</button>
         </div>
       </div>`;
     document.body.append(dialog);
@@ -132,6 +149,7 @@ export function initRareStamp({ getPosts, onUnlock } = {}) {
     dialogs.set(delivery.key, dialog);
   }
   for (const delivery of deliveries) buildDialog(delivery);
+  buildDialog(bouquetGift);
 
   function revealAllWords(root) {
     if (wordTimer) {
@@ -140,7 +158,7 @@ export function initRareStamp({ getPosts, onUnlock } = {}) {
     }
     root.querySelectorAll(".rare-message .w").forEach((el) => el.classList.add("on"));
   }
-  function startWordReveal(root) {
+  function startWordReveal(root, interval = 170) {
     const spans = [...root.querySelectorAll(".rare-message .w")];
     spans.forEach((el) => el.classList.remove("on"));
     if (wordTimer) clearInterval(wordTimer);
@@ -156,7 +174,7 @@ export function initRareStamp({ getPosts, onUnlock } = {}) {
         return;
       }
       spans[i++].classList.add("on");
-    }, 170);
+    }, interval);
   }
 
   function activeDelivery() {
@@ -173,10 +191,32 @@ export function initRareStamp({ getPosts, onUnlock } = {}) {
     const dialog = dialogs.get(delivery.key);
     if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
     else if (dialog) dialog.setAttribute("open", "");
-    startWordReveal(dialog);
+    startWordReveal(dialog, delivery.quick ? 85 : 170);
     try {
       onUnlock?.(delivery);
     } catch {}
+  }
+
+  let bouquetGiftPresented = false;
+  function bouquetGiftWasSeen() {
+    try { return localStorage.getItem(BOUQUET_GIFT_SEEN_KEY) === "1"; } catch { return false; }
+  }
+  function markBouquetGiftSeen() {
+    try { localStorage.setItem(BOUQUET_GIFT_SEEN_KEY, "1"); } catch {}
+  }
+  function presentBouquetGift() {
+    if (bouquetGiftPresented) return false;
+    if (bouquetGiftWasSeen() || bouquetGift.isUnlocked()) { bouquetGiftPresented = true; return false; }
+    bouquetGiftPresented = true;
+    setUnlocked(bouquetGift);
+    markBouquetGiftSeen();
+    refresh();
+    const dialog = dialogs.get(BOUQUET_UNLOCK_KEY);
+    if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+    else if (dialog) dialog.setAttribute("open", "");
+    startWordReveal(dialog, 85);
+    try { onUnlock?.(bouquetGift); } catch {}
+    return true;
   }
 
   function paintCounter(root, n) {
@@ -209,5 +249,5 @@ export function initRareStamp({ getPosts, onUnlock } = {}) {
   });
 
   refresh();
-  return { refresh, hideAll, openDelivery, count };
+  return { refresh, hideAll, openDelivery, count, presentBouquetGift };
 }

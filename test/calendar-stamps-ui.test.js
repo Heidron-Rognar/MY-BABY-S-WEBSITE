@@ -2,12 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseHTML } from "linkedom";
 import { createCalendarStamps } from "../public/calendar-stamps.js";
+import { BOUQUET_UNLOCK_KEY } from "../public/stamp-catalog.js";
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 
 test("day stamp chooser is available without Arrange mode and saves only the selected day", async (t) => {
   const { document, window } = parseHTML('<html><body><div id="view"></div></body></html>');
-  for (const [key, value] of Object.entries({ document, window, ResizeObserver: class { observe() {} disconnect() {} }, requestAnimationFrame: (fn) => fn() })) {
+  const storageValues = new Map();
+  const testStorage = { getItem: (key) => storageValues.get(key) ?? null, setItem: (key, value) => storageValues.set(key, String(value)) };
+  for (const [key, value] of Object.entries({ document, window, localStorage: testStorage, ResizeObserver: class { observe() {} disconnect() {} }, requestAnimationFrame: (fn) => fn() })) {
     const previous = Object.getOwnPropertyDescriptor(globalThis, key);
     Object.defineProperty(globalThis, key, { configurable: true, writable: true, value });
     t.after(() => previous ? Object.defineProperty(globalThis, key, previous) : delete globalThis[key]);
@@ -153,6 +156,18 @@ test("day stamp chooser is available without Arrange mode and saves only the sel
   assert.equal(prefs.style, 'post-palawan'); assert.equal(preferenceWrites.length, 1);
   assert.equal(records.get(days[0]).style, 'wax-pearl-shell');
   assert.equal(records.get(days[1]).style, 'patch-matcha-book-club');
+
+  // The claimed bouquet gift joins the picker once, with its own rare filter and glow preview.
+  testStorage.setItem(BOUQUET_UNLOCK_KEY, "1");
+  click('[data-stamp-action="default-style"]');
+  assert.equal(document.querySelectorAll('.stamp-gallery button').length, 271);
+  const bouquetFilter = document.querySelector('#stamp-kind'); bouquetFilter.value = 'bouquet';
+  bouquetFilter.dispatchEvent(new window.Event('change', { bubbles: true }));
+  assert.equal(document.querySelectorAll('.stamp-gallery button').length, 1);
+  assert.match(document.querySelector('[data-style="rare-bouquet-love"]').textContent, /Rare bouquet.*glows/);
+  click('[data-style="rare-bouquet-love"]');
+  assert.equal(document.querySelector('#stamp-big-preview').dataset.kind, 'bouquet');
+  click('#stamp-picker-cancel');
 
   controller.leave(); render(); await settle();
   assert.match(document.querySelector(`[data-stamp-day="${days[0]}"]`).getAttribute('aria-label'), /Pearl/);
