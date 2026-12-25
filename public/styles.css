@@ -267,6 +267,9 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .cal-item-main { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cal-item-type { display: block; font-size: 10.5px; font-weight: 600; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 .cal-item-type::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: var(--type-color); margin-right: 5px; }
+.cal-cell.holiday .cal-num { color: var(--danger); }
+.cal-holiday { display: block; font-size: 10px; font-weight: 700; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.cal-holiday-note { margin: 0 4px 10px; font-size: 13px; font-weight: 600; color: var(--accent); }
 .cal-more { font-size: 11px; color: var(--muted); font-weight: 600; padding-left: 4px; }
 .cal-dots { display: none; gap: 3px; flex-wrap: wrap; padding: 0 2px; }
 .cal-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--type-color); }

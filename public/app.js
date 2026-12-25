@@ -1,6 +1,7 @@
 // Caption Studio — front-end (no build step, plain JS)
 import { createCalendarStamps } from "./calendar-stamps.js";
 import { RECOVERY_KEY, cleanDraft, draftKey, readDrafts, writeDrafts, moveToLocalDay, scheduleOnLocalDay } from "./planning-tools.js";
+import { builtInPhHolidays } from "./ph-holidays.js";
 import { applyBrandIcon, initBrandIconControls } from "./branding.js";
 import { initBackupTools } from "./backup-ui.js";
 import { initDailyInspiration } from "./daily-inspiration.js";
@@ -198,6 +199,9 @@ const state = {
   calSelected: null,
   calSideBySide: readCalendarSideBySide(),
   calItemLabel: readCalendarItemLabel(),
+  holidaysByYear: {}, // year -> fetched official [{ date, name }] (overrides the built-in list)
+  holidaysRequested: new Set(),
+  holidaysLoading: new Set(),
   editing: null, // post being edited (null = new)
   editorSnapshot: "",
   postedTab: "posted", // "posted" | "archived" (inside the Posted view)
@@ -804,6 +808,36 @@ const calendarStamps = createCalendarStamps({
   onRender: () => { if (state.view === "calendar") render(); },
 });
 
+/** Philippine holidays for a year: the fetched official list when available, else the built-in fallback. */
+function phHolidays(year) {
+  const fetched = state.holidaysByYear[year];
+  return fetched?.length ? fetched : builtInPhHolidays(year);
+}
+
+function holidayNamesOn(day) {
+  const year = Number(day.slice(0, 4));
+  return phHolidays(year)
+    .filter((h) => h.date === day)
+    .map((h) => h.name)
+    .join(" · ");
+}
+
+/** Fetch the official holiday list for a year shown on screen (once per year per session). */
+function ensurePhHolidays(year) {
+  if (state.holidaysRequested.has(year) || state.holidaysLoading.has(year)) return;
+  state.holidaysLoading.add(year);
+  api(`/api/holidays/${year}`)
+    .then((data) => {
+      if (Array.isArray(data?.holidays) && data.holidays.length) state.holidaysByYear[year] = data.holidays;
+    })
+    .catch(() => { /* the built-in list still shows */ })
+    .finally(() => {
+      state.holidaysLoading.delete(year);
+      state.holidaysRequested.add(year);
+      if (state.view === "calendar") render();
+    });
+}
+
 function renderCalendar(view) {
   const month = state.calMonth;
   const first = startOfMonth(month);
@@ -823,11 +857,15 @@ function renderCalendar(view) {
   let cells = "";
   const weeks = Math.ceil((first.getDay() + new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()) / 7);
   calendarStamps.prepare(Array.from({ length: weeks * 7 }, (_, i) => dayKey(addDays(gridStart, i))));
+  ensurePhHolidays(gridStart.getFullYear());
+  const gridEndYear = addDays(gridStart, weeks * 7 - 1).getFullYear();
+  if (gridEndYear !== gridStart.getFullYear()) ensurePhHolidays(gridEndYear);
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(gridStart, i);
     const k = dayKey(d);
     const posts = byDay.get(k) || [];
-    const cls = ["cal-cell", calendarStamps.isComplete(k) && "has-completion", d.getMonth() !== month.getMonth() && "other", sameDay(d, today) && "today", state.calSelected === k && "selected"]
+    const holiday = holidayNamesOn(k);
+    const cls = ["cal-cell", holiday && "holiday", calendarStamps.isComplete(k) && "has-completion", d.getMonth() !== month.getMonth() && "other", sameDay(d, today) && "today", state.calSelected === k && "selected"]
       .filter(Boolean)
       .join(" ");
     const items = posts
@@ -852,7 +890,7 @@ function renderCalendar(view) {
     const dots = posts.length ? `<span class="cal-dots">${posts.slice(0, 4).map((p) => `<i style="--type-color:${typeColor(p.content_type)}"></i>`).join("")}</span>` : "";
     const dayLabel = `${fmtDate(d)}${posts.length ? `, ${posts.length} posts` : ""}${calendarStamps.isComplete(k) ? ", all scheduled captions posted" : ""}`;
     cells += `<div class="${cls}" data-day="${k}"><button type="button" class="cal-day-button" aria-label="${esc(dayLabel)}" ${calendarStamps.isArranging() ? "disabled" : ""}>
-      <span class="cal-num">${d.getDate()}</span>${items}${more}${dots}</button>${calendarStamps.dayHTML(k)}</div>`;
+      <span class="cal-num">${d.getDate()}</span>${items}${holiday ? `<span class="cal-holiday" title="Philippine holiday">🇵🇭 ${esc(holiday)}</span>` : ""}${more}${dots}</button>${calendarStamps.dayHTML(k)}</div>`;
   }
 
   const drafts = state.posts
@@ -871,9 +909,11 @@ function renderCalendar(view) {
     const sel = new Date(y, m - 1, dd);
     const posts = byDay.get(state.calSelected) || [];
     const [h, sub] = dayHeading(sel);
+    const selHoliday = holidayNamesOn(state.calSelected);
     panel = `<section class="cal-day-panel day-group">
       <div class="day-head"><h3>${esc(h)}</h3><span class="muted">${esc(sub)}</span><span class="spacer" style="flex:1"></span>
       <button class="btn btn-ghost btn-sm" data-act="new-on-day" data-day="${state.calSelected}">+ Add on this day</button></div>
+      ${selHoliday ? `<p class="cal-holiday-note">🇵🇭 Philippine holiday: ${esc(selHoliday)}</p>` : ""}
       ${posts.length ? `<div class="cards">${posts.map((p) => cardHTML(p)).join("")}</div>` : `<p class="muted" style="margin:4px">Nothing planned this day.</p>`}
     </section>`;
   }
