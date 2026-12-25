@@ -7,15 +7,15 @@ const app = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("../public/minimalist.css", import.meta.url), "utf8");
 
-test("Minimalist is a separate picker theme with a pink browser color and local stylesheet", () => {
+test("Minimalist is a separate picker theme with a pastel pink browser color and local stylesheet", () => {
   assert.match(app, /id: "minimalist", name: "Minimalist"/);
   assert.match(app, /minimalist: "#f7f8f3"/);
   assert.match(app, /minimalist: \[/);
   assert.match(html, /href="\/minimalist.css"/);
   assert.match(css, /:root\[data-theme="minimalist"\]/);
   assert.match(css, /\.tp-minimalist\b/);
-  assert.match(css, /--accent: #f06b9f/);
-  assert.doesNotMatch(css, /animation\s*:|https?:/);
+  assert.match(css, /--accent: #e7a6bc/);
+  assert.doesNotMatch(css, /#f06b9f|animation\s*:|https?:/i);
 });
 
 test("Minimalist selected controls use the theme's readable ink color", () => {
