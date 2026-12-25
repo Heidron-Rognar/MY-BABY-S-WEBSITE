@@ -8,28 +8,35 @@ const app = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("../public/styles.css", import.meta.url), "utf8");
 
-test("one planner tab: Upcoming and Ideas tabs are gone, old hashes land on the calendar", () => {
-  assert.doesNotMatch(html, /data-view="upcoming"|data-view="ideas"/);
-  assert.match(html, /href="#calendar" data-view="calendar">Calendar <span class="count" data-count="calendar"><\/span><\/a>/);
-  assert.match(app, /const nextView = \["posted", "settings"\]\.includes\(hash\) \? hash : "calendar";/);
-  assert.doesNotMatch(app, /function renderUpcoming|function renderIdeas|dayGroupsHTML/);
-  assert.match(app, /set\("calendar", upcoming \+ ideas\);/);
+test("the original tabs are back: Upcoming, Calendar, Ideas & drafts, Posted", () => {
+  for (const v of ["upcoming", "calendar", "ideas", "posted"]) {
+    assert.match(html, new RegExp(`href="#${v}" data-view="${v}"`), `${v} tab present`);
+  }
+  assert.match(html, /href="#calendar" data-view="calendar">Calendar<\/a>/);
+  assert.match(app, /const nextView = \["upcoming", "calendar", "ideas", "posted", "settings"\]\.includes\(hash\) \? hash : "upcoming";/);
+  assert.match(app, /set\("upcoming", upcoming\);/);
+  assert.match(app, /set\("ideas", ideas\);/);
+  assert.match(app, /function renderUpcoming\(view\)/);
+  assert.match(app, /function renderIdeas\(view\)/);
+  // Upcoming is one flat list with the date on each card — no per-date category headings.
+  const upcomingFn = app.slice(app.indexOf("function renderUpcoming"), app.indexOf("function renderIdeas"));
+  assert.match(upcomingFn, /cardHTML\(p, \{ showDate: true \}\)/);
+  assert.doesNotMatch(upcomingFn, /day-head|dayGroupsHTML|groupByDay/);
 });
 
-test("calendar renders first, then the day panel, draggable drafts tray and flat Coming-up list; stamps go last", () => {
+test("calendar renders first, then the day panel and a full-card Unscheduled drafts tray; stamps go last", () => {
   const gridAt = app.indexOf('<div class="cal" aria-describedby="calendar-move-help">');
   const panelAt = app.indexOf("${panel}", gridAt);
   const trayAt = app.indexOf("${tray}", gridAt);
-  const comingAt = app.indexOf("${comingUp}", gridAt);
   const stampsAt = app.indexOf("${calendarStamps.controlsHTML()}", gridAt);
-  assert.ok(gridAt > 0 && panelAt > gridAt && trayAt > panelAt && comingAt > trayAt && stampsAt > comingAt, "grid → day panel → drafts → coming up → stamps");
-  // Drafts are draggable chips; scheduled cards show their date on the card, with no per-date headings.
-  assert.match(app, /class="draft-chip" draggable=/);
-  assert.match(app, /from ".*planning-tools\.js"/);
+  assert.ok(gridAt > 0 && panelAt > gridAt && trayAt > panelAt && stampsAt > trayAt, "grid, then day panel, then drafts tray, then stamps");
+  // Drafts are full cards (like the Coming-up list), draggable onto a day; no chips, no Coming-up section in Calendar.
+  assert.match(app, /cardHTML\(p, \{ draggable: !calendarStamps\.isArranging\(\) \}\)/);
+  assert.match(app, /draft-card/);
+  assert.doesNotMatch(app, /draft-chip/);
+  assert.doesNotMatch(app, /comingUp/);
   assert.match(app, /scheduleOnLocalDay\(day\)/);
-  assert.match(app, /cardHTML\(p, \{ showDate: true \}\)/);
-  assert.doesNotMatch(app, /day-head"><h3>\$\{esc\(h\)\}<\/h3><span class="muted">\$\{esc\(sub\)\}<\/span><\/div>\s*<div class="cards">\$\{posts\.map\(\(p\) => cardHTML\(p\)\)/);
-  assert.match(css, /\.draft-chip \{/);
+  assert.match(css, /\.card\.draft-card \{ cursor: grab; \}/);
   assert.match(css, /\.cal-cell\.drop-target \{/);
 });
 
@@ -96,7 +103,7 @@ async function login(env) {
   return response.headers.get("set-cookie").split(";")[0];
 }
 
-test("reschedule endpoint schedules an unscheduled draft (drag onto a day)", async () => {
+test("reschedule endpoint schedules an unscheduled draft (drag a card onto a day)", async () => {
   const env = fixture();
   const cookie = await login(env);
   const response = await worker.fetch(new Request("https://studio.test/api/posts/7/reschedule", {
