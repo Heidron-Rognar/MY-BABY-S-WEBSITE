@@ -42,7 +42,11 @@ test("Memoir copies the boards exactly: sage envelope + window, script wordmark,
   assert.match(html, /memoir-only memoir-penguins" aria-hidden="true"><\/span>/);
   assert.match(css, /border-radius: 999px 999px 6px 6px/);
   assert.match(css, /content: "THE ONE\."/);
-  assert.match(css, /url\('\/memoir-penguins\.svg'\)/);
+  assert.match(css, /url\('\/memoir-penguins\.png'\)/);
+  assert.ok(existsSync(new URL("../public/memoir-penguins.png", import.meta.url)), "penguins are the board photo crop, not a redrawn graphic");
+  // Top bar stays clean sage — the envelope art (and its window) must not stretch behind the wordmark.
+  assert.doesNotMatch(css, /\.topbar \{[^}]*memoir-envelope/);
+  assert.match(css, /\.topbar \{[^}]*background: linear-gradient\(180deg, #e9ebe0, #dde0d2\)/);
   // Embossed calligraphy paper textures the page and the cards.
   assert.match(css, /url\('\/memoir-swirls\.svg'\) top right \/ 480px auto repeat/);
   assert.match(css, /\.card \{[^}]*url\('\/memoir-swirls\.svg'\) top right \/ 300px auto no-repeat/);
@@ -61,7 +65,7 @@ test("Memoir decorations are hidden elsewhere, local, static, and every override
     }
   }
   assert.doesNotMatch(css, /animation\s*:|https?:/, "Memoir scenery is static and local");
-  for (const asset of ["memoir-envelope.svg", "memoir-penguins.svg", "memoir-swirls.svg"]) {
+  for (const asset of ["memoir-envelope.svg", "memoir-swirls.svg"]) {
     assert.ok(existsSync(new URL(`../public/${asset}`, import.meta.url)), `${asset} exists`);
     const svg = readFileSync(new URL(`../public/${asset}`, import.meta.url), "utf8");
     assert.match(svg, /<svg /);
