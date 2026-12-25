@@ -44,9 +44,10 @@ test("Memoir copies the boards exactly: sage envelope + window, script wordmark,
   assert.match(css, /content: "THE ONE\."/);
   assert.match(css, /url\('\/memoir-penguins\.png'\)/);
   assert.ok(existsSync(new URL("../public/memoir-penguins.png", import.meta.url)), "penguins are the board photo crop, not a redrawn graphic");
-  // Top bar stays clean sage — the envelope art (and its window) must not stretch behind the wordmark.
-  assert.doesNotMatch(css, /\.topbar \{[^}]*memoir-envelope/);
-  assert.match(css, /\.topbar \{[^}]*background: linear-gradient\(180deg, #e9ebe0, #dde0d2\)/);
+  // Top bar: clean sage with the envelope tucked proportionally behind the search at the right — never stretched across the wordmark.
+  assert.match(css, /\.topbar \{[^}]*overflow: hidden;[^}]*background: linear-gradient\(180deg, #e9ebe0, #dde0d2\)/);
+  assert.match(css, /\.topbar::after \{[^}]*top: -34px; right: -10px;[^}]*width: 330px; height: 189px;[^}]*url\('\/memoir-envelope\.svg'\)/);
+  assert.match(css, /\.topbar > \* \{ position: relative; z-index: 1; \}/);
   // Embossed calligraphy paper textures the page and the cards.
   assert.match(css, /url\('\/memoir-swirls\.svg'\) top right \/ 480px auto repeat/);
   assert.match(css, /\.card \{[^}]*url\('\/memoir-swirls\.svg'\) top right \/ 300px auto no-repeat/);
