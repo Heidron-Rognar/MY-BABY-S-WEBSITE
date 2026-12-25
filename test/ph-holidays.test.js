@@ -58,15 +58,24 @@ test("built-in Eid dates match the tabular Islamic calendar (official ones come 
   assert.ok(byName(builtInPhHolidays(2026), "Eid'l Adha"));
 });
 
-test("calendar renders Philippine holidays on the day and in the selected-day panel", () => {
+test("calendar marks holidays with a pressable star (no text on the grid, no flag emoji) and can hide them", () => {
   assert.match(app, /import \{ builtInPhHolidays \} from "\.\/ph-holidays\.js";/);
-  assert.match(app, /cal-holiday" title="Philippine holiday"/);
   assert.match(app, /holiday && "holiday"/);
+  assert.match(app, /class="cal-holiday-star"/);
+  assert.match(app, /data-holiday-day=/);
+  assert.match(app, /closest\("\.cal-holiday-star"\)/);
+  assert.doesNotMatch(app, /🇵🇭/);
   assert.match(app, /cal-holiday-note/);
+  assert.match(app, /Philippine holiday: \$\{esc\(selHoliday\)\}/);
   assert.match(app, /ensurePhHolidays\(gridStart\.getFullYear\(\)\)/);
   assert.match(app, /api\(`\/api\/holidays\/\$\{year\}`\)/);
+  assert.match(app, /if \(state\.calShowHolidays\) \{/);
+  assert.match(app, /id="calendar-holidays-toggle"/);
+  assert.match(app, /cs-calendar-holidays/);
+  assert.match(app, /localStorage\.getItem\("cs-calendar-holidays"\) !== "0"/);
   assert.match(css, /\.cal-cell\.holiday \.cal-num \{ color: var\(--danger\); \}/);
-  assert.match(css, /\.cal-holiday \{ display: block;/);
+  assert.match(css, /\.cal-holiday-star \{ position: absolute;/);
+  assert.doesNotMatch(css, /\.cal-holiday \{ display: block;/);
 });
 
 // Minimal D1 double (mirrors planner-view.test.js); enough for login + schema ensure.

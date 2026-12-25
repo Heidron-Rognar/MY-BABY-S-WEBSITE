@@ -189,6 +189,11 @@ function readCalendarItemLabel() {
   } catch { return "both"; }
 }
 
+/** Philippine holiday markers on the calendar (default on, saved per device). */
+function readCalendarShowHolidays() {
+  try { return localStorage.getItem("cs-calendar-holidays") !== "0"; } catch { return true; }
+}
+
 const state = {
   posts: [],
   settings: null,
@@ -199,6 +204,7 @@ const state = {
   calSelected: null,
   calSideBySide: readCalendarSideBySide(),
   calItemLabel: readCalendarItemLabel(),
+  calShowHolidays: readCalendarShowHolidays(),
   holidaysByYear: {}, // year -> fetched official [{ date, name }] (overrides the built-in list)
   holidaysRequested: new Set(),
   holidaysLoading: new Set(),
@@ -857,14 +863,16 @@ function renderCalendar(view) {
   let cells = "";
   const weeks = Math.ceil((first.getDay() + new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()) / 7);
   calendarStamps.prepare(Array.from({ length: weeks * 7 }, (_, i) => dayKey(addDays(gridStart, i))));
-  ensurePhHolidays(gridStart.getFullYear());
-  const gridEndYear = addDays(gridStart, weeks * 7 - 1).getFullYear();
-  if (gridEndYear !== gridStart.getFullYear()) ensurePhHolidays(gridEndYear);
+  if (state.calShowHolidays) {
+    ensurePhHolidays(gridStart.getFullYear());
+    const gridEndYear = addDays(gridStart, weeks * 7 - 1).getFullYear();
+    if (gridEndYear !== gridStart.getFullYear()) ensurePhHolidays(gridEndYear);
+  }
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(gridStart, i);
     const k = dayKey(d);
     const posts = byDay.get(k) || [];
-    const holiday = holidayNamesOn(k);
+    const holiday = state.calShowHolidays ? holidayNamesOn(k) : "";
     const cls = ["cal-cell", holiday && "holiday", calendarStamps.isComplete(k) && "has-completion", d.getMonth() !== month.getMonth() && "other", sameDay(d, today) && "today", state.calSelected === k && "selected"]
       .filter(Boolean)
       .join(" ");
@@ -890,7 +898,7 @@ function renderCalendar(view) {
     const dots = posts.length ? `<span class="cal-dots">${posts.slice(0, 4).map((p) => `<i style="--type-color:${typeColor(p.content_type)}"></i>`).join("")}</span>` : "";
     const dayLabel = `${fmtDate(d)}${posts.length ? `, ${posts.length} posts` : ""}${calendarStamps.isComplete(k) ? ", all scheduled captions posted" : ""}`;
     cells += `<div class="${cls}" data-day="${k}"><button type="button" class="cal-day-button" aria-label="${esc(dayLabel)}" ${calendarStamps.isArranging() ? "disabled" : ""}>
-      <span class="cal-num">${d.getDate()}</span>${items}${holiday ? `<span class="cal-holiday" title="Philippine holiday">🇵🇭 ${esc(holiday)}</span>` : ""}${more}${dots}</button>${calendarStamps.dayHTML(k)}</div>`;
+      <span class="cal-num">${d.getDate()}</span>${items}${more}${dots}</button>${holiday ? `<button type="button" class="cal-holiday-star" data-holiday-day="${k}" title="${esc(holiday)}" aria-label="Philippine holiday: ${esc(holiday)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.7.8-5 4.5 1.4 6.6L12 17.3l-5.9 3.3L7.5 14l-5-4.5 6.7-.8z"/></svg></button>` : ""}${calendarStamps.dayHTML(k)}</div>`;
   }
 
   const drafts = state.posts
@@ -909,11 +917,11 @@ function renderCalendar(view) {
     const sel = new Date(y, m - 1, dd);
     const posts = byDay.get(state.calSelected) || [];
     const [h, sub] = dayHeading(sel);
-    const selHoliday = holidayNamesOn(state.calSelected);
+    const selHoliday = state.calShowHolidays ? holidayNamesOn(state.calSelected) : "";
     panel = `<section class="cal-day-panel day-group">
       <div class="day-head"><h3>${esc(h)}</h3><span class="muted">${esc(sub)}</span><span class="spacer" style="flex:1"></span>
       <button class="btn btn-ghost btn-sm" data-act="new-on-day" data-day="${state.calSelected}">+ Add on this day</button></div>
-      ${selHoliday ? `<p class="cal-holiday-note">🇵🇭 Philippine holiday: ${esc(selHoliday)}</p>` : ""}
+      ${selHoliday ? `<p class="cal-holiday-note">Philippine holiday: ${esc(selHoliday)}</p>` : ""}
       ${posts.length ? `<div class="cards">${posts.map((p) => cardHTML(p)).join("")}</div>` : `<p class="muted" style="margin:4px">Nothing planned this day.</p>`}
     </section>`;
   }
@@ -929,6 +937,7 @@ function renderCalendar(view) {
       <button class="icon-btn" data-cal="-1" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
       <button class="icon-btn" data-cal="1" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M8.6 7.4 10 6l6 6-6 6-1.4-1.4 4.6-4.6z"/></svg></button>
       <button type="button" class="btn btn-ghost btn-sm cal-layout-toggle" id="calendar-layout-toggle" aria-pressed="${state.calSideBySide}" title="Show the month and your unscheduled drafts side by side, so both stay on screen while dragging">${state.calSideBySide ? "Side-by-side on" : "Side-by-side"}</button>
+      <button type="button" class="btn btn-ghost btn-sm cal-layout-toggle" id="calendar-holidays-toggle" aria-pressed="${state.calShowHolidays}" title="Show or hide the Philippine holiday stars on the calendar">${state.calShowHolidays ? "Holidays on" : "Holidays"}</button>
       <label class="cal-label-pick">Show <select id="calendar-item-label" aria-label="What calendar items show"><option value="title"${state.calItemLabel === "title" ? " selected" : ""}>Title</option><option value="type"${state.calItemLabel === "type" ? " selected" : ""}>Content type</option><option value="both"${state.calItemLabel === "both" ? " selected" : ""}>Title + type</option></select></label>
     </div>
     <div class="cal" aria-describedby="calendar-move-help">${dows}${cells}</div>
@@ -1020,6 +1029,13 @@ calendarView.addEventListener("click", (event) => {
     $("#calendar-layout-toggle")?.focus();
     return;
   }
+  if (event.target.closest("#calendar-holidays-toggle")) {
+    state.calShowHolidays = !state.calShowHolidays;
+    try { localStorage.setItem("cs-calendar-holidays", state.calShowHolidays ? "1" : "0"); } catch { /* keep the in-memory choice */ }
+    render();
+    $("#calendar-holidays-toggle")?.focus();
+    return;
+  }
   if (event.target.closest("#calendar-start-move")) {
     const value = $("#calendar-move-choice")?.value;
     if (!value) return toast("Choose a caption to move first", "error");
@@ -1100,6 +1116,15 @@ $("#view").addEventListener("click", async (e) => {
   if (calItem && window.matchMedia("(min-width: 641px)").matches) {
     const post = state.posts.find((p) => p.id === Number(calItem.dataset.id));
     if (post) return openEditor(post);
+  }
+  const holidayStar = e.target.closest(".cal-holiday-star");
+  if (holidayStar) {
+    // Pressing the star selects the day (and scrolls its panel into view, naming the holiday).
+    // During a move, the destination check above has already handled the click.
+    state.calSelected = holidayStar.dataset.holidayDay;
+    render();
+    $(".cal-day-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
   }
   const cell = e.target.closest(".cal-cell");
   if (cell) {
