@@ -11,6 +11,7 @@ const GREETINGS = {
   beach: { label: "A MOMENT BY THE SEA", title: "Let your soul catch its breath.", ornament: "🐚" },
   christmas: { label: "THE HOLIDAY STUDIO", title: "A little merry, a little grace.", ornament: "✧" },
   dreamer: { label: "LONG STORY SHORT", title: "do a little, do it daily", ornament: "✿" },
+  "her-era": { label: "THE HER ERA RULES", title: "Walk in like you own it.", ornament: "♡" },
 };
 
 export function greetingForTheme(theme) {
