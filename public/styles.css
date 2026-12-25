@@ -274,6 +274,13 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .cal-main { min-width: 0; }
 .cal-layout-toggle[aria-pressed="true"] { background: var(--accent-soft); }
 @media (max-width: 640px) { .cal-head { flex-wrap: wrap; } }
+
+/* Month arrows keep a readable color on the light calendar header in every theme
+   (some themes style .icon-btn near-white for the dark topbar gear). */
+.cal-head button.icon-btn { color: var(--text); }
+.cal-head button.icon-btn:hover { color: var(--accent); background: var(--surface-2); }
+.cal-label-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.cal-label-pick select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
 @media (min-width: 901px) {
   .cal-layout.side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: 18px; align-items: start; }
   .cal-layout.side-by-side .cal-aside { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; }
