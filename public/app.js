@@ -33,7 +33,7 @@ const THEMES = [
   { id: "dreamer", name: "Dreamer", desc: "The board itself: Portfolio envelope, pixel dream-er bar, folder tabs & crossword tiles — in clean, readable type.", preview: "tp-dreamer" },
   { id: "her-era", name: "Her Era", desc: "Archival planner boards: brown desk, membership forms, taped notes & binder divider tabs — with her-era words throughout.", preview: "tp-her-era" },
 ];
-const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", dreamer: "#dfbeb6", "her-era": "#504030" };
+const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", dreamer: "#dfbeb6", "her-era": "#ece7da" };
 // Extra fonts are only downloaded when their theme is picked (keep in sync with the snippet in index.html).
 const THEME_FONTS = {
   christmas: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap",
@@ -43,8 +43,8 @@ const THEME_FONTS = {
     "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap",
   // Only the board's two wordmarks get display faces; all reading text is Plus Jakarta Sans (loaded globally).
   dreamer: "https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Silkscreen:wght@400;700&display=swap",
-  // Serif display + script name + handwritten note + typewriter labels; body text stays in the global sans.
-  "her-era": "https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Pinyon+Script&display=swap",
+  // One minimalist sans carries all reading text; only the login script wordmark loads a display face.
+  "her-era": "https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap",
 };
 // Content-type colors per theme (default: PALETTE).
 const THEME_PALETTES = {
