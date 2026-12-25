@@ -1,0 +1,286 @@
+/* Minimalist: a quiet technical dashboard with dotted paper and pink signal accents.
+   The reference's green is intentionally replaced by pink; everything is opt-in. */
+.tp-minimalist {
+  background:
+    radial-gradient(circle, #171a1726 1px, transparent 1.2px) 0 0 / 12px 12px,
+    #f7f8f3;
+  border: 2px solid #171a17;
+  border-radius: 0;
+  padding: 10px;
+}
+.tp-minimalist i { height: 3px; border-radius: 0; background: #171a17; }
+.tp-minimalist i:nth-child(1) { width: 58%; height: 11px; background: #f06b9f; }
+.tp-minimalist i:nth-child(2) { width: 82%; opacity: 0.45; }
+.tp-minimalist em {
+  width: 25px; height: 25px; right: 9px; bottom: 9px;
+  border: 2px solid #171a17; border-radius: 0; background: #f06b9f;
+}
+
+:root[data-theme="minimalist"] {
+  --bg: #f7f8f3;
+  --bg-2: #eceee7;
+  --surface: #fbfcf7;
+  --surface-2: #eef0e9;
+  --text: #171a17;
+  --muted: #626a63;
+  --line: #aab2a7;
+  --accent: #f06b9f;
+  --accent-2: #f7a8c4;
+  --accent-soft: #fbe4ed;
+  --ok: #a83262;
+  --ok-soft: #fbe4ed;
+  --warn: #8a5a17;
+  --warn-soft: #fff0d6;
+  --danger: #b42345;
+  --ink: #171a17;
+  --grid: #d5dad0;
+  --shadow: 3px 3px 0 var(--grid);
+  --shadow-lg: 7px 7px 0 #171a1726;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+
+[data-theme="minimalist"] body {
+  background:
+    radial-gradient(circle, #171a1728 1px, transparent 1.25px) 0 0 / 18px 18px,
+    linear-gradient(135deg, #f06b9f12, transparent 42%),
+    var(--bg);
+  background-attachment: fixed;
+  font-size: 14px;
+}
+[data-theme="minimalist"] ::selection { background: var(--accent); color: var(--text); }
+[data-theme="minimalist"] :is(h1, h2, h3, .brand, .card-title, .title-input) {
+  font-family: var(--font); font-weight: 800; letter-spacing: -0.02em;
+}
+[data-theme="minimalist"] :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+[data-theme="minimalist"] .app { max-width: 1120px; padding: 0 24px 120px; }
+
+/* The frame is square and inked, with a small offset shadow like a printed worksheet. */
+[data-theme="minimalist"] .topbar {
+  margin-top: 16px; padding: 14px 16px;
+  background: var(--surface); border: 2px solid var(--text); border-radius: 0;
+  box-shadow: 4px 4px 0 var(--text); backdrop-filter: none;
+}
+[data-theme="minimalist"] .brand {
+  font-family: var(--mono); font-size: 19px; font-weight: 800;
+  letter-spacing: -0.04em; text-transform: uppercase;
+}
+[data-theme="minimalist"] :is(.brand-mark, .login-card .logo-badge) {
+  width: 36px; height: 36px; flex: none;
+  border: 2px solid var(--text); border-radius: 0;
+  background: var(--accent); color: var(--text); font-size: 0;
+}
+[data-theme="minimalist"] :is(.brand-mark, .login-card .logo-badge)::before {
+  content: "CS"; font: 800 10px/1 var(--mono); color: var(--text); letter-spacing: -0.05em;
+}
+[data-theme="minimalist"] .search svg { color: var(--text); }
+[data-theme="minimalist"] .search input {
+  padding: 10px 13px 10px 38px; border: 2px solid var(--text); border-radius: 0;
+  background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 12px;
+}
+[data-theme="minimalist"] .search input::placeholder { color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+[data-theme="minimalist"] .icon-btn {
+  width: 42px; height: 42px; border: 2px solid var(--text); border-radius: 0;
+  background: var(--surface); color: var(--text);
+}
+[data-theme="minimalist"] .icon-btn:hover { background: var(--accent-soft); color: var(--text); }
+[data-theme="minimalist"] .icon-btn.active { background: var(--accent); color: var(--text); }
+
+/* Buttons and fields use the same crisp, labeled control language as the reference. */
+[data-theme="minimalist"] :is(.btn, .icon-btn, .chip, .mini-btn, .badge, .status, .theme-card,
+  .posted-control-card, .check, .tag, .rem-chip, .reminder-box, .segmented, .segmented button,
+  .img-tile, .img-add, .pill-status, .meter, .meter span, .bulk-bar, .cal-item, .cal-num,
+  .cal-dots i, .tag button, input, select, textarea) { border-radius: 0; }
+[data-theme="minimalist"] .btn {
+  border: 2px solid var(--text); background: var(--surface); color: var(--text);
+  box-shadow: 3px 3px 0 var(--text); font-family: var(--mono); font-size: 11px;
+  font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+}
+[data-theme="minimalist"] .btn:hover { background: var(--accent-soft); }
+[data-theme="minimalist"] .btn-primary { background: var(--accent); color: var(--text); }
+[data-theme="minimalist"] .btn-primary:hover { background: var(--accent-2); }
+[data-theme="minimalist"] .btn-ghost { background: var(--surface); }
+[data-theme="minimalist"] .btn-danger-ghost { color: var(--danger); }
+[data-theme="minimalist"] .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--text); }
+[data-theme="minimalist"] :is(.field input, .field select, .field textarea, .input, .date-row input,
+  .adder input, .adder select, .tag-editor input, .recovery-banner select, .calendar-move select) {
+  border: 2px solid var(--text); background: var(--surface); color: var(--text);
+}
+[data-theme="minimalist"] :is(.field input:focus, .field select:focus, .field textarea:focus, .input:focus,
+  textarea:focus, input:focus) { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+[data-theme="minimalist"] .field > span,
+[data-theme="minimalist"] .group-label,
+[data-theme="minimalist"] .custom-row .label {
+  font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* Navigation and filters read like a compact index. */
+[data-theme="minimalist"] .tabs { gap: 6px; padding: 14px 0 10px; }
+[data-theme="minimalist"] .tabs a {
+  padding: 8px 12px; border: 2px solid var(--text); border-radius: 0;
+  background: var(--surface); color: var(--text); font-family: var(--mono);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+}
+[data-theme="minimalist"] .tabs a:hover { background: var(--accent-soft); color: var(--text); }
+[data-theme="minimalist"] .tabs a.active { background: var(--accent); color: var(--text); box-shadow: none; }
+[data-theme="minimalist"] .count {
+  min-width: 20px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 0;
+  background: var(--surface-2); color: var(--text); font-family: var(--mono); font-size: 10px;
+}
+[data-theme="minimalist"] .tabs a.active .count { background: var(--text); color: var(--accent); }
+[data-theme="minimalist"] .filter-row { padding: 2px 0 14px; }
+[data-theme="minimalist"] .chip {
+  padding: 7px 11px; border: 2px solid var(--text); background: var(--surface); color: var(--text);
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+}
+[data-theme="minimalist"] .chip:hover { background: var(--accent-soft); border-color: var(--accent); }
+[data-theme="minimalist"] .chip[aria-pressed="true"],
+[data-theme="minimalist"] .chip[aria-checked="true"] {
+  background: var(--chip-color, var(--accent)); border-color: var(--text); color: var(--text);
+  box-shadow: 2px 2px 0 var(--text);
+}
+[data-theme="minimalist"] .chip[aria-pressed="true"] .dot,
+[data-theme="minimalist"] .chip[aria-checked="true"] .dot { width: 7px; height: 7px; border-radius: 0; background: var(--text); }
+
+/* Caption cards are framed index cards rather than soft, floating bubbles. */
+[data-theme="minimalist"] .day-head {
+  align-items: center; margin: 8px 0 12px; padding: 0 0 8px; border-bottom: 2px solid var(--text);
+}
+[data-theme="minimalist"] .day-head h3 { font-family: var(--mono); font-size: 18px; text-transform: uppercase; }
+[data-theme="minimalist"] .day-head .muted { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+[data-theme="minimalist"] .cards { gap: 14px; }
+[data-theme="minimalist"] .card {
+  grid-template-columns: 8px 1fr; border: 2px solid var(--text); border-radius: 0;
+  background: var(--surface); box-shadow: 4px 4px 0 var(--text);
+}
+[data-theme="minimalist"] .card:hover { transform: translate(-1px, -1px); border-color: var(--text); box-shadow: 5px 5px 0 var(--text); }
+[data-theme="minimalist"] .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[data-theme="minimalist"] .card-bar { border-right: 2px solid var(--text); background: var(--type-color, var(--accent)); }
+[data-theme="minimalist"] .card-main { padding: 16px; }
+[data-theme="minimalist"] .card-time {
+  padding: 3px 7px; background: var(--text); color: var(--surface);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+[data-theme="minimalist"] .card-title { margin-top: 7px; font-family: var(--mono); font-size: 15px; text-transform: uppercase; }
+[data-theme="minimalist"] .card-caption { color: var(--text); font-size: 14px; line-height: 1.65; }
+[data-theme="minimalist"] .card-thumb { width: 72px; height: 72px; border: 2px solid var(--text); background: var(--surface-2); }
+[data-theme="minimalist"] .card-thumb span { border-radius: 0; background: var(--text); color: var(--surface); }
+[data-theme="minimalist"] .badge {
+  padding: 3px 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.03em; text-transform: uppercase;
+}
+[data-theme="minimalist"] .badge.type {
+  border-color: var(--type-color); background: color-mix(in srgb, var(--type-color) 32%, var(--surface)); color: var(--text);
+}
+[data-theme="minimalist"] .status { border: 1px solid currentColor; background: transparent; font-family: var(--mono); font-size: 10px; }
+[data-theme="minimalist"] .status-idea { background: var(--accent-soft); color: var(--ok); }
+[data-theme="minimalist"] .status-draft { background: var(--warn-soft); color: var(--warn); }
+[data-theme="minimalist"] .status-ready { background: var(--ok-soft); color: var(--ok); }
+[data-theme="minimalist"] .status-posted { background: var(--surface-2); color: var(--muted); }
+[data-theme="minimalist"] .mini-btn {
+  padding: 5px 9px; border: 1px solid var(--text); background: var(--surface); color: var(--text);
+  font-family: var(--mono); font-size: 10px; font-weight: 800; text-transform: uppercase;
+}
+[data-theme="minimalist"] .mini-btn:hover { background: var(--accent-soft); }
+[data-theme="minimalist"] .mini-btn.ok { color: var(--ok); }
+[data-theme="minimalist"] .mini-btn.danger { color: var(--danger); }
+[data-theme="minimalist"] .card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent), 4px 4px 0 var(--text); }
+
+/* Settings, calendar and the daily reading stay in the same visual system. */
+[data-theme="minimalist"] :is(.panel, .cal, .empty-state) {
+  border: 2px solid var(--text); border-radius: 0; background: var(--surface); box-shadow: 4px 4px 0 var(--grid);
+}
+[data-theme="minimalist"] .panel h2 { font-family: var(--mono); font-size: 16px; letter-spacing: -0.03em; text-transform: uppercase; }
+[data-theme="minimalist"] .panel > p.muted { color: var(--muted); }
+[data-theme="minimalist"] .theme-card { border: 2px solid var(--line); background: var(--surface); box-shadow: none; }
+[data-theme="minimalist"] .theme-card:hover { border-color: var(--text); }
+[data-theme="minimalist"] .theme-card[aria-checked="true"] { border-color: var(--text); box-shadow: 3px 3px 0 var(--accent); }
+[data-theme="minimalist"] .theme-card[aria-checked="true"] b::after { color: var(--ok); }
+[data-theme="minimalist"] .check { border: 1px solid var(--line); background: var(--surface); }
+[data-theme="minimalist"] .check:has(input:checked) { border-color: var(--text); background: var(--accent-soft); }
+[data-theme="minimalist"] .tag { border: 1px solid var(--line); background: var(--surface-2); color: var(--text); }
+[data-theme="minimalist"] .tag .dot { border-radius: 0; }
+[data-theme="minimalist"] .posted-control-card { border: 2px solid var(--line); background: var(--surface); }
+[data-theme="minimalist"] .posted-control-card[aria-checked="true"] { border-color: var(--text); box-shadow: 3px 3px 0 var(--accent); }
+[data-theme="minimalist"] .cal { overflow: hidden; }
+[data-theme="minimalist"] .cal-head h2 { font-family: var(--mono); font-size: 22px; text-transform: uppercase; }
+[data-theme="minimalist"] .cal-dow { border-color: var(--text); background: var(--text); color: var(--surface); font-family: var(--mono); font-size: 10px; }
+[data-theme="minimalist"] .cal-cell { border-color: var(--line); }
+[data-theme="minimalist"] .cal-cell:hover { background: var(--accent-soft); }
+[data-theme="minimalist"] .cal-cell.selected { background: var(--accent-soft); }
+[data-theme="minimalist"] .cal-cell.today .cal-num { border: 2px solid var(--text); background: var(--accent); color: var(--text); }
+[data-theme="minimalist"] .cal-item {
+  border: 1px solid color-mix(in srgb, var(--type-color) 70%, var(--text)); background: color-mix(in srgb, var(--type-color) 32%, var(--surface)); color: var(--text);
+}
+[data-theme="minimalist"] .cal-dots i { border-radius: 0; }
+[data-theme="minimalist"] .daily-inspiration {
+  --daily-ink: var(--text); --daily-muted: var(--muted);
+  justify-items: start; padding: 20px; text-align: left;
+  border: 2px solid var(--text); border-top: 6px solid var(--accent); border-radius: 0;
+  background:
+    linear-gradient(#171a1708 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, #171a1708 1px, transparent 1px) 0 0 / 28px 100%,
+    var(--surface);
+  box-shadow: 4px 4px 0 var(--text);
+}
+[data-theme="minimalist"] .daily-inspiration h2 { font-family: var(--font); font-size: clamp(22px, 3.5vw, 29px); letter-spacing: -0.03em; }
+[data-theme="minimalist"] :is(.daily-meta, .daily-label, .daily-reading figcaption, .daily-footnote, .daily-source) { font-family: var(--mono); }
+[data-theme="minimalist"] .daily-label { color: var(--ok); text-transform: uppercase; }
+[data-theme="minimalist"] .daily-ornament { color: var(--accent); }
+
+/* Editor and login use the same worksheet frame, without covering the writing area. */
+[data-theme="minimalist"] .editor { border: 2px solid var(--text); border-radius: 0; background: var(--surface); box-shadow: 7px 7px 0 #171a1740; }
+[data-theme="minimalist"] .editor::backdrop { background: #171a1770; backdrop-filter: none; }
+[data-theme="minimalist"] .editor-head { border-bottom: 2px solid var(--text); background: var(--surface-2); }
+[data-theme="minimalist"] .editor-head h2 { font-family: var(--mono); font-size: 16px; text-transform: uppercase; }
+[data-theme="minimalist"] .title-input { font-family: var(--mono); font-size: 20px; text-transform: uppercase; }
+[data-theme="minimalist"] .caption-wrap {
+  min-width: 0; border: 2px solid var(--text); border-top: 6px solid var(--accent); border-radius: 0;
+  background: var(--surface); box-shadow: 4px 4px 0 var(--grid);
+}
+[data-theme="minimalist"] .caption-wrap textarea,
+[data-theme="minimalist"] .notes textarea {
+  border: 2px solid var(--text); border-radius: 0; background-color: var(--surface-2);
+  background-image: linear-gradient(#171a170b 1px, transparent 1px);
+  background-size: 100% 28px; color: var(--text); font-family: var(--mono); font-size: 14px; line-height: 1.75;
+}
+[data-theme="minimalist"] .caption-wrap textarea:focus,
+[data-theme="minimalist"] .notes textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+[data-theme="minimalist"] .caption-tools { flex-wrap: wrap; }
+[data-theme="minimalist"] .segmented { border: 2px solid var(--text); background: var(--surface-2); }
+[data-theme="minimalist"] .segmented button { color: var(--muted); font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+[data-theme="minimalist"] .segmented button[aria-checked="true"] { background: var(--accent); color: var(--text); box-shadow: none; }
+[data-theme="minimalist"] .img-tile, [data-theme="minimalist"] .img-add { border: 2px solid var(--text); background: var(--surface); }
+[data-theme="minimalist"] .bulk-bar { border: 2px solid var(--text); background: var(--surface); box-shadow: 4px 4px 0 var(--text); }
+[data-theme="minimalist"] .fab {
+  border: 2px solid var(--text); border-radius: 0; background: var(--accent); color: var(--text);
+  box-shadow: 4px 4px 0 var(--text); font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+}
+[data-theme="minimalist"] .toast { border: 2px solid var(--text); border-radius: 0; background: var(--text); color: var(--surface); box-shadow: 4px 4px 0 var(--accent); }
+[data-theme="minimalist"] .toast.error { background: var(--danger); color: #fff; }
+[data-theme="minimalist"] .login-card {
+  position: relative; padding: 34px 30px; border: 2px solid var(--text); border-radius: 0;
+  background: var(--surface); box-shadow: 7px 7px 0 var(--text); text-align: left;
+}
+[data-theme="minimalist"] .login-card::before { content: ""; position: absolute; top: -2px; left: -2px; right: -2px; height: 7px; background: var(--accent); }
+[data-theme="minimalist"] .login-card h1 { margin-top: 18px; font-family: var(--mono); font-size: 32px; text-transform: uppercase; }
+[data-theme="minimalist"] .login-card .field > span { font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+
+@media (max-width: 640px) {
+  [data-theme="minimalist"] .app { padding: 0 12px 110px; }
+  [data-theme="minimalist"] .topbar { margin-top: 10px; padding: 12px; box-shadow: 3px 3px 0 var(--text); }
+  [data-theme="minimalist"] .brand { font-size: 16px; }
+  [data-theme="minimalist"] :is(.brand-mark, .login-card .logo-badge) { width: 32px; height: 32px; }
+  [data-theme="minimalist"] .tabs a { padding: 7px 9px; font-size: 10px; }
+  [data-theme="minimalist"] .card-main { padding: 13px; }
+  [data-theme="minimalist"] .card { box-shadow: 3px 3px 0 var(--text); }
+  [data-theme="minimalist"] .editor { border: 0; }
+  [data-theme="minimalist"] .caption-wrap textarea,
+  [data-theme="minimalist"] .notes textarea { padding: 13px; font-size: 16px; }
+  [data-theme="minimalist"] .fab { padding: 14px; }
+}
