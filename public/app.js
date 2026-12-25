@@ -30,8 +30,11 @@ const THEMES = [
   { id: "christmas", name: "Christmas", desc: "Evergreen, cranberry & golden details. A little holiday magic for your captions.", preview: "tp-christmas" },
   { id: "minimalist", name: "Minimalist", desc: "Crisp grid, inked panels & a soft pastel pink accent.", preview: "tp-minimalist" },
   { id: "ghibli", name: "Ghibli", desc: "Watercolor skies, storybook panels & a little woodland magic.", preview: "tp-ghibli" },
+  { id: "spirited-away", name: "Spirited Away", desc: "Lantern light, river mist & a little spirit-world wonder.", preview: "tp-spirited-away" },
+  { id: "howls-moving-castle", name: "Howl's Moving Castle", desc: "Copper gears, old parchment & a whimsical clockwork tale.", preview: "tp-howls-moving-castle" },
+  { id: "whisper-of-the-heart", name: "Whisper of the Heart", desc: "Moonlit roses, handwritten notes & a gentle cat's-eye view.", preview: "tp-whisper-of-the-heart" },
 ];
-const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", ghibli: "#f4f0e4" };
+const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", ghibli: "#f4f0e4", "spirited-away": "#eaf2ee", "howls-moving-castle": "#f3eadb", "whisper-of-the-heart": "#f7eee8" };
 // Extra fonts are only downloaded when their theme is picked (keep in sync with the snippet in index.html).
 const THEME_FONTS = {
   christmas: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap",
@@ -39,6 +42,9 @@ const THEME_FONTS = {
   cyber: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
   matcha:
     "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap",
+  "spirited-away": "https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap",
+  "howls-moving-castle": "https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=IM+Fell+English:ital@0;1&display=swap",
+  "whisper-of-the-heart": "https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap",
 };
 // Content-type colors per theme (default: PALETTE).
 const THEME_PALETTES = {
@@ -52,6 +58,12 @@ const THEME_PALETTES = {
   minimalist: ["#e7a6bc", "#efb7c9", "#f2c4d4", "#e9b3c5", "#d8a7ba", "#e5b8c8", "#cdb4db", "#b8c0cc", "#e7b7c8", "#f0c8d7"],
   // Forest, earth and sky colors for the Ghibli storybook palette.
   ghibli: ["#416b4f", "#8a5a44", "#806b3f", "#4f7180", "#75617e", "#9a5b62", "#5d7350", "#7b6650", "#526b78", "#6f5b3f"],
+  // River mist, indigo and vermilion for Spirited Away.
+  "spirited-away": ["#276f73", "#3f5f8a", "#a34f3f", "#536b46", "#6b4c78", "#315b6b", "#8a6234", "#3e6652", "#7b3f55", "#4b5560"],
+  // Copper, slate and old parchment for Howl's Moving Castle.
+  "howls-moving-castle": ["#8a4f32", "#3f5268", "#5c6542", "#76404b", "#4c6270", "#806126", "#3f5d4c", "#65506d", "#8b5540", "#355f62"],
+  // Dusty rose, moon blue and garden green for Whisper of the Heart.
+  "whisper-of-the-heart": ["#9a5968", "#4f6b58", "#75627f", "#526f82", "#806047", "#86672f", "#5d704e", "#76506a", "#4e7470", "#804652"],
 };
 const THEME_CONFETTI = {
   christmas: ["#9b3348", "#2c614b", "#d9b86e", "#fffdf6", "#a8c9af"],
@@ -61,6 +73,9 @@ const THEME_CONFETTI = {
   matcha: ["#6b8f47", "#9cb86a", "#c5d8a4", "#f3eee1", "#e8b4b8", "#4e6b3a"],
   minimalist: ["#e7a6bc", "#efb7c9", "#171a17", "#fbfcf7", "#d8b4fe", "#f2c4d4"],
   ghibli: ["#416b4f", "#86a66f", "#d5a64f", "#cfe4e8", "#fffaf0", "#8a5a44"],
+  "spirited-away": ["#276f73", "#c59a4a", "#a34f3f", "#c7e0df", "#fffaf0", "#536b46"],
+  "howls-moving-castle": ["#8a4f32", "#c28b3c", "#3f5268", "#f3eadb", "#fff8e9", "#76404b"],
+  "whisper-of-the-heart": ["#9a5968", "#c49a58", "#75627f", "#d7e2e5", "#fffaf5", "#4f6b58"],
 };
 
 function currentTheme() {
