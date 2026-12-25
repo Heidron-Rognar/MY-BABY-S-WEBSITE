@@ -10,36 +10,38 @@ const css = readFileSync(new URL("../public/her-era.css", import.meta.url), "utf
 
 test("Her Era has its own picker entry, browser color, palette, confetti and fonts", () => {
   assert.match(app, /id: "her-era", name: "Her Era"/);
-  assert.match(app, /"her-era": "#504030"/);
+  assert.match(app, /"her-era": "#ece7da"/);
   assert.match(app, /const THEME_PALETTES = \{[\s\S]*?"her-era": \[/);
   assert.match(app, /const THEME_CONFETTI = \{[\s\S]*?"her-era": \[/);
   const fonts = runInNewContext(`(${app.match(/const THEME_FONTS = (\{\s*christmas:[\s\S]*?\n\});/)[1]})`);
   const families = new URL(fonts["her-era"]).searchParams.getAll("family");
-  assert.deepEqual(families.map((f) => f.split(":")[0]).sort(), ["Caveat", "Cormorant Garamond", "IBM Plex Mono", "Pinyon Script"]);
+  // Minimalist only: one clean sans everywhere readable; the script survives solely as the login wordmark.
+  assert.deepEqual(families.map((f) => f.split(":")[0]), ["Pinyon Script"]);
+  assert.doesNotMatch(fonts["her-era"], /Caveat|Cormorant|IBM Plex Mono/);
   assert.match(css, /--font: "Plus Jakarta Sans"/);
-  assert.match(css, /--serif: "Cormorant Garamond"/);
   assert.match(css, /--script: "Pinyon Script"/);
-  assert.match(css, /--hand: "Caveat"/);
-  assert.match(css, /--mono: "IBM Plex Mono"/);
+  assert.doesNotMatch(css, /Cormorant|Caveat|IBM Plex Mono|--serif:|--hand:|--mono:/);
+  assert.match(css, /:is\(h1, h2, h3, \.brand, \.card-title, \.title-input, \.panel h2, \.cal-head h2\) \{\s*font-family: var\(--font\)/);
   assert.match(html, /href="\/her-era\.css"/);
   assert.equal(greetingForTheme("her-era").label, "THE HER ERA RULES");
   assert.equal(greetingForTheme("her-era").title, "Walk in like you own it.");
 });
 
-test("Her Era copies the boards' pieces — brown desk, polka paper, forms, binder tabs, rings — with new words", () => {
+test("Her Era copies the boards' pieces on light polka paper — with new words", () => {
+  // Background: the boards' polka-dot paper spread light across the desk (no more dark brown).
+  assert.match(css, /radial-gradient\(var\(--polka\) 1\.7px, transparent 2\.2px\) 0 0 \/ 22px 22px,\s*#ece7da/);
+  assert.match(css, /--bg: #ece7da;/);
+  assert.doesNotMatch(css, /background:\s*radial-gradient\(ellipse 90% 60% at 50% 0%, #6b5844[^)]*\),\s*#504030/);
+  assert.ok(css.includes("#bbb7ab"), "khaki binder sampled from cover");
   // Login: membership form / ID card — polka strip, script name, barcode, clip.
   assert.match(html, /era-login-script" aria-hidden="true">Her Era<\/span>/);
   assert.match(html, /era-login-kicker" aria-hidden="true">MEMBER Nº 01 · HER ERA CLUB<\/span>/);
   assert.match(html, /era-login-rule" aria-hidden="true">MAIN CHARACTER ENERGY · EST\. FOREVER<\/span>/);
   assert.match(css, /radial-gradient\(var\(--polka\) 2px, transparent 2\.5px\) 0 0 \/ 14px 14px, #e6edf2/);
   assert.match(css, /\.era-barcode \{[^}]*repeating-linear-gradient\(90deg, #3f372b/);
-  // Top bar: the application form's own wordmark and member fine print.
-  assert.match(css, /content: "Her Era Club"; font-family: var\(--serif\)/);
+  // Top bar: the application form's own wordmark and member fine print, now in the one sans.
+  assert.match(css, /content: "Her Era Club"; font-family: var\(--font\)/);
   assert.match(css, /content: "MEMBER Nº 01 · MAIN CHARACTER"/);
-  // Body: the sampled brown desk; binder khaki carries the editor.
-  assert.match(css, /#504030;\n\}/);
-  assert.ok(css.includes("#504030"));
-  assert.ok(css.includes("#bbb7ab"), "khaki binder sampled from cover");
   // Tabs: binder divider tabs in the board's sampled tab colors, slanted edge and all.
   for (const color of ["#b5bfc1", "#615346", "#b5a68f", "#decccc"]) assert.ok(css.includes(color), `${color} tab color present`);
   assert.match(css, /clip-path: polygon\(0 0, calc\(100% - 14px\) 0, 100% 100%, 0 100%\)/);
@@ -48,7 +50,7 @@ test("Her Era copies the boards' pieces — brown desk, polka paper, forms, bind
   assert.match(css, /url\('\/her-era-clip\.svg'\)/);
   // Daily card: the taped note, rewritten empowering; editor: scalloped postcard head.
   assert.match(html, /era-daily-note" aria-hidden="true">she plans\. she posts\. she wins\.<\/span>/);
-  assert.match(css, /font-family: var\(--hand\)/);
+  assert.match(css, /\.era-daily-note \{[^}]*font-size: 15px/);
   assert.match(html, /<span>soft power, loud results<\/span>/);
   assert.match(html, /<small>THIS PLANNER BELONGS TO HER<\/small>/);
   // The boards' own wording stays out.

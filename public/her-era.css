@@ -1,8 +1,9 @@
-/* Her Era: the archival planner boards copied piece by piece — brown desk with
-   polka-dot paper, membership-application forms, a taped handwritten note,
-   the ID card, and the khaki binder with rings and divider tabs. Colors are
-   sampled from the boards. The boards' own words are replaced with chic,
-   empowering lines throughout. Reading text stays in the global sans. */
+/* Her Era: the archival planner boards, lightened — everything sits on pale
+   polka-dot paper instead of the dark desk. Colors are sampled from the boards.
+   One minimalist sans (Plus Jakarta Sans, loaded for every theme) carries all
+   reading text; the script face survives only in the big login wordmark, the
+   way the board's own name is lettered. The boards' words are replaced with
+   chic, empowering lines throughout. */
 .era-only { display: none !important; }
 
 /* Picker swatch: a membership slip with its ID photo. */
@@ -17,8 +18,8 @@
 }
 
 :root[data-theme="her-era"] {
-  --bg: #504030;
-  --bg-2: #615346;
+  --bg: #ece7da;
+  --bg-2: #e6dfd0;
   --surface: #fdfcf7;
   --surface-2: #f1eee6;
   --text: #3f372b;
@@ -34,40 +35,38 @@
   --danger: #9c3d4e;
   --binder: #bbb7ab;
   --binder-line: #8f8d86;
-  --polka: #a9bfd2;
+  --polka: #b9c9d8;
   --tab-blue: #b5bfc1;
   --tab-brown: #615346;
   --tab-tan: #b5a68f;
   --tab-pink: #decccc;
-  --shadow: 4px 4px 0 #00000026, 0 10px 24px #00000030;
-  --shadow-lg: 6px 6px 0 #00000026, 0 24px 60px #00000055;
+  --shadow: 4px 4px 0 #50403026, 0 10px 24px #5040301f;
+  --shadow-lg: 6px 6px 0 #50403026, 0 24px 60px #50403038;
   --radius: 3px;
   --radius-sm: 2px;
   --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --script: "Pinyon Script", cursive;
-  --hand: "Caveat", cursive;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: light;
 }
 
 [data-theme="her-era"] body {
-  /* The boards' brown desk; cream and white papers get pinned on top of it. */
+  /* The boards' polka-dot paper, stretched across the whole desk — light and airy. */
   background:
-    radial-gradient(ellipse 90% 60% at 50% 0%, #6b5844, transparent 70%),
-    #504030;
+    radial-gradient(ellipse 90% 55% at 50% 0%, #faf6ec, transparent 70%),
+    radial-gradient(var(--polka) 1.7px, transparent 2.2px) 0 0 / 22px 22px,
+    #ece7da;
   background-attachment: fixed;
   font-size: 15.5px;
 }
 [data-theme="her-era"] ::selection { background: var(--tab-pink); color: #3f372b; }
 [data-theme="her-era"] :is(h1, h2, h3, .brand, .card-title, .title-input, .panel h2, .cal-head h2) {
-  font-family: var(--serif); font-weight: 600; letter-spacing: 0;
+  font-family: var(--font); font-weight: 800; letter-spacing: -0.02em;
 }
 [data-theme="her-era"] :is(button, a, input, select, textarea):focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px;
 }
 
-/* Top bar: the membership application slipped onto the desk, polka paper first. */
+/* Top bar: the membership application slipped onto the paper, polka strip first. */
 [data-theme="her-era"] .app { max-width: 1060px; padding: 0 20px 120px; }
 [data-theme="her-era"] .topbar {
   position: relative; margin-top: 18px; padding: 30px 16px 14px;
@@ -82,12 +81,12 @@
 [data-theme="her-era"] .brand { align-items: center; }
 [data-theme="her-era"] .brand #brand-name { font-size: 0; line-height: 1; }
 [data-theme="her-era"] .brand #brand-name::before {
-  content: "Her Era Club"; font-family: var(--serif); font-weight: 700;
-  font-size: 26px; letter-spacing: 0.01em; color: #3f372b;
+  content: "Her Era Club"; font-family: var(--font); font-weight: 800;
+  font-size: 24px; letter-spacing: -0.02em; color: #3f372b;
 }
 [data-theme="her-era"] .brand #brand-name::after {
   content: "MEMBER Nº 01 · MAIN CHARACTER"; display: block;
-  font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: 0.18em; color: var(--muted);
+  font-family: var(--font); font-size: 9px; font-weight: 700; letter-spacing: 0.18em; color: var(--muted);
 }
 [data-theme="her-era"] .brand-mark {
   font-size: 0; border: 2px solid var(--surface); border-radius: 1px;
@@ -97,7 +96,7 @@
 [data-theme="her-era"] .search svg { color: #6f6455; }
 [data-theme="her-era"] .search input {
   padding: 9px 13px 9px 38px; border: 1px solid #b8bbbf; border-radius: 2px;
-  background: var(--surface); color: #3f372b; font-family: var(--mono); font-size: 13px;
+  background: var(--surface); color: #3f372b; font-size: 13.5px;
 }
 [data-theme="her-era"] .search input::placeholder { color: #8a8378; font-style: italic; }
 [data-theme="her-era"] .icon-btn {
@@ -114,7 +113,7 @@
 [data-theme="her-era"] .tabs a {
   padding: 9px 20px 10px; margin-bottom: -1px;
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
-  color: #3f372b; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  color: #3f372b; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
 }
 [data-theme="her-era"] .tabs a:nth-child(1) { background: var(--tab-blue); }
 [data-theme="her-era"] .tabs a:nth-child(2) { background: var(--tab-brown); color: #f8f7f3; }
@@ -126,9 +125,9 @@
 [data-theme="her-era"] .tabs a:nth-child(2) .count { background: #f8f7f3; color: #504030; }
 [data-theme="her-era"] .tabs a.active .count { background: var(--tab-pink); color: #3f372b; }
 
-/* Buttons, fields and chips: squared form controls with mono labels. */
+/* Buttons, fields and chips: squared form controls, one clean sans. */
 [data-theme="her-era"] .btn { border-radius: 2px; font-weight: 700; }
-[data-theme="her-era"] .btn-primary { background: #504030; border: 1px solid #504030; color: #f8f7f3; box-shadow: 3px 3px 0 #00000030; }
+[data-theme="her-era"] .btn-primary { background: #504030; border: 1px solid #504030; color: #f8f7f3; box-shadow: 3px 3px 0 #50403033; }
 [data-theme="her-era"] .btn-primary:hover { background: #615346; border-color: #615346; }
 [data-theme="her-era"] .btn-ghost { border: 1px solid #8f8d86; background: var(--surface); color: #3f372b; }
 [data-theme="her-era"] .btn-ghost:hover { background: var(--accent-soft); border-color: var(--accent); }
@@ -142,7 +141,7 @@
 [data-theme="her-era"] .field > span,
 [data-theme="her-era"] .group-label,
 [data-theme="her-era"] .custom-row .label {
-  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  font-family: var(--font); font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--muted);
 }
 [data-theme="her-era"] .chip { border: 1px solid #b8bbbf; border-radius: 2px; background: var(--surface); font-weight: 600; }
@@ -162,7 +161,7 @@
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
   color: #3f372b;
 }
-[data-theme="her-era"] .day-head h3 { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+[data-theme="her-era"] .day-head h3 { font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
 [data-theme="her-era"] .day-head .muted { font-size: 12px; font-weight: 600; color: var(--muted); }
 [data-theme="her-era"] .cards { gap: 16px; }
 [data-theme="her-era"] .card {
@@ -177,24 +176,24 @@
   background: url('/her-era-clip.svg') center / contain no-repeat;
   transform: rotate(-8deg); pointer-events: none; z-index: 2;
 }
-[data-theme="her-era"] .card:hover { transform: translateY(-2px); box-shadow: 5px 6px 0 #00000026, 0 16px 30px #00000038; }
+[data-theme="her-era"] .card:hover { transform: translateY(-2px); box-shadow: 5px 6px 0 #50403026, 0 16px 30px #5040302e; }
 [data-theme="her-era"] .card:focus-visible { outline: 3px solid var(--tab-blue); }
 [data-theme="her-era"] .card-main { padding: 18px 16px 16px; }
 [data-theme="her-era"] .card-time {
-  font-family: var(--mono); color: var(--accent); font-size: 11px; font-weight: 600;
+  color: var(--accent); font-size: 11px; font-weight: 800;
   letter-spacing: 0.16em; text-transform: uppercase;
 }
-[data-theme="her-era"] .card-title { font-size: 23px; margin-top: 5px; }
+[data-theme="her-era"] .card-title { font-size: 20px; margin-top: 5px; }
 [data-theme="her-era"] .card-caption { color: var(--text); font-size: 14.5px; line-height: 1.65; }
 [data-theme="her-era"] .card-notes { border-color: #b5a68f; background: #faf6ee; }
 [data-theme="her-era"] .card-notes a { color: var(--accent); }
 [data-theme="her-era"] .card-thumb { border: 3px solid var(--surface); border-radius: 1px; box-shadow: 0 1px 5px #3f372b45; filter: grayscale(0.35); }
-[data-theme="her-era"] .badge { border-radius: 2px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+[data-theme="her-era"] .badge { border-radius: 2px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 [data-theme="her-era"] .badge.type {
   border: 1px solid #b8bbbf;
   background: color-mix(in srgb, var(--type-color) 16%, var(--surface)); color: var(--text);
 }
-[data-theme="her-era"] .status { border-radius: 2px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+[data-theme="her-era"] .status { border-radius: 2px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 [data-theme="her-era"] .status-idea { background: #e9dfe4; color: #6b4a5a; }
 [data-theme="her-era"] .status-draft { background: var(--warn-soft); color: var(--warn); }
 [data-theme="her-era"] .status-ready { background: var(--tab-blue); color: #33424a; }
@@ -210,15 +209,15 @@
   border: 1px solid var(--binder-line); border-radius: 3px;
   background: var(--surface); box-shadow: var(--shadow);
 }
-[data-theme="her-era"] .panel h2 { font-size: 27px; font-style: italic; }
+[data-theme="her-era"] .panel h2 { font-size: 23px; }
 [data-theme="her-era"] .theme-card { border-radius: 3px; }
 [data-theme="her-era"] .theme-card:hover { border-color: var(--accent); }
-[data-theme="her-era"] .theme-card[aria-checked="true"] { border-color: #504030; box-shadow: 3px 3px 0 #00000030; }
+[data-theme="her-era"] .theme-card[aria-checked="true"] { border-color: #504030; box-shadow: 3px 3px 0 #50403033; }
 [data-theme="her-era"] .check { border-radius: 2px; }
 [data-theme="her-era"] .check:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 [data-theme="her-era"] .tag { border-radius: 2px; }
 [data-theme="her-era"] .posted-control-card { border-radius: 3px; }
-[data-theme="her-era"] .posted-control-card[aria-checked="true"] { border-color: #504030; box-shadow: 3px 3px 0 #00000030; }
+[data-theme="her-era"] .posted-control-card[aria-checked="true"] { border-color: #504030; box-shadow: 3px 3px 0 #50403033; }
 [data-theme="her-era"] .cal {
   overflow: hidden; background:
     linear-gradient(#b8bbbf33 1px, transparent 1px) 0 0 / 100% 34px,
@@ -226,8 +225,8 @@
     #f7f5ef;
   border-color: var(--binder-line); border-radius: 3px;
 }
-[data-theme="her-era"] .cal-head h2 { font-size: 30px; }
-[data-theme="her-era"] .cal-dow { background: #504030; color: #f8f7f3; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; }
+[data-theme="her-era"] .cal-head h2 { font-size: 27px; }
+[data-theme="her-era"] .cal-dow { background: #504030; color: #f8f7f3; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; }
 [data-theme="her-era"] .cal-cell { border-color: #d5d5d1; }
 [data-theme="her-era"] .cal-cell:hover { background: #efe9dd; }
 [data-theme="her-era"] .cal-cell.selected { background: #decccc66; }
@@ -257,24 +256,24 @@
   background: #e8e0ccb3; border-left: 1px dashed #c9bd9e; border-right: 1px dashed #c9bd9e;
   pointer-events: none;
 }
-[data-theme="her-era"] .daily-inspiration h2 { font-family: var(--serif); font-style: italic; font-size: 31px; line-height: 1.2; }
+[data-theme="her-era"] .daily-inspiration h2 { font-size: 27px; line-height: 1.25; }
 [data-theme="her-era"] .daily-label {
-  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--accent);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.2em; color: var(--accent);
 }
 [data-theme="her-era"] .daily-ornament { color: #83566b; font-size: 20px; }
 [data-theme="her-era"] .era-daily-note {
-  display: block !important; font-family: var(--hand); font-size: 27px; font-weight: 600;
-  color: #504030; transform: rotate(-1.5deg); margin: 2px 0 4px;
+  display: block !important; font-size: 15px; font-weight: 700; font-style: italic;
+  letter-spacing: 0.02em; color: #6f5a44; margin: 2px 0 4px;
 }
-[data-theme="her-era"] .daily-reading p { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.7; }
+[data-theme="her-era"] .daily-reading p { font-size: 16.5px; line-height: 1.75; }
 [data-theme="her-era"] .daily-fav-btn, [data-theme="her-era"] .daily-favs-toggle {
-  font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; border-radius: 2px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em; border-radius: 2px;
   border-color: #b08d94; color: #3f372b; background: var(--surface);
 }
 [data-theme="her-era"] .daily-fav-btn:hover, [data-theme="her-era"] .daily-favs-toggle:hover { background: var(--tab-pink); }
 [data-theme="her-era"] .daily-fav-btn[aria-pressed="true"] { background: var(--tab-pink); border-color: #b08d94; color: #3f372b; }
 [data-theme="her-era"] .daily-favs-head {
-  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: var(--accent);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent);
 }
 
 /* Editor: the open khaki binder — clipped cover, ring-bound page, scalloped
@@ -292,8 +291,8 @@
   transform: translateX(-50%) rotate(4deg);
   background: url('/her-era-clip.svg') center / contain no-repeat; pointer-events: none;
 }
-[data-theme="her-era"] .editor-head h2 { font-size: 23px; }
-[data-theme="her-era"] .title-input { font-size: 24px; }
+[data-theme="her-era"] .editor-head h2 { font-size: 20px; }
+[data-theme="her-era"] .title-input { font-size: 21px; }
 [data-theme="her-era"] .editor-body {
   margin: 14px; padding-left: 46px;
   border: 1px solid #a9a9a2; border-radius: 3px; background: var(--surface);
@@ -306,7 +305,7 @@
 }
 [data-theme="her-era"] .caption-wrap {
   min-width: 0; border: 1px solid #b8bbbf; border-radius: 2px; background: #fffdf8;
-  box-shadow: 3px 3px 0 #00000014;
+  box-shadow: 3px 3px 0 #5040301f;
 }
 [data-theme="her-era"] .era-letter-head {
   position: relative; display: grid !important; gap: 0; justify-items: center; text-align: center;
@@ -325,10 +324,10 @@
   background-size: 12px 8px; background-repeat: repeat-x;
 }
 [data-theme="her-era"] .era-letter-head small {
-  font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.22em; margin-top: 26px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.22em; margin-top: 26px;
 }
 [data-theme="her-era"] .era-letter-head span {
-  font-family: var(--serif); font-style: italic; font-size: 31px; line-height: 1.25;
+  font-size: 25px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3;
 }
 [data-theme="her-era"] .caption-wrap textarea,
 [data-theme="her-era"] .notes textarea {
@@ -348,7 +347,7 @@
 [data-theme="her-era"] .bulk-bar { border: 1px solid #8f8d86; border-radius: 3px; background: var(--surface); box-shadow: var(--shadow-lg); }
 [data-theme="her-era"] .fab {
   background: #504030; color: #f8f7f3; border: 1px solid #504030;
-  border-radius: 3px; box-shadow: 3px 3px 0 #00000040;
+  border-radius: 3px; box-shadow: 3px 3px 0 #50403040;
 }
 [data-theme="her-era"] .toast { border-radius: 2px; background: #504030; color: #f8f7f3; }
 [data-theme="her-era"] .toast.error { background: var(--danger); }
@@ -373,7 +372,7 @@
 [data-theme="her-era"] .login-card > * { position: relative; }
 [data-theme="her-era"] .login-card .logo-badge { display: none; }
 [data-theme="her-era"] .era-login-kicker {
-  display: block !important; font-family: var(--mono); font-size: 10px; font-weight: 600;
+  display: block !important; font-size: 10px; font-weight: 800;
   letter-spacing: 0.24em; color: var(--accent); margin-bottom: 2px;
 }
 [data-theme="her-era"] .era-login-script {
@@ -385,7 +384,7 @@
   background: repeating-linear-gradient(90deg, #3f372b 0 2px, transparent 2px 5px, #3f372b 5px 6px, transparent 6px 10px, #3f372b 10px 13px, transparent 13px 16px);
 }
 [data-theme="her-era"] .era-login-rule {
-  display: block !important; font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--muted);
+  display: block !important; font-size: 9px; font-weight: 700; letter-spacing: 0.2em; color: var(--muted);
 }
 [data-theme="her-era"] .era-stars {
   display: block !important; position: absolute; inset: 0; pointer-events: none;
@@ -396,25 +395,25 @@
 [data-theme="her-era"] .era-stars::after {
   content: "★"; position: absolute; top: 34px; right: 26px; color: #b08d57; font-size: 17px;
 }
-[data-theme="her-era"] .login-card h1 { font-size: 27px; margin: 14px 0 6px; }
+[data-theme="her-era"] .login-card h1 { font-size: 25px; margin: 14px 0 6px; }
 [data-theme="her-era"] .login-card .field { text-align: left; }
-[data-theme="her-era"] .login-card .field input { background: #fffdf8; font-family: var(--mono); }
-[data-theme="her-era"] .login-card .muted { color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 17px; }
+[data-theme="her-era"] .login-card .field input { background: #fffdf8; }
+[data-theme="her-era"] .login-card .muted { color: var(--muted); font-style: italic; font-size: 14.5px; }
 
 @media (max-width: 640px) {
   [data-theme="her-era"] .app { padding: 0 12px 110px; }
   [data-theme="her-era"] .topbar { margin-top: 14px; padding: 28px 12px 12px; }
-  [data-theme="her-era"] .brand #brand-name::before { font-size: 22px; }
+  [data-theme="her-era"] .brand #brand-name::before { font-size: 21px; }
   [data-theme="her-era"] .tabs { padding: 10px 8px 0; }
   [data-theme="her-era"] .tabs a { padding: 8px 12px 9px; font-size: 11px; }
   [data-theme="her-era"] .card-main { padding: 16px 14px 14px; }
   [data-theme="her-era"] .editor { border: 0; }
   [data-theme="her-era"] .editor-body { margin: 10px; padding-left: 38px; }
   [data-theme="her-era"] .era-letter-head { margin: 18px 12px 0; padding: 14px 14px 16px; }
-  [data-theme="her-era"] .era-letter-head span { font-size: 25px; }
+  [data-theme="her-era"] .era-letter-head span { font-size: 21px; }
   [data-theme="her-era"] .caption-wrap textarea,
   [data-theme="her-era"] .notes textarea { padding: 14px; font-size: 16px; }
-  [data-theme="her-era"] .era-daily-note { font-size: 24px; }
+  [data-theme="her-era"] .era-daily-note { font-size: 14px; }
   [data-theme="her-era"] .fab { padding: 12px 16px; }
   [data-theme="her-era"] .era-login-script { font-size: 52px; }
 }

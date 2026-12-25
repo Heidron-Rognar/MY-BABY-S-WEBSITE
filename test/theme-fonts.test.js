@@ -49,11 +49,11 @@ test("Bookish registers a separate font pairing, palette, and picker entry", () 
   assert.match(html, /href="\/bookish.css"/);
 });
 
-test("Her Era registers its serif/script/handwriting/mono pairing, palette, and picker entry", () => {
+test("Her Era registers its minimalist single-sans pairing, palette, and picker entry", () => {
   const families = new URL(runtimeFonts["her-era"]).searchParams.getAll("family").map((f) => f.split(":")[0]).sort();
-  assert.deepEqual(families, ["Caveat", "Cormorant Garamond", "IBM Plex Mono", "Pinyon Script"]);
+  assert.deepEqual(families, ["Pinyon Script"]);
   assert.match(app, /id: "her-era", name: "Her Era"/);
-  assert.match(app, /"her-era": "#504030"/);
+  assert.match(app, /"her-era": "#ece7da"/);
   assert.match(app, /const THEME_PALETTES = \{[\s\S]*?"her-era": \[/);
   assert.match(app, /const THEME_CONFETTI = \{[\s\S]*?"her-era": \[/);
   assert.match(html, /href="\/her-era\.css"/);
