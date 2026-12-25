@@ -44,7 +44,14 @@ test("Her Era copies the boards' pieces on light polka paper — with new words"
   assert.match(css, /content: "MEMBER Nº 01 · MAIN CHARACTER"/);
   // Tabs: binder divider tabs in the board's sampled tab colors, slanted edge and all.
   for (const color of ["#b5bfc1", "#615346", "#b5a68f", "#decccc"]) assert.ok(css.includes(color), `${color} tab color present`);
-  assert.match(css, /clip-path: polygon\(0 0, calc\(100% - 14px\) 0, 100% 100%, 0 100%\)/);
+  // Realistic folders: shaded gradient fronts, a raised tab bump, and the pop/lift animation.
+  assert.match(css, /background: linear-gradient\(180deg, #ccd6d9, #b5bfc1 48%, #9fb0b4\)/);
+  assert.match(css, /background: linear-gradient\(180deg, #eedcdc, #decccc 48%, #c9b0b0\)/);
+  assert.match(css, /\.tabs a::before \{[^}]*border-radius: 8px 12px 0 0/);
+  assert.match(css, /\.tabs a:hover \{[^}]*transform: translateY\(-5px\) rotate\(-1\.5deg\)/);
+  assert.match(css, /@keyframes era-folder-pop/);
+  assert.match(css, /animation: era-folder-pop 0\.55s[^}]*backwards/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\[data-theme="her-era"\] \.tabs a \{ animation: none; transition: none; \}/);
   // Cards: ruled form rows with the paperclip.
   assert.match(css, /linear-gradient\(transparent 0 43px, #d9d9d6 43px 44px, transparent 44px\)/);
   assert.match(css, /url\('\/her-era-clip\.svg'\)/);
@@ -58,16 +65,22 @@ test("Her Era copies the boards' pieces on light polka paper — with new words"
   assert.doesNotMatch(css, /Bunnies Club|NewJeans|Digital Planner|spicy ginger/i);
 });
 
-test("Her Era decorations are hidden elsewhere, local, and every override is scoped (no animation)", () => {
+test("Her Era decorations are hidden elsewhere, local, and every override is scoped (animation only on the folder tabs)", () => {
   assert.match(css, /\.era-only \{ display: none !important; \}/);
   const clean = css.replace(/\/\*[\s\S]*?\*\//g, "");
   for (const block of clean.split(/[{}]/)) {
     if (!block.trim() || block.includes(";") || block.trim().startsWith("@")) continue;
     for (const selector of block.trim().split(/,\s*(?=(?:\[|:root|\.tp|\.era-only))/)) {
+      if (/^(from|to|\d+%)/.test(selector)) continue; // @keyframes steps, not style rules
       assert.match(selector, /^(?::root)?\[data-theme="her-era"\]|^\.tp-her-era\b|^\.era-only\b/);
     }
   }
-  assert.doesNotMatch(css, /animation\s*:|https?:/, "Her Era scenery is static and local");
+  assert.doesNotMatch(css, /https?:/, "Her Era scenery is local");
+  // The one animation in the theme is the folder-tab pop/lift, scoped to the tabs and off under reduced motion.
+  for (const m of css.matchAll(/animation\s*:[^;]+;/g)) {
+    assert.match(m[0], /era-folder-pop|none/, "only the folder pop (or its reduced-motion off switch) animates");
+  }
+  assert.match(css, /\[data-theme="her-era"\] \.tabs a \{[^}]*animation: era-folder-pop/);
   for (const asset of ["her-era-clip.svg", "her-era-heart.svg"]) {
     assert.ok(existsSync(new URL(`../public/${asset}`, import.meta.url)), `${asset} exists`);
     const svg = readFileSync(new URL(`../public/${asset}`, import.meta.url), "utf8");
