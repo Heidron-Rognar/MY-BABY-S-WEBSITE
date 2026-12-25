@@ -12,6 +12,7 @@ const GREETINGS = {
   christmas: { label: "THE HOLIDAY STUDIO", title: "A little merry, a little grace.", ornament: "✧" },
   dreamer: { label: "LONG STORY SHORT", title: "do a little, do it daily", ornament: "✿" },
   "her-era": { label: "THE HER ERA RULES", title: "Walk in like you own it.", ornament: "♡" },
+  memoir: { label: "TO HER, WITH LOVE", title: "A memoir, written by her.", ornament: "✧" },
 };
 
 export function greetingForTheme(theme) {
