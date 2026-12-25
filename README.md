@@ -4,10 +4,10 @@ One place for all your social media captions: no more Google Docs, random notes,
 
 - **A daily moment of encouragement** in every theme: a greeting card with a World English Bible (WEB) verse and reference. **100 public-domain verses are bundled with the app**—no Bible API, subscription, or key setup. A per-device shuffle keeps the verse fixed for the local calendar day and changes it at midnight or when you return to the app.
 - **Recover unfinished edits** after a refresh or closed tab, with device-local text recovery and a “Keep draft & close” option. Photos still need to be saved or reattached.
-- **Reuse caption templates** across devices: save named structures with your caption, title, notes, type, and platforms.
+- **Reuse caption templates** across devices: save named structures with your caption, title, notes, and type.
 - **Move scheduled captions** by dragging them to another calendar day, or choose a caption and tap a destination on mobile or with a keyboard.
-- **Write captions** with a live character, word, and hashtag counter, plus warnings when a caption is too long for Instagram, TikTok, X, Threads, etc.
-- **Schedule them** with a date and time, a **content type** (Showcase, Relatable, Trend, Motivational, Feedbacks, Educational, Personal/Brand, Mini Quiz; editable in Settings), and **platforms**.
+- **Write captions** with a live character, word, and hashtag counter, plus a warning when a caption is too long for TikTok (the only platform this studio posts to).
+- **Schedule them** with a date and time and a **content type** (Showcase, Relatable, Trend, Motivational, Feedbacks, Educational, Personal/Brand, Mini Quiz; editable in Settings).
 - **Attach photos** (up to 10 per post). Paste, drag & drop or pick from your gallery. They're resized in your browser to max 2048 px so they fit the free database, and sent to you on Telegram at posting time. Videos aren't supported (too big for free storage), so paste a Drive link in the notes instead.
 - **See everything**: an Upcoming list, a month **Calendar**, **Ideas & drafts** (captions with no date yet), and a **Posted** archive you can search and reuse.
 - **Mark as posted your way**: **Settings → Marking captions as posted** lets you pick the **✓ Posted** button or a **checkbox** on each card (synced across devices). Either way, an **Undo** appears right after.
@@ -32,7 +32,7 @@ The editor automatically keeps unfinished text and scheduling selections in this
 
 - **Keep draft & close** closes the editor only after the device confirms the recovery copy was written. It does **not** save a post to the database or schedule reminders.
 - **Save** writes the caption to the server and clears its recovery copy. Closing and confirming **Discard** removes those unfinished edits, without deleting the previously saved caption.
-- Recovery includes title, caption, notes, content type, platforms, status, date/time, and reminder selection. **New photos, removals, and image order are not recovered.** Saved server photos remain attached; review attachments after restoring.
+- Recovery includes title, caption, notes, content type, status, date/time, and reminder selection. **New photos, removals, and image order are not recovered.** Saved server photos remain attached; review attachments after restoring.
 - If the original caption changed, recovery warns before restoring over its latest version. If it was deleted, the banner offers to recover the text as a new caption.
 - Recovery is **device-local, not synced or encrypted**. It remains on this browser after logout, but the banner is only shown after login. On a shared device, discard recovery copies before leaving. Private browsing, cleared site data, disabled storage, or storage limits can prevent recovery; the editor reports failures and still lets you save normally.
 
@@ -40,7 +40,7 @@ The editor automatically keeps unfinished text and scheduling selections in this
 
 Open **Reusable caption templates** in the caption editor. Give the current text a name and choose **Save current as template**. Templates sync with the application's database, so another signed-in device can use them after loading the app. There are up to 30 named templates; saving the same name offers to replace it.
 
-**Use template** copies its title, caption, notes, content type, and platforms into the editor (with confirmation before replacing text). It deliberately leaves the current date/time, photos, status, and reminders untouched. A template never publishes or schedules anything on its own. Deleting a template does not affect captions previously made from it. Version 2 JSON backups include templates and can bundle photos. CSV spreadsheets and older JSON exports contain caption records only; device-local recovery copies are never included.
+**Use template** copies its title, caption, notes, and content type into the editor (with confirmation before replacing text). It deliberately leaves the current date/time, photos, status, and reminders untouched. A template never publishes or schedules anything on its own. Deleting a template does not affect captions previously made from it. Version 2 JSON backups include templates and can bundle photos. CSV spreadsheets and older JSON exports contain caption records only; device-local recovery copies are never included.
 
 ### Calendar rescheduling
 
@@ -184,7 +184,7 @@ Only *your* Telegram chat can control the bot. The secret link from step 3 is wh
 - Which reminders to get (1 week, 3 days, 1 day, 3 hours, 1 hour, 30 min, 15 min before, at posting time, or any **custom** time up to 14 days before; max 8)
 - The morning summary time, or turn it off
 - Your time zone (default `Asia/Manila`)
-- Your own list of content types and platforms
+- Your own list of content types
 - The website's name (for example "Bea's Caption Studio" 💕)
 
 ## 🧑‍💻 Running it on your computer (optional)

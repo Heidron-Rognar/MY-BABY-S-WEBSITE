@@ -29,12 +29,8 @@ const THEMES = [
   { id: "beach", name: "Beach", desc: "Crystal-clear water, pearl seashells & a sunlit shoreline writing desk.", preview: "tp-beach" },
   { id: "christmas", name: "Christmas", desc: "Evergreen, cranberry & golden details. A little holiday magic for your captions.", preview: "tp-christmas" },
   { id: "minimalist", name: "Minimalist", desc: "Crisp grid, inked panels & a soft pastel pink accent.", preview: "tp-minimalist" },
-  { id: "ghibli", name: "Ghibli", desc: "Watercolor skies, storybook panels & a little woodland magic.", preview: "tp-ghibli" },
-  { id: "spirited-away", name: "Spirited Away", desc: "Lantern light, river mist & a little spirit-world wonder.", preview: "tp-spirited-away" },
-  { id: "howls-moving-castle", name: "Howl's Moving Castle", desc: "Copper gears, old parchment & a whimsical clockwork tale.", preview: "tp-howls-moving-castle" },
-  { id: "whisper-of-the-heart", name: "Whisper of the Heart", desc: "Moonlit roses, handwritten notes & a gentle cat's-eye view.", preview: "tp-whisper-of-the-heart" },
 ];
-const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", ghibli: "#f4f0e4", "spirited-away": "#eaf2ee", "howls-moving-castle": "#f3eadb", "whisper-of-the-heart": "#f7eee8" };
+const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3" };
 // Extra fonts are only downloaded when their theme is picked (keep in sync with the snippet in index.html).
 const THEME_FONTS = {
   christmas: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap",
@@ -42,9 +38,6 @@ const THEME_FONTS = {
   cyber: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
   matcha:
     "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap",
-  "spirited-away": "https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap",
-  "howls-moving-castle": "https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=IM+Fell+English:ital@0;1&display=swap",
-  "whisper-of-the-heart": "https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap",
 };
 // Content-type colors per theme (default: PALETTE).
 const THEME_PALETTES = {
@@ -56,14 +49,6 @@ const THEME_PALETTES = {
   matcha: ["#6b8f47", "#c0674a", "#c49a3a", "#7f9f86", "#8a5a7a", "#5b7a99", "#4e6b3a", "#b77b7b", "#8b6b4a", "#9a9a4a"],
   // Soft pink, rose, lavender and neutral fills stay readable with the minimalist ink.
   minimalist: ["#e7a6bc", "#efb7c9", "#f2c4d4", "#e9b3c5", "#d8a7ba", "#e5b8c8", "#cdb4db", "#b8c0cc", "#e7b7c8", "#f0c8d7"],
-  // Forest, earth and sky colors for the Ghibli storybook palette.
-  ghibli: ["#416b4f", "#8a5a44", "#806b3f", "#4f7180", "#75617e", "#9a5b62", "#5d7350", "#7b6650", "#526b78", "#6f5b3f"],
-  // River mist, indigo and vermilion for Spirited Away.
-  "spirited-away": ["#276f73", "#3f5f8a", "#a34f3f", "#536b46", "#6b4c78", "#315b6b", "#8a6234", "#3e6652", "#7b3f55", "#4b5560"],
-  // Copper, slate and old parchment for Howl's Moving Castle.
-  "howls-moving-castle": ["#8a4f32", "#3f5268", "#5c6542", "#76404b", "#4c6270", "#806126", "#3f5d4c", "#65506d", "#8b5540", "#355f62"],
-  // Dusty rose, moon blue and garden green for Whisper of the Heart.
-  "whisper-of-the-heart": ["#9a5968", "#4f6b58", "#75627f", "#526f82", "#806047", "#86672f", "#5d704e", "#76506a", "#4e7470", "#804652"],
 };
 const THEME_CONFETTI = {
   christmas: ["#9b3348", "#2c614b", "#d9b86e", "#fffdf6", "#a8c9af"],
@@ -72,10 +57,6 @@ const THEME_CONFETTI = {
   cyber: ["#f5c400", "#f5c400", "#f2f2f2", "#ffe27a", "#8d9096"],
   matcha: ["#6b8f47", "#9cb86a", "#c5d8a4", "#f3eee1", "#e8b4b8", "#4e6b3a"],
   minimalist: ["#e7a6bc", "#efb7c9", "#171a17", "#fbfcf7", "#d8b4fe", "#f2c4d4"],
-  ghibli: ["#416b4f", "#86a66f", "#d5a64f", "#cfe4e8", "#fffaf0", "#8a5a44"],
-  "spirited-away": ["#276f73", "#c59a4a", "#a34f3f", "#c7e0df", "#fffaf0", "#536b46"],
-  "howls-moving-castle": ["#8a4f32", "#c28b3c", "#3f5268", "#f3eadb", "#fff8e9", "#76404b"],
-  "whisper-of-the-heart": ["#9a5968", "#c49a58", "#75627f", "#d7e2e5", "#fffaf5", "#4f6b58"],
 };
 
 function currentTheme() {
@@ -108,20 +89,17 @@ function setTheme(id) {
   else document.documentElement.dataset.theme = id;
   applyThemeChrome();
 }
+// A theme saved before some looks were removed falls back to Auto instead of a missing stylesheet.
+if (document.documentElement.dataset.theme && !THEMES.some((t) => t.id === document.documentElement.dataset.theme)) {
+  delete document.documentElement.dataset.theme;
+  try {
+    localStorage.setItem("cs-theme", "auto");
+  } catch {}
+}
 applyThemeChrome();
 const STATUS_LABELS = { idea: "Idea", draft: "Draft", ready: "Ready", posted: "Posted" };
-// Character / hashtag limits per platform (used for gentle warnings in the editor).
-const LIMITS = {
-  instagram: { chars: 2200, hashtags: 30 },
-  tiktok: { chars: 4000 },
-  facebook: { chars: 63206 },
-  youtube: { chars: 5000 },
-  threads: { chars: 500 },
-  x: { chars: 280 },
-  twitter: { chars: 280 },
-  linkedin: { chars: 3000 },
-  pinterest: { chars: 500 },
-};
+// Captions are posted to TikTok only, so the editor warns against TikTok's character limit.
+const TIKTOK_CHAR_LIMIT = 4000;
 const REMINDER_CHOICES = [
   [10080, "1 week before"],
   [4320, "3 days before"],
@@ -575,7 +553,6 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
       </div>
       <div class="card-foot">
         ${p.content_type ? `<span class="badge type">${esc(p.content_type)}</span>` : ""}
-        ${(p.platforms || []).map((x) => `<span class="badge">${esc(x)}</span>`).join("")}
         <span class="spacer"></span>
         ${caption ? `<button class="mini-btn" data-act="copy" title="Copy caption">${ICON_COPY}Copy</button>` : ""}
         ${p.status !== "posted" && !postCheck ? `<button class="mini-btn ok" data-act="posted" title="Mark as posted">${ICON_CHECK}Posted</button>` : ""}
@@ -1157,11 +1134,9 @@ const ed = {
   time: $("#f-time"),
   notes: $("#f-notes"),
   types: $("#f-types"),
-  platforms: $("#f-platforms"),
   status: $("#f-status"),
 };
 let edType = "";
-let edPlatforms = [];
 let edStatus = "draft";
 let edReminders = null; // null = use defaults from Settings, array = custom minutes for this post
 let edImages = []; // { id, width, height } for saved images, { key, pending: true, blob, thumb, url } for new ones
@@ -1201,7 +1176,7 @@ function captureRecovery() {
     postId: state.editing?.id || previous?.postId || null,
     sourceUpdatedAt: state.editing?.updated_at || "", updatedAt: new Date().toISOString(),
     title: ed.title.value, caption: ed.caption.value, notes: ed.notes.value,
-    date: ed.date.value, time: ed.time.value, content_type: edType, platforms: edPlatforms,
+    date: ed.date.value, time: ed.time.value, content_type: edType,
     status: edStatus, reminder_offsets: edReminders,
     imagesNotRecovered: recoveryImageWarning || edImages.some((i) => i.pending) || edRemovedImages.length > 0,
   });
@@ -1215,7 +1190,7 @@ function captureRecovery() {
 function restoreEditorDraft(draft) {
   ed.title.value = draft.title; ed.caption.value = draft.caption; ed.notes.value = draft.notes;
   ed.date.value = draft.date; ed.time.value = draft.time;
-  edType = draft.content_type; edPlatforms = [...draft.platforms];
+  edType = draft.content_type;
   edStatus = state.editing || !draft.postId ? draft.status : "draft";
   edReminders = draft.reminder_offsets;
   recoveryImageWarning = draft.imagesNotRecovered;
@@ -1277,7 +1252,7 @@ $("#save-template").addEventListener("click", async () => {
   const index = templates.findIndex((t) => t.name.toLowerCase() === name.toLowerCase());
   if (index >= 0 && !confirm(`Replace the template “${name}”?`)) return;
   if (index < 0 && templates.length >= 30) return toast("You can save up to 30 templates. Delete one first.", "error");
-  const template = { name, title: ed.title.value, caption: ed.caption.value, notes: ed.notes.value, content_type: edType, platforms: [...edPlatforms] };
+  const template = { name, title: ed.title.value, caption: ed.caption.value, notes: ed.notes.value, content_type: edType };
   if (index >= 0) templates[index] = template; else templates.push(template);
   if (await updateTemplates(templates)) $("#template-name").value = "";
 });
@@ -1285,9 +1260,9 @@ $("#apply-template").addEventListener("click", () => {
   const selected = $("#template-choice").value;
   const template = selected === "" ? null : state.settings.caption_templates?.[Number(selected)];
   if (!template) return toast("Choose a template first", "error");
-  if ((ed.title.value || ed.caption.value || ed.notes.value) && !confirm("Replace the current title, caption, notes, type and platforms? The date, photos, status and reminders will stay unchanged.")) return;
+  if ((ed.title.value || ed.caption.value || ed.notes.value) && !confirm("Replace the current title, caption, notes and type? The date, photos, status and reminders will stay unchanged.")) return;
   ed.title.value = template.title; ed.caption.value = template.caption; ed.notes.value = template.notes;
-  edType = template.content_type; edPlatforms = [...template.platforms];
+  edType = template.content_type;
   $("#notes-details").open = Boolean(template.notes);
   renderEditorChips(); updateCaptionStats(); autoGrow(); captureRecovery();
   toast("Template applied — edit it and save when ready");
@@ -1328,7 +1303,6 @@ function openEditor(post, { day = null, ideas = false, draft = null } = {}) {
 
   const settings = state.settings;
   edType = post ? post.content_type : ideas ? "" : settings.content_types[0] || "";
-  edPlatforms = post ? [...(post.platforms || [])] : settings.platforms.slice(0, 1);
   edStatus = post ? post.status : ideas ? "idea" : "draft";
   edReminders = Array.isArray(post?.reminder_offsets) ? [...post.reminder_offsets] : null;
   clearPendingImages();
@@ -1362,12 +1336,6 @@ function renderEditorChips() {
     )
     .join("");
 
-  const platforms = [...state.settings.platforms];
-  for (const p of edPlatforms) if (!platforms.includes(p)) platforms.push(p);
-  ed.platforms.innerHTML = platforms
-    .map((p) => `<button type="button" class="chip" aria-pressed="${edPlatforms.includes(p)}" data-value="${esc(p)}">${esc(p)}</button>`)
-    .join("");
-
   ed.status.innerHTML = Object.entries(STATUS_LABELS)
     .map(([k, label]) => `<button type="button" role="radio" aria-checked="${k === edStatus}" data-value="${k}">${label}</button>`)
     .join("");
@@ -1378,14 +1346,6 @@ ed.types.addEventListener("click", (e) => {
   if (!b) return;
   edType = edType === b.dataset.value ? "" : b.dataset.value;
   renderEditorChips();
-});
-ed.platforms.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-value]");
-  if (!b) return;
-  const v = b.dataset.value;
-  edPlatforms = edPlatforms.includes(v) ? edPlatforms.filter((x) => x !== v) : [...edPlatforms, v];
-  renderEditorChips();
-  updateCaptionStats();
 });
 ed.status.addEventListener("click", (e) => {
   const b = e.target.closest("[data-value]");
@@ -1408,12 +1368,7 @@ function updateCaptionStats() {
     s.mentions ? ` · ${s.mentions} mention${s.mentions === 1 ? "" : "s"}` : ""
   }`;
   const warnings = [];
-  for (const p of edPlatforms) {
-    const lim = LIMITS[p.toLowerCase().replace(/\s|\(.*\)/g, "")];
-    if (!lim) continue;
-    if (s.chars > lim.chars) warnings.push(`${p}: ${s.chars - lim.chars} characters over the ${lim.chars.toLocaleString()} limit`);
-    if (lim.hashtags && s.hashtags > lim.hashtags) warnings.push(`${p}: max ${lim.hashtags} hashtags (you have ${s.hashtags})`);
-  }
+  if (s.chars > TIKTOK_CHAR_LIMIT) warnings.push(`TikTok: ${s.chars - TIKTOK_CHAR_LIMIT} characters over the ${TIKTOK_CHAR_LIMIT.toLocaleString()} limit`);
   $("#caption-warnings").innerHTML = warnings.map((w) => `<div class="warn">⚠️ ${esc(w)}</div>`).join("");
 }
 
@@ -1543,7 +1498,6 @@ function editorSignature() {
     ed.time.value,
     ed.notes.value,
     edType,
-    edPlatforms,
     edStatus,
     edReminders,
     edImages.map((i) => i.id || i.key),
@@ -1556,7 +1510,8 @@ function editorPayload() {
     title: ed.title.value.trim(),
     caption: ed.caption.value,
     content_type: edType,
-    platforms: edPlatforms,
+    // TikTok is the only platform, so every saved caption carries it (used by reminders/search/backups).
+    platforms: ["TikTok"],
     status: edStatus,
     notes: ed.notes.value,
     scheduled_at: d ? d.toISOString() : null,
@@ -2052,12 +2007,6 @@ async function renderSettings(view) {
     </section>
 
     <section class="panel">
-      <h2>📱 Platforms</h2>
-      <p class="muted">Where you post. Caption length warnings are shown for Instagram, TikTok, X, Threads, etc.</p>
-      <div class="tag-editor" data-list="platforms"></div>
-    </section>
-
-    <section class="panel">
       <h2>✨ Personalize</h2>
       <div class="settings-grid">
         <label class="field"><span>Website name</span><input id="app-name" maxlength="60" value="${esc(s.app_name)}" /></label>
@@ -2170,11 +2119,9 @@ function renderTagEditors() {
       list
         .map(
           (t, i) =>
-            `<span class="tag" style="--chip-color:${key === "content_types" ? typeColor(t) : "var(--muted)"}">${
-              key === "content_types" ? '<span class="dot"></span>' : ""
-            }${esc(t)}<button type="button" aria-label="Remove ${esc(t)}" data-remove="${i}">×</button></span>`
+            `<span class="tag" style="--chip-color:${typeColor(t)}"><span class="dot"></span>${esc(t)}<button type="button" aria-label="Remove ${esc(t)}" data-remove="${i}">×</button></span>`
         )
-        .join("") + `<input type="text" maxlength="40" placeholder="+ Add ${key === "platforms" ? "platform" : "type"} and press Enter" />`;
+        .join("") + `<input type="text" maxlength="40" placeholder="+ Add type and press Enter" />`;
   }
 }
 
