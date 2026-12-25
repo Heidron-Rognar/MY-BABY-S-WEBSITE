@@ -12,7 +12,7 @@
 .tp-memoir i:nth-child(2) { width: 76%; height: 5px; background: #2e2c28; opacity: 0.55; }
 .tp-memoir em {
   width: 34px; height: 38px; border: 1px solid #c9aeb8; border-radius: 999px 999px 3px 3px;
-  background: #dfc7cf url('/memoir-penguins.svg') center / 30px auto no-repeat;
+  background: #dfc7cf url('/memoir-penguins.png') center / 30px auto no-repeat;
 }
 
 :root[data-theme="memoir"] {
@@ -62,8 +62,9 @@
 /* Top bar: the exhibition envelope itself, window and all. */
 [data-theme="memoir"] .app { max-width: 1060px; padding: 0 20px 120px; }
 [data-theme="memoir"] .topbar {
-  margin-top: 16px; padding: 18px 16px 30px;
-  background: var(--sage) url('/memoir-envelope.svg') center / 100% 100% no-repeat;
+  /* Clean sage card: the envelope art belongs to the login, not stretched behind the wordmark. */
+  margin-top: 16px; padding: 18px 16px 16px;
+  background: linear-gradient(180deg, #e9ebe0, #dde0d2);
   border: 1px solid #c2c5b2; border-radius: 5px;
   box-shadow: var(--shadow);
 }
@@ -79,7 +80,7 @@
 }
 [data-theme="memoir"] .brand-mark {
   font-size: 0; width: 38px; height: 44px; border: 1px solid #c9aeb8; border-radius: 999px 999px 4px 4px;
-  background: var(--pink) url('/memoir-penguins.svg') center 6px / 34px auto no-repeat;
+  background: var(--pink) url('/memoir-penguins.png') center 6px / 34px auto no-repeat;
   box-shadow: var(--shadow);
 }
 [data-theme="memoir"] .search svg { color: #2e2c28; }
@@ -206,7 +207,7 @@
 }
 [data-theme="memoir"] .empty-state .big {
   font-size: 0; width: 64px; height: 50px; margin: 0 auto 10px;
-  background: url('/memoir-penguins.svg') center / contain no-repeat;
+  background: url('/memoir-penguins.png') center / contain no-repeat;
 }
 
 /* The daily verse: the pink arched penguin card, kept tile for tile. */
@@ -224,7 +225,7 @@
 [data-theme="memoir"] .memoir-penguins {
   display: block !important; position: relative;
   width: 150px; height: 172px; margin: 4px auto 2px;
-  background: var(--pink) url('/memoir-penguins.svg') center 16px / 132px auto no-repeat;
+  background: var(--pink) url('/memoir-penguins.png') center 16px / 132px auto no-repeat;
   border: 1px solid #c9aeb8; border-radius: 999px 999px 6px 6px;
   box-shadow: var(--shadow);
 }
