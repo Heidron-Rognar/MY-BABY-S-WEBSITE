@@ -10,7 +10,7 @@ const GREETINGS = {
   cyber: { label: "DAILY SIGNAL / 01", title: "Faith in the noise.", ornament: "+" },
   beach: { label: "A MOMENT BY THE SEA", title: "Let your soul catch its breath.", ornament: "🐚" },
   christmas: { label: "THE HOLIDAY STUDIO", title: "A little merry, a little grace.", ornament: "✧" },
-  dreamer: { label: "A LITTLE DREAM", title: "Dream a little, do a little daily.", ornament: "❀" },
+  dreamer: { label: "LONG STORY SHORT", title: "do a little, do it daily", ornament: "✿" },
 };
 
 export function greetingForTheme(theme) {
