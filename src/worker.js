@@ -716,6 +716,27 @@ async function handleApi(request, env, url) {
     return json({ ok: true, settings: publicSettings(settings), statuses: STATUSES });
   }
 
+  /* Philippine holidays: official yearly list via Nager.Date (the client falls back to a built-in list). */
+  const holidaysYear = path.match(/^\/api\/holidays\/(\d{4})$/);
+  if (holidaysYear && method === "GET") {
+    const year = Number(holidaysYear[1]);
+    if (year < 2000 || year > 2100) return error("Choose a year between 2000 and 2100");
+    let upstream;
+    try {
+      upstream = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/PH`, { headers: { accept: "application/json" } });
+    } catch {
+      return error("Could not load the holiday list", 502);
+    }
+    if (!upstream.ok) return error("Could not load the holiday list", 502);
+    const raw = await upstream.json().catch(() => null);
+    const holidays = (Array.isArray(raw) ? raw : [])
+      .filter((h) => h && /^\d{4}-\d{2}-\d{2}$/.test(h.date || "") && (h.name || h.localName))
+      .map((h) => ({ date: h.date, name: h.localName || h.name }))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    if (!holidays.length) return error("No holidays found for that year", 502);
+    return json({ year, holidays }, 200, { "cache-control": "private, max-age=86400" });
+  }
+
   /* Stamp layout is decoration only; completion is always derived from all posts. */
   if (path === "/api/calendar-stamps" && method === "GET") {
     const start = url.searchParams.get("start"), end = url.searchParams.get("end");
