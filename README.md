@@ -20,7 +20,7 @@ One place for all your social media captions: no more Google Docs, random notes,
   - a **"Did you post it?"** nudge if you forgot to mark it as posted
   - tap **✅ Mark as posted** right in Telegram
   - send your bot `/today`, `/week`, or `/next` any time
-- **Make it yours** in Settings → Theme, including **Beach**: crystal-clear turquoise water, pearl seashells, warm sand, and a seaside caption-writing desk; and **Dreamer**: the mood board copied panel by panel — the pink Portfolio envelope login, the pixel "dream-er" chocolate-brown bar, file-folder tabs, pink tin stripes and crossword-tile daily card, all in sampled board colors with clean, easy-to-read type. Themes are saved per device.
+- **Make it yours** in Settings → Theme, including **Beach**: crystal-clear turquoise water, pearl seashells, warm sand, and a seaside caption-writing desk; and **Dreamer**: the mood board copied panel by panel — the pink Portfolio envelope login, the pixel "dream-er" chocolate-brown bar, file-folder tabs, pink tin stripes and crossword-tile daily card, all in sampled board colors with clean, easy-to-read type; and **Her Era**: the archival planner boards rebuilt piece by piece — brown desk, polka-dot paper, membership forms, taped notes, ID-card login, khaki ring binder and divider tabs — with chic, empowering wording in place of the boards' own text. Themes are saved per device.
 - Works great on your phone. You can "Add to Home Screen" so it feels like an app.
 - Protected by a password, with portable JSON backup/restore (including photos and templates), plus CSV spreadsheet exports.
 

@@ -10,7 +10,7 @@ const runtimeFonts = runInNewContext(`(${app.match(/const THEME_FONTS = (\{[\s\S
 const startupFonts = runInNewContext(`(${html.match(/var fonts = (\{[\s\S]*?\n        \});/)[1]})`);
 
 test("saved-theme startup and runtime switching request identical font families", () => {
-  assert.deepEqual(Object.keys(runtimeFonts).sort(), ["bookish", "christmas", "cyber", "dreamer", "matcha"]);
+  assert.deepEqual(Object.keys(runtimeFonts).sort(), ["bookish", "christmas", "cyber", "dreamer", "her-era", "matcha"]);
   for (const theme of Object.keys(runtimeFonts)) {
     assert.equal(startupFonts[theme], runtimeFonts[theme]);
     assert.equal(new URL(runtimeFonts[theme]).searchParams.get("display"), "swap");
@@ -47,6 +47,16 @@ test("Bookish registers a separate font pairing, palette, and picker entry", () 
   assert.match(app, /const THEME_PALETTES = \{\s*bookish: \[/);
   assert.match(app, /const THEME_CONFETTI = \{[\s\S]*?bookish: \[/);
   assert.match(html, /href="\/bookish.css"/);
+});
+
+test("Her Era registers its serif/script/handwriting/mono pairing, palette, and picker entry", () => {
+  const families = new URL(runtimeFonts["her-era"]).searchParams.getAll("family").map((f) => f.split(":")[0]).sort();
+  assert.deepEqual(families, ["Caveat", "Cormorant Garamond", "IBM Plex Mono", "Pinyon Script"]);
+  assert.match(app, /id: "her-era", name: "Her Era"/);
+  assert.match(app, /"her-era": "#504030"/);
+  assert.match(app, /const THEME_PALETTES = \{[\s\S]*?"her-era": \[/);
+  assert.match(app, /const THEME_CONFETTI = \{[\s\S]*?"her-era": \[/);
+  assert.match(html, /href="\/her-era\.css"/);
 });
 
 test("Bookish styles are isolated from Matcha and the other themes", () => {
