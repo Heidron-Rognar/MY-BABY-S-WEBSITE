@@ -118,3 +118,30 @@
 .daily-source { color: var(--daily-muted); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
 .daily-source:hover { color: var(--daily-ink); }
 .daily-inspiration :is(a, button, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Favorite verses: a heart for today's verse, and the little keepsake list it fills. */
+.daily-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.daily-fav-btn, .daily-favs-toggle {
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: transparent; color: var(--daily-ink);
+  font-size: 13px; font-weight: 700; line-height: 1.5;
+}
+.daily-fav-btn:hover, .daily-favs-toggle:hover { background: var(--accent-soft); }
+.daily-fav-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.daily-favorites {
+  width: 100%; max-width: 62ch; text-align: left;
+  border-top: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--line)); padding-top: 12px;
+}
+.daily-favs-head { margin: 0 0 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: color-mix(in srgb, var(--accent) 80%, var(--text)); }
+.daily-favs-empty { margin: 0; color: var(--daily-muted); font-size: 13px; }
+.daily-fav-item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--accent) 16%, var(--line)); }
+.daily-fav-item blockquote { margin: 0; flex: 1; min-width: 0; }
+.daily-fav-item p { margin: 0; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.daily-fav-item cite { font-style: normal; font-size: 12px; font-weight: 700; color: var(--daily-muted); }
+.daily-fav-date { font-size: 12px; color: var(--daily-muted); }
+.daily-fav-remove {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; line-height: 1;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); background: transparent; color: var(--daily-muted);
+}
+.daily-fav-remove:hover { background: var(--accent-soft); color: var(--daily-ink); }

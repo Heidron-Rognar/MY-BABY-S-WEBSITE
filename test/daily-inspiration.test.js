@@ -5,12 +5,14 @@ import { readFileSync } from "node:fs";
 import { VERSE_REFERENCES, FALLBACK_SEED, VERSE_SEED_KEY, getVerseSeed, getDailyReference, getDailyVerse, localDateKey, localDayNumber, millisecondsUntilMidnight } from "../public/daily-verses.js";
 import { WEB_VERSES } from "../public/web-verses.js";
 import { greetingForTheme, initDailyInspiration, salutation } from "../public/daily-inspiration.js";
+import { FAVORITES_KEY, cleanFavorites, isFavorite, readFavorites, toggleFavorite, writeFavorites } from "../public/favorite-verses.js";
 
 const day = (offset = 0, hour = 12) => new Date(2026, 10, 21 + offset, hour);
 const storage = (saved = null) => ({
   value: saved,
-  getItem(key) { assert.equal(key, VERSE_SEED_KEY); return this.value; },
-  setItem(key, value) { assert.equal(key, VERSE_SEED_KEY); this.value = value; },
+  values: saved === null ? {} : { [VERSE_SEED_KEY]: saved },
+  getItem(key) { return key in this.values ? this.values[key] : null; },
+  setItem(key, value) { this.values[key] = value; if (key === VERSE_SEED_KEY) this.value = value; },
 });
 
 test("reference pool contains exactly 100 unique single verses with bundled WEB text", () => {
@@ -88,8 +90,8 @@ test("local midnight is independent of UTC and daylight-saving days can be 23 or
 });
 
 test("every theme has a greeting and salutations follow the local time", () => {
-  const labels = new Set(["rose", "rose-dark", "matcha", "bookish", "cyber", "christmas", "beach"].map((t) => greetingForTheme(t).label));
-  assert.equal(labels.size, 7);
+  const labels = new Set(["rose", "rose-dark", "matcha", "bookish", "cyber", "christmas", "beach", "dreamer"].map((t) => greetingForTheme(t).label));
+  assert.equal(labels.size, 8);
   assert.equal(greetingForTheme("auto"), greetingForTheme("unknown"));
   assert.equal(salutation(day(0, 9)), "Good morning");
   assert.equal(salutation(day(0, 12)), "Good afternoon");
@@ -97,7 +99,11 @@ test("every theme has a greeting and salutations follow the local time", () => {
 });
 
 function fixture() {
-  const elements = new Map(["daily-inspiration", "daily-label", "daily-title", "daily-ornament", "daily-salutation", "daily-date", "daily-verse-text", "daily-verse-reference"].map((id) => [id, Object.assign(new EventTarget(), { hidden: true, textContent: "" })]));
+  const elements = new Map(["daily-inspiration", "daily-label", "daily-title", "daily-ornament", "daily-salutation", "daily-date", "daily-verse-text", "daily-verse-reference", "daily-fav-btn", "daily-favs-toggle", "daily-favorites", "daily-favs-list"].map((id) => [id, Object.assign(new EventTarget(), {
+    hidden: true, textContent: "", innerHTML: "", attrs: {},
+    setAttribute(key, value) { this.attrs[key] = String(value); },
+    getAttribute(key) { return this.attrs[key]; },
+  })]));
   const root = new EventTarget();
   root.hidden = false;
   root.querySelector = (selector) => elements.get(selector.slice(1));
@@ -122,7 +128,7 @@ test("card preserves the verse when switching themes and refreshes at midnight, 
   const first = verseText();
   assert.equal(elements.get("daily-inspiration").hidden, false);
   assert.equal(elements.get("daily-date").dateTime, "2026-11-21");
-  for (theme of ["matcha", "bookish", "cyber", "christmas", "beach", "rose-dark", "auto"]) {
+  for (theme of ["matcha", "bookish", "cyber", "christmas", "beach", "dreamer", "rose-dark", "auto"]) {
     await controller.refresh();
     assert.equal(verseText(), first);
     assert.equal(elements.get("daily-title").textContent, greetingForTheme(theme).title);
@@ -212,4 +218,72 @@ test("WEB source attribution replaces all API setup and error UI", () => {
     assert.doesNotMatch(text, /ESV_API_KEY|api\.esv\.org|\/api\/verse/);
   }
   assert.doesNotMatch(html, /daily-status|daily-retry|daily-copyright/);
+});
+
+test("favorite verses clean, dedupe, toggle newest-first, and survive blocked storage", () => {
+  const verse = { reference: " Psalm 119:105 ", text: "Your word is a lamp…", date: "2026-11-21", extra: "dropped" };
+  const other = { reference: "John 3:16", text: "For God so loved the world…", date: "bad-date" };
+  assert.deepEqual(cleanFavorites([verse, verse, other, null, "nope", { reference: "", text: "x" }]), [
+    { reference: "Psalm 119:105", text: "Your word is a lamp…", date: "2026-11-21" },
+    { reference: "John 3:16", text: "For God so loved the world…", date: "" },
+  ]);
+  let list = toggleFavorite([], verse);
+  assert.ok(isFavorite(list, verse));
+  list = toggleFavorite(list, other);
+  assert.deepEqual(list.map((f) => f.reference), ["John 3:16", "Psalm 119:105"]);
+  list = toggleFavorite(list, verse);
+  assert.deepEqual(list.map((f) => f.reference), ["John 3:16"]);
+  assert.deepEqual(toggleFavorite(list, null), list);
+
+  const store = storage();
+  assert.equal(writeFavorites(store, list), true);
+  assert.match(store.values[FAVORITES_KEY], /John 3:16/);
+  assert.deepEqual(readFavorites(store), list);
+  assert.deepEqual(readFavorites({ getItem() { throw new Error("Blocked"); } }), []);
+  assert.equal(writeFavorites({ setItem() { throw new Error("Full"); } }, list), false);
+  assert.deepEqual(readFavorites(undefined), []);
+});
+
+test("the card favorite button stores today's verse and lists favorites", async () => {
+  const { root, host, elements } = fixture();
+  const controller = initDailyInspiration(() => "dreamer", { root, host, now: () => day() });
+  const btn = elements.get("daily-fav-btn");
+  const toggle = elements.get("daily-favs-toggle");
+  const panel = elements.get("daily-favorites");
+  const listEl = elements.get("daily-favs-list");
+  assert.equal(btn.textContent, "♡ Favorite");
+  assert.equal(toggle.hidden, true);
+
+  btn.dispatchEvent(new Event("click"));
+  assert.equal(btn.textContent, "♥ Favorited");
+  assert.equal(btn.attrs["aria-pressed"], "true");
+  const saved = readFavorites(host.localStorage);
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0].reference, elements.get("daily-verse-reference").textContent);
+  assert.equal(saved[0].text, elements.get("daily-verse-text").textContent);
+  assert.equal(saved[0].date, "2026-11-21");
+  assert.equal(toggle.hidden, false);
+  assert.match(toggle.textContent, /^♥ Favorites \(1\)$/);
+  assert.match(listEl.innerHTML, /daily-fav-item/);
+  assert.match(listEl.innerHTML, new RegExp(saved[0].reference.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(listEl.innerHTML, /data-fav-remove="0"/);
+
+  toggle.dispatchEvent(new Event("click"));
+  assert.equal(panel.hidden, false);
+  assert.equal(toggle.attrs["aria-expanded"], "true");
+
+  btn.dispatchEvent(new Event("click"));
+  assert.equal(btn.textContent, "♡ Favorite");
+  assert.equal(btn.attrs["aria-pressed"], "false");
+  assert.deepEqual(readFavorites(host.localStorage), []);
+  assert.equal(toggle.hidden, true);
+  controller.destroy();
+});
+
+test("favorite button and list are in the daily card markup", () => {
+  const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  assert.match(html, /id="daily-fav-btn"[^>]*aria-pressed="false">♡ Favorite<\/button>/);
+  assert.match(html, /id="daily-favs-toggle"/);
+  assert.match(html, /id="daily-favorites"[^>]*hidden>/);
+  assert.match(html, /id="daily-favs-list"/);
 });

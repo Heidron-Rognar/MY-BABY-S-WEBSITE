@@ -10,7 +10,7 @@ const runtimeFonts = runInNewContext(`(${app.match(/const THEME_FONTS = (\{[\s\S
 const startupFonts = runInNewContext(`(${html.match(/var fonts = (\{[\s\S]*?\n        \});/)[1]})`);
 
 test("saved-theme startup and runtime switching request identical font families", () => {
-  assert.deepEqual(Object.keys(runtimeFonts).sort(), ["bookish", "christmas", "cyber", "matcha"]);
+  assert.deepEqual(Object.keys(runtimeFonts).sort(), ["bookish", "christmas", "cyber", "dreamer", "matcha"]);
   for (const theme of Object.keys(runtimeFonts)) {
     assert.equal(startupFonts[theme], runtimeFonts[theme]);
     assert.equal(new URL(runtimeFonts[theme]).searchParams.get("display"), "swap");

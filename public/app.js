@@ -5,6 +5,7 @@ import { applyBrandIcon, initBrandIconControls } from "./branding.js";
 import { initBackupTools } from "./backup-ui.js";
 import { initDailyInspiration } from "./daily-inspiration.js";
 import { initRareStamp } from "./rare-stamp.js";
+import { findLinks, linkifyHtml } from "./linkify.js";
 
 let dailyInspiration;
 let rareStamp;
@@ -29,8 +30,9 @@ const THEMES = [
   { id: "beach", name: "Beach", desc: "Crystal-clear water, pearl seashells & a sunlit shoreline writing desk.", preview: "tp-beach" },
   { id: "christmas", name: "Christmas", desc: "Evergreen, cranberry & golden details. A little holiday magic for your captions.", preview: "tp-christmas" },
   { id: "minimalist", name: "Minimalist", desc: "Crisp grid, inked panels & a soft pastel pink accent.", preview: "tp-minimalist" },
+  { id: "dreamer", name: "Dreamer", desc: "Blush envelopes, file-folder tabs & pixel flowers. A chic scrapbook in rose, chocolate and cream.", preview: "tp-dreamer" },
 ];
-const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3" };
+const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", dreamer: "#f7e8e6" };
 // Extra fonts are only downloaded when their theme is picked (keep in sync with the snippet in index.html).
 const THEME_FONTS = {
   christmas: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap",
@@ -38,6 +40,7 @@ const THEME_FONTS = {
   cyber: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
   matcha:
     "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap",
+  dreamer: "https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap",
 };
 // Content-type colors per theme (default: PALETTE).
 const THEME_PALETTES = {
@@ -49,6 +52,8 @@ const THEME_PALETTES = {
   matcha: ["#6b8f47", "#c0674a", "#c49a3a", "#7f9f86", "#8a5a7a", "#5b7a99", "#4e6b3a", "#b77b7b", "#8b6b4a", "#9a9a4a"],
   // Soft pink, rose, lavender and neutral fills stay readable with the minimalist ink.
   minimalist: ["#e7a6bc", "#efb7c9", "#f2c4d4", "#e9b3c5", "#d8a7ba", "#e5b8c8", "#cdb4db", "#b8c0cc", "#e7b7c8", "#f0c8d7"],
+  // Deep rose, chocolate and mauve-plum tones from the scrapbook mood board.
+  dreamer: ["#8e2f4f", "#5c3327", "#7a4a63", "#9c4a56", "#4a3b47", "#87566b", "#6e3a34", "#93546a", "#59344a", "#7d4a3f"],
 };
 const THEME_CONFETTI = {
   christmas: ["#9b3348", "#2c614b", "#d9b86e", "#fffdf6", "#a8c9af"],
@@ -57,6 +62,7 @@ const THEME_CONFETTI = {
   cyber: ["#f5c400", "#f5c400", "#f2f2f2", "#ffe27a", "#8d9096"],
   matcha: ["#6b8f47", "#9cb86a", "#c5d8a4", "#f3eee1", "#e8b4b8", "#4e6b3a"],
   minimalist: ["#e7a6bc", "#efb7c9", "#171a17", "#fbfcf7", "#d8b4fe", "#f2c4d4"],
+  dreamer: ["#b23a5e", "#efa8bf", "#6b3a2a", "#f3d9d9", "#fffaf5", "#8e2f4f"],
 };
 
 function currentTheme() {
@@ -520,6 +526,8 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
   const when = d ? (showDate ? `${fmtDate(d)} · ${fmtTime(d)}` : fmtTime(d)) : "";
   const overdue = d && d < new Date() && p.status !== "posted";
   const caption = p.caption.trim();
+  const notes = (p.notes || "").trim();
+  const notesPreview = notes.length > 240 ? `${notes.slice(0, 240).trimEnd()}…` : notes;
   const postCheck = !selectable && p.status !== "posted" && postedControl() === "checkbox";
   return `
   <article class="card${selectable && state.selected.has(p.id) ? " selected" : ""}" tabindex="0" data-id="${p.id}" style="--type-color:${color}">
@@ -551,6 +559,7 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
             : ""
         }
       </div>
+      ${notesPreview ? `<div class="card-notes"><span class="card-notes-label">📝 NOTES</span><p>${linkifyHtml(notesPreview, esc)}</p></div>` : ""}
       <div class="card-foot">
         ${p.content_type ? `<span class="badge type">${esc(p.content_type)}</span>` : ""}
         <span class="spacer"></span>
@@ -958,6 +967,7 @@ calendarView.addEventListener("drop", (event) => {
 /* ---------- global click handling for views ---------- */
 
 $("#view").addEventListener("click", async (e) => {
+  if (e.target.closest("a")) return; // a notes link opens in its own tab — don't also open the caption
   if (calendarStamps.isArranging() && e.target.closest(".cal-cell")) return;
   const act = e.target.closest("[data-act]");
   if (act) {
@@ -1195,7 +1205,7 @@ function restoreEditorDraft(draft) {
   edReminders = draft.reminder_offsets;
   recoveryImageWarning = draft.imagesNotRecovered;
   $("#notes-details").open = Boolean(draft.notes);
-  renderEditorChips(); updateCaptionStats(); updateReminderPreview(); autoGrow();
+  renderEditorChips(); updateCaptionStats(); updateReminderPreview(); autoGrow(); renderNotesLinks();
   $("#draft-save-status").textContent = "Draft restored. Photo changes were not restored; check attachments before saving.";
 }
 $("#recover-draft").addEventListener("click", () => {
@@ -1264,7 +1274,7 @@ $("#apply-template").addEventListener("click", () => {
   ed.title.value = template.title; ed.caption.value = template.caption; ed.notes.value = template.notes;
   edType = template.content_type;
   $("#notes-details").open = Boolean(template.notes);
-  renderEditorChips(); updateCaptionStats(); autoGrow(); captureRecovery();
+  renderEditorChips(); updateCaptionStats(); autoGrow(); renderNotesLinks(); captureRecovery();
   toast("Template applied — edit it and save when ready");
 });
 $("#delete-template").addEventListener("click", async () => {
@@ -1313,6 +1323,7 @@ function openEditor(post, { day = null, ideas = false, draft = null } = {}) {
   renderEditorChips();
   renderEditorImages();
   updateCaptionStats();
+  renderNotesLinks();
   updateReminderPreview();
   state.editorSnapshot = editorSignature();
   renderTemplateOptions();
@@ -1359,6 +1370,25 @@ function autoGrow() {
   const ta = ed.caption;
   ta.style.height = "auto";
   ta.style.height = `${Math.min(Math.max(ta.scrollHeight + 2, 180), window.innerHeight * 0.55)}px`;
+}
+
+/** Links pasted into Notes can't be clickable inside a textarea, so list them as real links right below it. */
+function renderNotesLinks() {
+  const box = $("#notes-links");
+  if (!box) return;
+  const seen = new Set();
+  const links = [];
+  for (const link of findLinks(ed.notes.value)) {
+    if (seen.has(link.href)) continue;
+    seen.add(link.href);
+    links.push(link);
+    if (links.length >= 10) break;
+  }
+  box.hidden = !links.length;
+  box.innerHTML = links.length
+    ? `<span class="notes-links-label">Links in your notes:</span>` +
+      links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer" title="${esc(l.href)}">🔗 ${esc(l.text.length > 56 ? `${l.text.slice(0, 56)}…` : l.text)}</a>`).join("")
+    : "";
 }
 
 function updateCaptionStats() {
@@ -1467,6 +1497,7 @@ ed.caption.addEventListener("input", () => {
   updateCaptionStats();
   autoGrow();
 });
+ed.notes.addEventListener("input", renderNotesLinks);
 ed.date.addEventListener("change", () => {
   if (ed.date.value && !ed.time.value) ed.time.value = "18:00";
   updateReminderPreview();

@@ -205,6 +205,13 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px;
 }
 .card-caption.empty { font-style: italic; }
+.card-notes {
+  margin-top: 8px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 10px;
+  background: var(--surface-2); font-size: 13px; line-height: 1.55;
+}
+.card-notes-label { display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 2px; }
+.card-notes p { margin: 0; white-space: pre-wrap; word-break: break-word; color: var(--text); }
+.card-notes a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .card-foot { display: flex; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .card-foot .spacer { flex: 1; }
 
@@ -324,6 +331,15 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .notes summary::-webkit-details-marker { display: none; }
 .notes summary::after { content: " ▾"; color: var(--muted); }
 .notes[open] summary::after { content: " ▴"; }
+.notes-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; }
+.notes-links[hidden] { display: none; }
+.notes-links-label { font-weight: 700; color: var(--muted); }
+.notes-links a {
+  display: inline-block; max-width: 100%; padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600; text-decoration: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.notes-links a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- FAB & toasts ---------- */
 .fab {
