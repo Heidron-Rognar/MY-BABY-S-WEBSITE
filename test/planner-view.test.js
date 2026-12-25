@@ -108,6 +108,11 @@ test("next-month arrow is a proper chevron, mirrored on the previous-month arrow
   assert.doesNotMatch(app, /M8\.6 16\.6 10 18l6-6 6 6 1\.4-1\.4 4\.6 4\.6z/);
 });
 
+test("calendar header controls share one uniform height in every theme", () => {
+  assert.match(css, /\.cal-head \.btn-sm, \.cal-head button\.icon-btn, \.cal-head \.cal-label-pick select \{ height: 36px; \}/);
+  assert.match(css, /\.cal-head button\.icon-btn \{ width: 36px; \}/);
+});
+
 test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {
   const iso = scheduleOnLocalDay("2027-01-27");
   const d = new Date(iso);

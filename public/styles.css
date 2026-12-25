@@ -282,6 +282,10 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
    (some themes style .icon-btn near-white for the dark topbar gear). */
 .cal-head button.icon-btn { color: var(--text); }
 .cal-head button.icon-btn:hover { color: var(--accent); background: var(--surface-2); }
+/* Uniform calendar-header controls: Today, the month arrows, the Side-by-side toggle and the Show select
+   all share one height (and the arrows the matching square width) in every theme. */
+.cal-head .btn-sm, .cal-head button.icon-btn, .cal-head .cal-label-pick select { height: 36px; }
+.cal-head button.icon-btn { width: 36px; }
 .cal-label-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 .cal-label-pick select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
 @media (min-width: 901px) {
