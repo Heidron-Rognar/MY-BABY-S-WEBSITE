@@ -865,7 +865,7 @@ function renderCalendar(view) {
     ${panel}
     ${tray}
     <section class="planning-panel calendar-move" aria-label="Schedule or move a caption" aria-busy="${calendarMoveBusy}" ${calendarStamps.isArranging() ? "hidden" : ""}>
-      <p class="small" id="calendar-move-help" role="status">${calendarMoveBusy ? "Moving caption…" : movePostId ? "Choose a destination day. Press Enter or tap a day to schedule or move your caption." : "Drag a draft or caption onto a day, or choose one here and then tap a destination. New captions post at 6:00 PM unless you set a time in the editor."}</p>
+      <p class="small" id="calendar-move-help" role="status">${calendarMoveBusy ? "Moving caption…" : movePostId ? "Choose a destination day. Press Enter or tap a day to schedule or move your caption." : "Drag a draft or caption onto a day, or choose one here and then tap a destination. New captions post at 8:00 AM unless you set a time in the editor."}</p>
       <label for="calendar-move-choice" class="sr-only">Caption to schedule or move</label>
       <select id="calendar-move-choice" ${calendarMoveBusy ? "disabled" : ""} aria-describedby="calendar-move-help">
         <option value="">Choose a caption</option>
@@ -1298,7 +1298,7 @@ function openEditor(post, { day = null, ideas = false, draft = null } = {}) {
     ed.time.value = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   } else if (day) {
     ed.date.value = day;
-    ed.time.value = "18:00";
+    ed.time.value = "08:00";
   } else {
     ed.date.value = "";
     ed.time.value = "";
@@ -1398,7 +1398,7 @@ function updateCaptionStats() {
 function editorDate() {
   if (!ed.date.value) return null;
   const [y, m, d] = ed.date.value.split("-").map(Number);
-  const [hh, mm] = (ed.time.value || "18:00").split(":").map(Number);
+  const [hh, mm] = (ed.time.value || "08:00").split(":").map(Number);
   return new Date(y, m - 1, d, hh, mm);
 }
 
@@ -1492,7 +1492,7 @@ ed.caption.addEventListener("input", () => {
 });
 ed.notes.addEventListener("input", renderNotesLinks);
 ed.date.addEventListener("change", () => {
-  if (ed.date.value && !ed.time.value) ed.time.value = "18:00";
+  if (ed.date.value && !ed.time.value) ed.time.value = "08:00";
   updateReminderPreview();
 });
 ed.time.addEventListener("change", updateReminderPreview);
@@ -1506,7 +1506,7 @@ $(".quick-dates").addEventListener("click", (e) => {
   if (b.dataset.quick === "weekend") d = addDays(d, d.getDay() === 0 ? 0 : 6 - d.getDay()); // Saturday (or today if weekend)
   if (b.dataset.quick === "nextweek") d = addDays(d, ((8 - d.getDay()) % 7) || 7);
   ed.date.value = dayKey(d);
-  if (!ed.time.value) ed.time.value = "18:00";
+  if (!ed.time.value) ed.time.value = "08:00";
   if (edStatus === "idea") {
     edStatus = "draft";
     renderEditorChips();

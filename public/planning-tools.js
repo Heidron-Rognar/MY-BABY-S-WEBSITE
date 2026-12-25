@@ -40,9 +40,9 @@ export function writeDrafts(storage, drafts) {
   } catch { return false; }
 }
 
-// Give an unscheduled caption a first posting time on a chosen local day (default 18:00,
+// Give an unscheduled caption a first posting time on a chosen local day (default 08:00,
 // the usual posting hour). Same wall-clock/DST validation as a move.
-export function scheduleOnLocalDay(day, hours = 18, minutes = 0) {
+export function scheduleOnLocalDay(day, hours = 8, minutes = 0) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Choose a valid calendar day");
   if (!Number.isInteger(hours) || hours < 0 || hours > 23 || !Number.isInteger(minutes) || minutes < 0 || minutes > 59) {
     throw new Error("Choose a valid posting time");
