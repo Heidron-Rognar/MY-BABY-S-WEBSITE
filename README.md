@@ -44,9 +44,9 @@ Open **Reusable caption templates** in the caption editor. Give the current text
 
 ### Calendar rescheduling
 
-On desktop, drag an unposted calendar caption to another day. On touch devices or with a keyboard, choose a caption in the calendar's move controls, choose **Choose destination**, then tap a day or focus it and press Enter. Month navigation lets you select destinations in other months. Confirm the move, or cancel it without changing the post.
+On desktop, drag an unposted calendar caption to another day. On touch devices or with a keyboard, choose a caption in the calendar's move controls, choose **Choose destination**, then tap a day or focus it and press Enter. Month navigation lets you select destinations in other months. Dragging an unscheduled draft onto a day schedules it immediately at 6:00 PM — no confirmation popup. Moving an already-scheduled caption still asks you to confirm, or cancel it without changing the post.
 
-Moves preserve the **device-local wall-clock posting time**, caption content, photos, status, and reminder offsets; reminders follow the new scheduled timestamp. The confirmation explicitly warns about dates in the past. Invalid daylight-saving times are rejected so they can be corrected in the editor. Posted/archived history cannot be moved. The server rejects stale-page conflicts instead of overwriting a newer change, and unsuccessful requests leave the saved schedule unchanged. As with the existing editor/calendar, posting dates display in the device's timezone; Telegram digest settings continue to use the configured reminder timezone.
+Moves preserve the **device-local wall-clock posting time**, caption content, photos, status, and reminder offsets; reminders follow the new scheduled timestamp. The confirmation for moving an already-scheduled caption explicitly warns about dates in the past. Invalid daylight-saving times are rejected so they can be corrected in the editor. Posted/archived history cannot be moved. The server rejects stale-page conflicts instead of overwriting a newer change, and unsuccessful requests leave the saved schedule unchanged. As with the existing editor/calendar, posting dates display in the device's timezone; Telegram digest settings continue to use the configured reminder timezone.
 
 ## Movable calendar completion stamps
 
