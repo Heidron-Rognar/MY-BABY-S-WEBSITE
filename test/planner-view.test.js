@@ -93,6 +93,21 @@ test("calendar month arrow buttons keep a readable color in every theme", () => 
   assert.match(css, /\.cal-head button\.icon-btn:hover \{ color: var\(--accent\); background: var\(--surface-2\); \}/);
 });
 
+test("Title + type chips show the content type as its own row, and it is the default", () => {
+  assert.match(app, /return \["title", "type", "both"\]\.includes\(v\) \? v : "both";/);
+  assert.match(app, /typeRow = `<span class="cal-item-type">/);
+  assert.match(app, /class="cal-item-main"/);
+  assert.match(app, /\$\{typeRow\}<\/span>/);
+  assert.match(css, /\.cal-item-type \{ display: block;/);
+  assert.match(css, /\.cal-item-type::before \{/);
+  assert.match(css, /\.cal-item-main \{ display: block;/);
+});
+
+test("next-month arrow is a proper chevron, mirrored on the previous-month arrow", () => {
+  assert.match(app, /<path d="M8\.6 7\.4 10 6l6 6-6 6-1\.4-1\.4 4\.6-4\.6z"\/>/);
+  assert.doesNotMatch(app, /M8\.6 16\.6 10 18l6-6 6 6 1\.4-1\.4 4\.6 4\.6z/);
+});
+
 test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {
   const iso = scheduleOnLocalDay("2027-01-27");
   const d = new Date(iso);
