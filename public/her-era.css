@@ -12,9 +12,9 @@
 .tp-her-era i:nth-child(1) { width: 56%; height: 9px; }
 .tp-her-era i:nth-child(2) { width: 78%; }
 .tp-her-era em {
-  width: 30px; height: 36px; border: 2px solid #fdfcf7; border-radius: 1px;
-  background: #b8bbbf url('/her-era-heart.svg') center / 22px 20px no-repeat;
-  box-shadow: 0 1px 4px #3f372b40;
+  width: 34px; height: 30px; border: 0; border-radius: 0;
+  background: transparent url('/her-era-heart.svg') center / contain no-repeat;
+  box-shadow: none;
 }
 
 :root[data-theme="her-era"] {
@@ -89,9 +89,10 @@
   font-family: var(--font); font-size: 9px; font-weight: 700; letter-spacing: 0.18em; color: var(--muted);
 }
 [data-theme="her-era"] .brand-mark {
-  font-size: 0; border: 2px solid var(--surface); border-radius: 1px;
-  background: #b8bbbf url('/her-era-heart.svg') center / 24px 22px no-repeat;
-  box-shadow: 0 1px 4px #3f372b40;
+  /* The logo is only the dotted lace heart — no box behind it. */
+  font-size: 0; border: 0; border-radius: 0;
+  background: transparent url('/her-era-heart.svg') center / contain no-repeat;
+  box-shadow: none;
 }
 [data-theme="her-era"] .search svg { color: #6f6455; }
 [data-theme="her-era"] .search input {
