@@ -264,6 +264,9 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
   background: color-mix(in srgb, var(--type-color) 15%, transparent); color: color-mix(in srgb, var(--type-color) 80%, var(--text));
 }
 .cal-item.posted { text-decoration: line-through; opacity: 0.6; }
+.cal-item-main { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-item-type { display: block; font-size: 10.5px; font-weight: 600; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.cal-item-type::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: var(--type-color); margin-right: 5px; }
 .cal-more { font-size: 11px; color: var(--muted); font-weight: 600; padding-left: 4px; }
 .cal-dots { display: none; gap: 3px; flex-wrap: wrap; padding: 0 2px; }
 .cal-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--type-color); }

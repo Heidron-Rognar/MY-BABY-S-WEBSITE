@@ -184,8 +184,8 @@ function readCalendarSideBySide() {
 function readCalendarItemLabel() {
   try {
     const v = localStorage.getItem("cs-calendar-item-label");
-    return ["title", "type", "both"].includes(v) ? v : "title";
-  } catch { return "title"; }
+    return ["title", "type", "both"].includes(v) ? v : "both";
+  } catch { return "both"; }
 }
 
 const state = {
@@ -836,12 +836,16 @@ function renderCalendar(view) {
         const typeName = p.content_type || "";
         const titleText = p.title || p.caption.slice(0, 30);
         let label = titleText || typeName;
+        let typeRow = "";
         if (state.calItemLabel === "type" && typeName) label = typeName;
-        else if (state.calItemLabel === "both" && typeName && titleText) label = `${titleText} · ${typeName}`;
+        else if (state.calItemLabel === "both" && typeName && titleText) {
+          label = titleText;
+          typeRow = `<span class="cal-item-type">${esc(typeName)}</span>`;
+        }
         const hint = `${typeName || "Caption"}${p.title ? ` — ${p.title}` : ""} · ${p.status === "posted" ? "Posted caption" : "drag to another day to reschedule"}`;
-        return `<span class="cal-item ${p.status === "posted" ? "posted" : ""}" style="--type-color:${typeColor(p.content_type)}" data-id="${p.id}" draggable="${p.status !== "posted" && !calendarStamps.isArranging()}" title="${esc(hint)}">${esc(
+        return `<span class="cal-item ${p.status === "posted" ? "posted" : ""}" style="--type-color:${typeColor(p.content_type)}" data-id="${p.id}" draggable="${p.status !== "posted" && !calendarStamps.isArranging()}" title="${esc(hint)}"><span class="cal-item-main">${esc(
           fmtTime(new Date(p.scheduled_at)).replace(/\s?([AP])M/i, (_, a) => a.toLowerCase())
-        )} ${esc(label)}</span>`;
+        )} ${esc(label)}</span>${typeRow}</span>`;
       })
       .join("");
     const more = posts.length > 3 ? `<span class="cal-more">+${posts.length - 3} more</span>` : "";
@@ -883,7 +887,7 @@ function renderCalendar(view) {
       <h2>${month.toLocaleDateString([], { month: "long", year: "numeric" })}</h2>
       <button class="btn btn-ghost btn-sm" data-cal="today">Today</button>
       <button class="icon-btn" data-cal="-1" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
-      <button class="icon-btn" data-cal="1" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6 6 6 1.4-1.4 4.6 4.6z"/></svg></button>
+      <button class="icon-btn" data-cal="1" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M8.6 7.4 10 6l6 6-6 6-1.4-1.4 4.6-4.6z"/></svg></button>
       <button type="button" class="btn btn-ghost btn-sm cal-layout-toggle" id="calendar-layout-toggle" aria-pressed="${state.calSideBySide}" title="Show the month and your unscheduled drafts side by side, so both stay on screen while dragging">${state.calSideBySide ? "Side-by-side on" : "Side-by-side"}</button>
       <label class="cal-label-pick">Show <select id="calendar-item-label" aria-label="What calendar items show"><option value="title"${state.calItemLabel === "title" ? " selected" : ""}>Title</option><option value="type"${state.calItemLabel === "type" ? " selected" : ""}>Content type</option><option value="both"${state.calItemLabel === "both" ? " selected" : ""}>Title + type</option></select></label>
     </div>
