@@ -49,17 +49,20 @@ test("dropping an unscheduled draft onto a day schedules it without a confirmati
   const confirmAt = fn.indexOf("confirm(");
   assert.ok(guardAt > -1 && confirmAt > guardAt, "confirm is only reached when moving a scheduled caption");
   assert.doesNotMatch(fn, /scheduling \? "Schedule"/);
-  assert.doesNotMatch(fn, /New captions post at 6:00 PM — change the time anytime/);
+  assert.doesNotMatch(fn, /New captions post at \d+:\d+ [AP]M/);
   assert.match(fn, /scheduleOnLocalDay\(day\)/);
 });
 
-test("scheduleOnLocalDay gives a draft the default 6:00 PM local posting time", () => {
+test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {
   const iso = scheduleOnLocalDay("2027-01-27");
   const d = new Date(iso);
   assert.equal(d.getFullYear(), 2027);
   assert.equal(d.getMonth(), 0);
   assert.equal(d.getDate(), 27);
-  assert.equal(d.getHours(), 18);
+  assert.equal(d.getHours(), 8);
+  assert.match(app, /New captions post at 8:00 AM unless you set a time in the editor/);
+  assert.doesNotMatch(app, /"18:00"/);
+  assert.doesNotMatch(app, /6:00 PM/);
   assert.equal(d.getMinutes(), 0);
   assert.equal(scheduleOnLocalDay("2027-01-27", 9, 30), new Date(2027, 0, 27, 9, 30).toISOString());
   assert.throws(() => scheduleOnLocalDay("2027-13-40"), /valid calendar day|does not exist/);
