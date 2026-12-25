@@ -178,7 +178,7 @@ function readAdder(root, existing) {
 const state = {
   posts: [],
   settings: null,
-  view: "calendar",
+  view: "upcoming",
   search: "",
   typeFilter: null,
   calMonth: startOfMonth(new Date()),
@@ -421,7 +421,7 @@ window.addEventListener("hashchange", route);
 
 function route() {
   if ($("#app").hidden) return;
-  const hash = location.hash.replace(/^#/, "") || "calendar";
+  const hash = location.hash.replace(/^#/, "") || "upcoming";
   const postMatch = hash.match(/^post\/(\d+)$/);
   if (postMatch) {
     const post = state.posts.find((p) => p.id === Number(postMatch[1]));
@@ -437,8 +437,7 @@ function route() {
     render();
     return;
   }
-  // One planner tab: the old Upcoming/Ideas hashes land on the calendar view.
-  const nextView = ["posted", "settings"].includes(hash) ? hash : "calendar";
+  const nextView = ["upcoming", "calendar", "ideas", "posted", "settings"].includes(hash) ? hash : "upcoming";
   if (nextView !== "calendar") { movePostId = null; clearCalendarDrag(); calendarStamps.leave(); }
   if (nextView !== state.view) state.selected.clear();
   state.view = nextView;
@@ -453,8 +452,10 @@ function render() {
   renderTypeFilter();
   const view = $("#view");
   if (state.view === "settings") return renderSettings(view);
+  if (state.view === "calendar") return renderCalendar(view);
+  if (state.view === "ideas") return renderIdeas(view);
   if (state.view === "posted") return renderPosted(view);
-  return renderCalendar(view);
+  return renderUpcoming(view);
 }
 
 function updateCounts() {
@@ -462,7 +463,8 @@ function updateCounts() {
   const ideas = state.posts.filter((p) => !p.scheduled_at && p.status !== "posted").length;
   const posted = state.posts.filter((p) => p.status === "posted" && !p.archived_at).length;
   const set = (k, n) => ($(`[data-count="${k}"]`).textContent = n ? String(n) : "");
-  set("calendar", upcoming + ideas);
+  set("upcoming", upcoming);
+  set("ideas", ideas);
   set("posted", posted);
   rareStamp?.refresh();
 }
@@ -502,7 +504,7 @@ $("#search").addEventListener("input", (e) => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
     state.search = e.target.value;
-    if (state.view === "settings") location.hash = "#calendar";
+    if (state.view === "settings") location.hash = "#upcoming";
     else render();
   }, 120);
 });
@@ -531,7 +533,7 @@ const CHECK_ART = `<svg class="check-art" viewBox="0 0 28 28" aria-hidden="true"
 /** "button" = the ✓ Posted pill on each card, "checkbox" = a tick box on each card (chosen in Settings). */
 const postedControl = () => (state.settings?.posted_control === "checkbox" ? "checkbox" : "button");
 
-function cardHTML(p, { showDate = false, selectable = false } = {}) {
+function cardHTML(p, { showDate = false, selectable = false, draggable = false } = {}) {
   const color = typeColor(p.content_type);
   const d = p.scheduled_at ? new Date(p.scheduled_at) : null;
   const when = d ? (showDate ? `${fmtDate(d)} · ${fmtTime(d)}` : fmtTime(d)) : "";
@@ -541,7 +543,7 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
   const notesPreview = notes.length > 240 ? `${notes.slice(0, 240).trimEnd()}…` : notes;
   const postCheck = !selectable && p.status !== "posted" && postedControl() === "checkbox";
   return `
-  <article class="card${selectable && state.selected.has(p.id) ? " selected" : ""}" tabindex="0" data-id="${p.id}" style="--type-color:${color}">
+  <article class="card${selectable && state.selected.has(p.id) ? " selected" : ""}${draggable ? " draft-card" : ""}" tabindex="0" data-id="${p.id}"${draggable ? ' draggable="true" title="Drag onto a calendar day to schedule — click to open"' : ""} style="--type-color:${color}">
     <div class="card-bar"></div>
     <div class="card-main">
       <div class="card-top">
@@ -585,6 +587,33 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
 function emptyHTML(emoji, title, text, withButton = true) {
   return `<div class="empty-state"><div class="big">${emoji}</div><h3>${esc(title)}</h3><p>${esc(text)}</p>
   ${withButton ? `<button class="btn btn-primary" data-act="new">+ New caption</button>` : ""}</div>`;
+}
+
+function renderUpcoming(view) {
+  const scheduled = state.posts
+    .filter((p) => p.scheduled_at && p.status !== "posted" && matchesSearch(p))
+    .sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
+  if (!scheduled.length) {
+    view.innerHTML = state.search || state.typeFilter
+      ? emptyHTML("🔍", "No matches", "Try a different search or filter.", false)
+      : emptyHTML("🗓️", "Nothing scheduled yet", "Write a caption, pick a date and I'll remind you on Telegram.");
+    return;
+  }
+  view.innerHTML = `<div class="cards">${scheduled.map((p) => cardHTML(p, { showDate: true })).join("")}</div>`;
+}
+
+function renderIdeas(view) {
+  const posts = state.posts
+    .filter((p) => !p.scheduled_at && p.status !== "posted" && matchesSearch(p))
+    .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  if (!posts.length) {
+    view.innerHTML = state.search || state.typeFilter
+      ? emptyHTML("🔍", "No matches", "Try a different search or filter.", false)
+      : emptyHTML("💡", "No ideas parked here", "Captions without a date land here — perfect for random thoughts you'll schedule later.");
+    return;
+  }
+  view.innerHTML = `<p class="muted small" style="margin:0 4px 12px">Captions without a posting date. Drag one onto a day in the Calendar tab, or open it and pick a date to schedule it.</p>
+    <div class="cards">${posts.map((p) => cardHTML(p)).join("")}</div>`;
 }
 
 function renderPosted(view) {
@@ -807,17 +836,8 @@ function renderCalendar(view) {
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
   const tray = drafts.length
     ? `<section class="draft-tray day-group">
-      <div class="day-head"><h3>Unscheduled drafts</h3><span class="muted">drag onto a day above to schedule</span></div>
-      <div class="draft-chips">${drafts.map((p) => `<span class="draft-chip" draggable="${!calendarStamps.isArranging()}" data-id="${p.id}" title="Drag onto a calendar day to schedule — click to open"><span class="dot" style="background:${typeColor(p.content_type)}"></span>${esc(p.title || p.content_type || p.caption.slice(0, 40) || "Untitled draft")}</span>`).join("")}</div>
-    </section>`
-    : "";
-  const coming = state.posts
-    .filter((p) => p.scheduled_at && p.status !== "posted" && !p.archived_at && matchesSearch(p))
-    .sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
-  const comingUp = coming.length
-    ? `<section class="day-group">
-      <div class="day-head"><h3>Coming up</h3><span class="muted">${coming.length} scheduled — the date is on each card</span></div>
-      <div class="cards">${coming.map((p) => cardHTML(p, { showDate: true })).join("")}</div>
+      <div class="day-head"><h3>Unscheduled drafts</h3><span class="muted">drag a card onto a day above to schedule</span></div>
+      <div class="cards">${drafts.map((p) => cardHTML(p, { draggable: !calendarStamps.isArranging() })).join("")}</div>
     </section>`
     : "";
 
@@ -844,7 +864,6 @@ function renderCalendar(view) {
     <div class="cal" aria-describedby="calendar-move-help">${dows}${cells}</div>
     ${panel}
     ${tray}
-    ${comingUp}
     <section class="planning-panel calendar-move" aria-label="Schedule or move a caption" aria-busy="${calendarMoveBusy}" ${calendarStamps.isArranging() ? "hidden" : ""}>
       <p class="small" id="calendar-move-help" role="status">${calendarMoveBusy ? "Moving caption…" : movePostId ? "Choose a destination day. Press Enter or tap a day to schedule or move your caption." : "Drag a draft or caption onto a day, or choose one here and then tap a destination. New captions post at 6:00 PM unless you set a time in the editor."}</p>
       <label for="calendar-move-choice" class="sr-only">Caption to schedule or move</label>
@@ -908,7 +927,7 @@ calendarView.addEventListener("click", (event) => {
   if (event.target.closest("#calendar-cancel-move")) { movePostId = null; render(); }
 });
 calendarView.addEventListener("dragstart", (event) => {
-  const item = event.target.closest('.cal-item[draggable="true"], .draft-chip[draggable="true"]');
+  const item = event.target.closest('.cal-item[draggable="true"], .draft-card[draggable="true"]');
   if (!item || calendarMoveBusy || calendarStamps.isArranging()) return;
   dragPostId = Number(item.dataset.id);
   event.dataTransfer.effectAllowed = "move";
@@ -976,12 +995,6 @@ $("#view").addEventListener("click", async (e) => {
     state.calSelected = state.calSelected === cell.dataset.day ? null : cell.dataset.day;
     render();
     $(".cal-day-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    return;
-  }
-  const draftChip = e.target.closest(".draft-chip");
-  if (draftChip) {
-    const post = state.posts.find((p) => p.id === Number(draftChip.dataset.id));
-    if (post) return openEditor(post);
     return;
   }
   const card = e.target.closest(".card");
