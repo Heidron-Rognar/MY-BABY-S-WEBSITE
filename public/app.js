@@ -28,8 +28,9 @@ const THEMES = [
   { id: "bookish", name: "Bookish", desc: "An old-library escape. Ivory manuscripts, burgundy bookmarks & literary serif type.", preview: "tp-bookish" },
   { id: "beach", name: "Beach", desc: "Crystal-clear water, pearl seashells & a sunlit shoreline writing desk.", preview: "tp-beach" },
   { id: "christmas", name: "Christmas", desc: "Evergreen, cranberry & golden details. A little holiday magic for your captions.", preview: "tp-christmas" },
+  { id: "minimalist", name: "Minimalist", desc: "Crisp grid, inked panels & a fresh pink accent.", preview: "tp-minimalist" },
 ];
-const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef" };
+const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3" };
 // Extra fonts are only downloaded when their theme is picked (keep in sync with the snippet in index.html).
 const THEME_FONTS = {
   christmas: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap",
@@ -46,6 +47,8 @@ const THEME_PALETTES = {
   cyber: CYBER_PALETTE,
   // Earthy tea-shop tones: matcha, terracotta, ochre, sage, plum, slate, moss, clay, hojicha, olive.
   matcha: ["#6b8f47", "#c0674a", "#c49a3a", "#7f9f86", "#8a5a7a", "#5b7a99", "#4e6b3a", "#b77b7b", "#8b6b4a", "#9a9a4a"],
+  // Pink, rose, lavender and neutral fills stay readable with the minimalist ink.
+  minimalist: ["#f06b9f", "#f48fb1", "#f7a8c4", "#f5a3b7", "#e85d8f", "#d8b4fe", "#cdb4db", "#b8c0cc", "#e7b7c8", "#f2c4d4"],
 };
 const THEME_CONFETTI = {
   christmas: ["#9b3348", "#2c614b", "#d9b86e", "#fffdf6", "#a8c9af"],
@@ -53,6 +56,7 @@ const THEME_CONFETTI = {
   beach: ["#78cec5", "#176e73", "#fffdf7", "#e8c3ae", "#d8dfc6"],
   cyber: ["#f5c400", "#f5c400", "#f2f2f2", "#ffe27a", "#8d9096"],
   matcha: ["#6b8f47", "#9cb86a", "#c5d8a4", "#f3eee1", "#e8b4b8", "#4e6b3a"],
+  minimalist: ["#f06b9f", "#f48fb1", "#171a17", "#fbfcf7", "#d8b4fe", "#f7a8c4"],
 };
 
 function currentTheme() {
