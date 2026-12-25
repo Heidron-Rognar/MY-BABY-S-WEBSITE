@@ -175,6 +175,11 @@ function readAdder(root, existing) {
   return min;
 }
 
+/** Side-by-side calendar layout preference, saved per device (default off = the usual stacked view). */
+function readCalendarSideBySide() {
+  try { return localStorage.getItem("cs-calendar-side-by-side") === "1"; } catch { return false; }
+}
+
 const state = {
   posts: [],
   settings: null,
@@ -183,6 +188,7 @@ const state = {
   typeFilter: null,
   calMonth: startOfMonth(new Date()),
   calSelected: null,
+  calSideBySide: readCalendarSideBySide(),
   editing: null, // post being edited (null = new)
   editorSnapshot: "",
   postedTab: "posted", // "posted" | "archived" (inside the Posted view)
@@ -836,7 +842,7 @@ function renderCalendar(view) {
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
   const tray = drafts.length
     ? `<section class="draft-tray day-group">
-      <div class="day-head"><h3>Unscheduled drafts</h3><span class="muted">drag a card onto a day above to schedule</span></div>
+      <div class="day-head"><h3>Unscheduled drafts</h3><span class="muted">drag a card onto a day ${state.calSideBySide ? "beside you" : "above"} to schedule</span></div>
       <div class="cards">${drafts.map((p) => cardHTML(p, { draggable: !calendarStamps.isArranging() })).join("")}</div>
     </section>`
     : "";
@@ -854,16 +860,23 @@ function renderCalendar(view) {
     </section>`;
   }
 
+  const trayAside = tray ? `<div class="cal-aside">${tray}</div>` : "";
+
   view.innerHTML = `
+    <div class="cal-layout${state.calSideBySide ? " side-by-side" : ""}">
+    <div class="cal-main">
     <div class="cal-head">
       <h2>${month.toLocaleDateString([], { month: "long", year: "numeric" })}</h2>
       <button class="btn btn-ghost btn-sm" data-cal="today">Today</button>
       <button class="icon-btn" data-cal="-1" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
-      <button class="icon-btn" data-cal="1" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+      <button class="icon-btn" data-cal="1" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6 6 6 1.4-1.4 4.6 4.6z"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm cal-layout-toggle" id="calendar-layout-toggle" aria-pressed="${state.calSideBySide}" title="Show the month and your unscheduled drafts side by side, so both stay on screen while dragging">${state.calSideBySide ? "Side-by-side on" : "Side-by-side"}</button>
     </div>
     <div class="cal" aria-describedby="calendar-move-help">${dows}${cells}</div>
     ${panel}
-    ${tray}
+    </div>
+    ${trayAside}
+    </div>
     <section class="planning-panel calendar-move" aria-label="Schedule or move a caption" aria-busy="${calendarMoveBusy}" ${calendarStamps.isArranging() ? "hidden" : ""}>
       <p class="small" id="calendar-move-help" role="status">${calendarMoveBusy ? "Moving caption…" : movePostId ? "Choose a destination day. Press Enter or tap a day to schedule or move your caption." : "Drag a draft or caption onto a day, or choose one here and then tap a destination. New captions post at 8:00 AM unless you set a time in the editor."}</p>
       <label for="calendar-move-choice" class="sr-only">Caption to schedule or move</label>
@@ -882,6 +895,30 @@ function renderCalendar(view) {
 let dragPostId = null;
 let movePostId = null;
 let calendarMoveBusy = false;
+let dragPointerY = null;
+let dragScrollTimer = null;
+const DRAG_SCROLL_EDGE = 96;
+const DRAG_SCROLL_STEP = 12;
+
+/** While dragging, holding the pointer near the top/bottom of the window scrolls the page. */
+function startDragAutoScroll() {
+  if (dragScrollTimer) return;
+  dragScrollTimer = setInterval(() => {
+    if (!dragPostId || dragPointerY == null || calendarStamps.isArranging()) return;
+    if (dragPointerY <= DRAG_SCROLL_EDGE) window.scrollBy(0, -DRAG_SCROLL_STEP);
+    else if (dragPointerY >= window.innerHeight - DRAG_SCROLL_EDGE) window.scrollBy(0, DRAG_SCROLL_STEP);
+  }, 16);
+}
+function stopDragAutoScroll() {
+  if (dragScrollTimer) clearInterval(dragScrollTimer);
+  dragScrollTimer = null;
+  dragPointerY = null;
+}
+document.addEventListener("dragover", (event) => {
+  if (!dragPostId) return;
+  dragPointerY = event.clientY;
+  startDragAutoScroll();
+});
 
 async function rescheduleFromCalendar(id, day) {
   if (calendarMoveBusy) return;
@@ -917,6 +954,13 @@ async function rescheduleFromCalendar(id, day) {
 }
 const calendarView = $("#view");
 calendarView.addEventListener("click", (event) => {
+  if (event.target.closest("#calendar-layout-toggle")) {
+    state.calSideBySide = !state.calSideBySide;
+    try { localStorage.setItem("cs-calendar-side-by-side", state.calSideBySide ? "1" : "0"); } catch { /* keep the in-memory choice */ }
+    render();
+    $("#calendar-layout-toggle")?.focus();
+    return;
+  }
   if (event.target.closest("#calendar-start-move")) {
     const value = $("#calendar-move-choice")?.value;
     if (!value) return toast("Choose a caption to move first", "error");
@@ -946,6 +990,7 @@ calendarView.addEventListener("dragleave", (event) => {
 });
 function clearCalendarDrag() {
   dragPostId = null;
+  stopDragAutoScroll();
   $$(".drop-target, .drag-source", calendarView).forEach((el) => el.classList.remove("drop-target", "drag-source"));
 }
 calendarView.addEventListener("dragend", clearCalendarDrag);

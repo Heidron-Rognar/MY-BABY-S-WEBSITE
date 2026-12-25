@@ -269,6 +269,17 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .cal-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--type-color); }
 .cal-day-panel { margin-top: 18px; }
 
+/* Optional side-by-side calendar (toggle in the month heading): month + selected day beside the drafts tray. */
+.cal-layout { display: block; }
+.cal-main { min-width: 0; }
+.cal-layout-toggle[aria-pressed="true"] { background: var(--accent-soft); }
+@media (max-width: 640px) { .cal-head { flex-wrap: wrap; } }
+@media (min-width: 901px) {
+  .cal-layout.side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: 18px; align-items: start; }
+  .cal-layout.side-by-side .cal-aside { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; }
+  .cal-layout.side-by-side .draft-tray { margin-top: 10px; }
+}
+
 /* ---------- settings ---------- */
 .settings { display: grid; gap: 16px; }
 .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }

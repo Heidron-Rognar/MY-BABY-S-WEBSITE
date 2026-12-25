@@ -27,7 +27,7 @@ test("the original tabs are back: Upcoming, Calendar, Ideas & drafts, Posted", (
 test("calendar renders first, then the day panel and a full-card Unscheduled drafts tray; stamps go last", () => {
   const gridAt = app.indexOf('<div class="cal" aria-describedby="calendar-move-help">');
   const panelAt = app.indexOf("${panel}", gridAt);
-  const trayAt = app.indexOf("${tray}", gridAt);
+  const trayAt = app.indexOf("${trayAside}", gridAt);
   const stampsAt = app.indexOf("${calendarStamps.controlsHTML()}", gridAt);
   assert.ok(gridAt > 0 && panelAt > gridAt && trayAt > panelAt && stampsAt > trayAt, "grid, then day panel, then drafts tray, then stamps");
   // Drafts are full cards (like the Coming-up list), draggable onto a day; no chips, no Coming-up section in Calendar.
@@ -51,6 +51,29 @@ test("dropping an unscheduled draft onto a day schedules it without a confirmati
   assert.doesNotMatch(fn, /scheduling \? "Schedule"/);
   assert.doesNotMatch(fn, /New captions post at \d+:\d+ [AP]M/);
   assert.match(fn, /scheduleOnLocalDay\(day\)/);
+});
+
+test("dragging near the top or bottom edge auto-scrolls the window", () => {
+  const dragSection = app.slice(app.indexOf("let dragPostId"), app.indexOf('calendarView.addEventListener("drop"'));
+  assert.match(dragSection, /window\.scrollBy\(0, -DRAG_SCROLL_STEP\)/);
+  assert.match(dragSection, /window\.scrollBy\(0, DRAG_SCROLL_STEP\)/);
+  assert.match(dragSection, /setInterval/);
+  assert.match(dragSection, /function stopDragAutoScroll\(\)/);
+  assert.match(dragSection, /stopDragAutoScroll\(\);\n  \$\$\(\"\.drop-target/);
+  assert.match(app, /document\.addEventListener\("dragover"/);
+});
+
+test("calendar offers an optional side-by-side view, off by default and remembered per device", () => {
+  assert.match(app, /calSideBySide: readCalendarSideBySide\(\)/);
+  assert.match(app, /cs-calendar-side-by-side/);
+  assert.match(app, /localStorage\.setItem\("cs-calendar-side-by-side", state\.calSideBySide \? "1" : "0"\)/);
+  assert.match(app, /id="calendar-layout-toggle"/);
+  assert.match(app, /aria-pressed="\$\{state\.calSideBySide\}"/);
+  assert.match(app, /cal-layout\$\{state\.calSideBySide \? " side-by-side" : ""\}/);
+  assert.match(app, /class="cal-aside"/);
+  assert.match(css, /\.cal-layout\.side-by-side \{ display: grid;/);
+  assert.match(css, /\.cal-layout\.side-by-side \.cal-aside \{ position: sticky;/);
+  assert.match(css, /@media \(min-width: 901px\)/);
 });
 
 test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {
