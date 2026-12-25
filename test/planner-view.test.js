@@ -76,6 +76,23 @@ test("calendar offers an optional side-by-side view, off by default and remember
   assert.match(css, /@media \(min-width: 901px\)/);
 });
 
+test("calendar chips can show the content type, optionally, and the tooltip always names it", () => {
+  assert.match(app, /calItemLabel: readCalendarItemLabel\(\)/);
+  assert.match(app, /cs-calendar-item-label/);
+  assert.match(app, /id="calendar-item-label"/);
+  assert.match(app, /<option value="type"/);
+  assert.match(app, /<option value="both"/);
+  assert.match(app, /state\.calItemLabel === "type" && typeName/);
+  assert.match(app, /state\.calItemLabel === "both" && typeName && titleText/);
+  assert.match(app, /typeName \|\| "Caption"/);
+  assert.match(app, /localStorage\.setItem\("cs-calendar-item-label", pick\.value\)/);
+});
+
+test("calendar month arrow buttons keep a readable color in every theme", () => {
+  assert.match(css, /\.cal-head button\.icon-btn \{ color: var\(--text\); \}/);
+  assert.match(css, /\.cal-head button\.icon-btn:hover \{ color: var\(--accent\); background: var\(--surface-2\); \}/);
+});
+
 test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {
   const iso = scheduleOnLocalDay("2027-01-27");
   const d = new Date(iso);
