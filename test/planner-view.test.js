@@ -40,6 +40,19 @@ test("calendar renders first, then the day panel and a full-card Unscheduled dra
   assert.match(css, /\.cal-cell\.drop-target \{/);
 });
 
+test("dropping an unscheduled draft onto a day schedules it without a confirmation popup", () => {
+  const fn = app.slice(app.indexOf("async function rescheduleFromCalendar"), app.indexOf("const calendarView"));
+  assert.ok(fn.length);
+  // Scheduling a draft (no date yet) goes straight through; the only confirm() left
+  // guards moves of already-scheduled captions.
+  const guardAt = fn.indexOf("if (!scheduling) {");
+  const confirmAt = fn.indexOf("confirm(");
+  assert.ok(guardAt > -1 && confirmAt > guardAt, "confirm is only reached when moving a scheduled caption");
+  assert.doesNotMatch(fn, /scheduling \? "Schedule"/);
+  assert.doesNotMatch(fn, /New captions post at 6:00 PM — change the time anytime/);
+  assert.match(fn, /scheduleOnLocalDay\(day\)/);
+});
+
 test("scheduleOnLocalDay gives a draft the default 6:00 PM local posting time", () => {
   const iso = scheduleOnLocalDay("2027-01-27");
   const d = new Date(iso);

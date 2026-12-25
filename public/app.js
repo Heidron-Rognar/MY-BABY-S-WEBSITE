@@ -892,14 +892,13 @@ async function rescheduleFromCalendar(id, day) {
   try { scheduledAt = scheduling ? scheduleOnLocalDay(day) : moveToLocalDay(post.scheduled_at, day); }
   catch (err) { return toast(err.message, "error"); }
   if (scheduledAt === post.scheduled_at) { movePostId = null; render(); return; }
-  const target = new Date(scheduledAt);
-  const past = target < new Date() ? "\nThis is in the past; due reminders may be sent on the next reminder check." : "";
-  const detail = scheduling
-    ? `to ${fmtDate(target)} at ${fmtTime(target)}?
-New captions post at 6:00 PM — change the time anytime in the editor.`
-    : `to ${fmtDate(target)}, ${fmtTime(target)}?
-The local posting time and reminder offsets will be kept.`;
-  if (!confirm(`${scheduling ? "Schedule" : "Move"} “${post.title || post.content_type || "Untitled caption"}” ${detail} Reminders will follow the new date.${past}`)) return;
+  // Dropping an unscheduled draft onto a day schedules it straight away — no confirmation popup.
+  // Only moves of already-scheduled captions still confirm (including the past-date warning).
+  if (!scheduling) {
+    const target = new Date(scheduledAt);
+    const past = target < new Date() ? " This is in the past; due reminders may be sent on the next reminder check." : "";
+    if (!confirm(`Move “${post.title || post.content_type || "Untitled caption"}” to ${fmtDate(target)}, ${fmtTime(target)}? The local posting time and reminder offsets will be kept. Reminders will follow the new date.${past}`)) return;
+  }
   calendarMoveBusy = true;
   render();
   try {
