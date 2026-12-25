@@ -2,13 +2,13 @@
 
 One place for all your social media captions: no more Google Docs, random notes, or screenshots.
 
-- **A daily moment of encouragement** in every theme: a greeting card with a World English Bible (WEB) verse and reference. **100 public-domain verses are bundled with the app**—no Bible API, subscription, or key setup. A per-device shuffle keeps the verse fixed for the local calendar day and changes it at midnight or when you return to the app.
+- **A daily moment of encouragement** in every theme: a greeting card with a World English Bible (WEB) verse and reference. **100 public-domain verses are bundled with the app**—no Bible API, subscription, or key setup. A per-device shuffle keeps the verse fixed for the local calendar day and changes it at midnight or when you return to the app. Tap **♡ Favorite** to keep a verse; your favorites are listed under the card (saved on that device) and can be removed again with the × beside each one.
 - **Recover unfinished edits** after a refresh or closed tab, with device-local text recovery and a “Keep draft & close” option. Photos still need to be saved or reattached.
 - **Reuse caption templates** across devices: save named structures with your caption, title, notes, and type.
 - **Move scheduled captions** by dragging them to another calendar day, or choose a caption and tap a destination on mobile or with a keyboard.
 - **Write captions** with a live character, word, and hashtag counter, plus a warning when a caption is too long for TikTok (the only platform this studio posts to).
 - **Schedule them** with a date and time and a **content type** (Showcase, Relatable, Trend, Motivational, Feedbacks, Educational, Personal/Brand, Mini Quiz; editable in Settings).
-- **Attach photos** (up to 10 per post). Paste, drag & drop or pick from your gallery. They're resized in your browser to max 2048 px so they fit the free database, and sent to you on Telegram at posting time. Videos aren't supported (too big for free storage), so paste a Drive link in the notes instead.
+- **Attach photos** (up to 10 per post). Paste, drag & drop or pick from your gallery. They're resized in your browser to max 2048 px so they fit the free database, and sent to you on Telegram at posting time. Videos aren't supported (too big for free storage), so paste a Drive link in the notes instead. Links pasted into notes are clickable: they are listed under the notes box in the editor, shown as links on the caption card, and sent as tappable links with the Telegram reminder.
 - **See everything**: an Upcoming list, a month **Calendar**, **Ideas & drafts** (captions with no date yet), and a **Posted** archive you can search and reuse.
 - **Mark as posted your way**: **Settings → Marking captions as posted** lets you pick the **✓ Posted** button or a **checkbox** on each card (synced across devices). Either way, an **Undo** appears right after.
 - **Delete captions**: every card has a **Delete** button, and in **Posted**/**Archived** you can tick several and press **Delete**. Deleting is permanent (photos included); **Archive** hides posted captions without deleting them. Deleted posted captions no longer count toward the Posted counter.
@@ -20,7 +20,7 @@ One place for all your social media captions: no more Google Docs, random notes,
   - a **"Did you post it?"** nudge if you forgot to mark it as posted
   - tap **✅ Mark as posted** right in Telegram
   - send your bot `/today`, `/week`, or `/next` any time
-- **Make it yours** in Settings → Theme, including **Beach**: crystal-clear turquoise water, pearl seashells, warm sand, and a seaside caption-writing desk. Themes are saved per device.
+- **Make it yours** in Settings → Theme, including **Beach**: crystal-clear turquoise water, pearl seashells, warm sand, and a seaside caption-writing desk; and **Dreamer**: blush envelopes, file-folder tabs, polka-dot paper and pixel flowers in rose, chocolate and cream. Themes are saved per device.
 - Works great on your phone. You can "Add to Home Screen" so it feels like an app.
 - Protected by a password, with portable JSON backup/restore (including photos and templates), plus CSV spreadsheet exports.
 

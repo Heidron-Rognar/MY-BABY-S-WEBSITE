@@ -11,6 +11,7 @@ import { exportBackupPost, restoreBackupPost, readBackupBody } from "./backup.js
 import { validateBackupPost, validateBackupTemplates } from "../public/backup.js";
 import { validStampDay, validateStampPlacement, validateStampPreferences } from "../public/stamp-catalog.js";
 import { validateBrandIcon } from "../public/branding.js";
+import { linkifyHtml } from "../public/linkify.js";
 import { Buffer } from "node:buffer";
 import {
   DEFAULT_SETTINGS,
@@ -408,6 +409,12 @@ function reminderText(post, settings, now) {
   if (meta) lines.push(meta);
   if (post.title) lines.push(`\n<b>${escapeHtml(post.title)}</b>`);
   if (!isNow && post.caption) lines.push(`\n<i>${escapeHtml(truncate(post.caption, 280))}</i>`);
+  if (post.notes?.trim()) {
+    // Notes travel with the reminder, and pasted addresses become tappable links.
+    const clipped = truncate(post.notes, 600);
+    const clippedText = clipped.endsWith("…") ? clipped.slice(0, -1) : clipped;
+    lines.push(`\n📝 <b>Notes</b>\n${linkifyHtml(clippedText)}${clipped.endsWith("…") ? "…" : ""}`);
+  }
   const nImg = post.images?.length || 0;
   if (nImg && !isNow) lines.push(`🖼 ${nImg} image${nImg === 1 ? "" : "s"} attached — I'll send ${nImg === 1 ? "it" : "them"} at posting time.`);
   if (post.status !== "ready" && !isNow) lines.push(`\n⚠️ Status: <b>${escapeHtml(post.status)}</b> — caption not marked ready yet.`);
@@ -1186,4 +1193,4 @@ export default {
   },
 };
 
-export { DEFAULT_SETTINGS };
+export { DEFAULT_SETTINGS, reminderText };
