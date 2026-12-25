@@ -250,7 +250,6 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 }
 .cal-dow { padding: 8px 6px; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: 0.04em; }
 .cal-cell {
-  position: relative;
   min-height: 104px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px; cursor: pointer;
   display: flex; flex-direction: column; gap: 3px; min-width: 0; background: none; border-top: 0; border-left: 0; text-align: left;
 }
@@ -268,11 +267,6 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .cal-item-main { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cal-item-type { display: block; font-size: 10.5px; font-weight: 600; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 .cal-item-type::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: var(--type-color); margin-right: 5px; }
-.cal-cell.holiday .cal-num { color: var(--danger); }
-.cal-holiday-star { position: absolute; top: 4px; right: 5px; z-index: 2; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; line-height: 0; transition: transform 0.12s ease; }
-.cal-holiday-star:hover { transform: scale(1.2); }
-.cal-holiday-star svg { width: 12px; height: 12px; fill: currentColor; }
-.cal-holiday-note { margin: 0 4px 10px; font-size: 13px; font-weight: 600; color: var(--accent); }
 .cal-more { font-size: 11px; color: var(--muted); font-weight: 600; padding-left: 4px; }
 .cal-dots { display: none; gap: 3px; flex-wrap: wrap; padding: 0 2px; }
 .cal-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--type-color); }
