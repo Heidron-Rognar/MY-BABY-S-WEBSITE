@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="/minimalist.css" />
     <link rel="stylesheet" href="/dreamer.css" />
     <link rel="stylesheet" href="/her-era.css" />
+    <link rel="stylesheet" href="/memoir.css" />
     <script>
       // Apply the theme saved on this device before the page paints (no flash).
       try {
@@ -36,7 +37,8 @@
           cyber: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
           matcha: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap",
           dreamer: "https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Silkscreen:wght@400;700&display=swap",
-          "her-era": "https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap"
+          "her-era": "https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap",
+          memoir: "https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap"
         };
         if (fonts[t]) {
           var l = document.createElement("link");
@@ -64,6 +66,9 @@
         <span class="era-only era-barcode" aria-hidden="true"></span>
         <span class="era-only era-login-rule" aria-hidden="true">MAIN CHARACTER ENERGY · EST. FOREVER</span>
         <span class="era-only era-stars" aria-hidden="true"></span>
+        <span class="memoir-only memoir-login-kicker" aria-hidden="true">EXHIBITION · CURATED BY HER</span>
+        <span class="memoir-only memoir-login-script" aria-hidden="true">To Her, A Memoir</span>
+        <span class="memoir-only memoir-login-rule" aria-hidden="true">HER STORY · HER WORDS · HER ERA</span>
         <h1>Caption Studio</h1>
         <span class="mt-only mt-fleuron" aria-hidden="true">❦</span>
         <span class="cy-only cy-bracket" aria-hidden="true">[キャプション]</span>
@@ -109,6 +114,7 @@
         <h2 id="daily-title"></h2>
         <span id="daily-ornament" class="daily-ornament" aria-hidden="true"></span>
         <span class="era-only era-daily-note" aria-hidden="true">she plans. she posts. she wins.</span>
+        <span class="memoir-only memoir-penguins" aria-hidden="true"></span>
         <figure id="daily-reading" class="daily-reading">
           <blockquote><p id="daily-verse-text"></p></blockquote>
           <figcaption><cite id="daily-verse-reference"></cite><span class="daily-version"> · WEB</span></figcaption>
@@ -211,6 +217,10 @@
             <div class="era-only era-letter-head" aria-hidden="true">
               <small>THIS PLANNER BELONGS TO HER</small>
               <span>soft power, loud results</span>
+            </div>
+            <div class="memoir-only memoir-letter-head" aria-hidden="true">
+              <small>DEAR HER — EVERY CAPTION, A CHAPTER</small>
+              <span>To Her,</span>
             </div>
             <textarea id="f-caption" rows="8" maxlength="10000" aria-label="Caption" placeholder="Write your caption here… ✨"></textarea>
             <div class="caption-tools">

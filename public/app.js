@@ -32,8 +32,9 @@ const THEMES = [
   { id: "minimalist", name: "Minimalist", desc: "Crisp grid, inked panels & a soft pastel pink accent.", preview: "tp-minimalist" },
   { id: "dreamer", name: "Dreamer", desc: "The board itself: Portfolio envelope, pixel dream-er bar, folder tabs & crossword tiles — in clean, readable type.", preview: "tp-dreamer" },
   { id: "her-era", name: "Her Era", desc: "Archival planner boards: brown desk, membership forms, taped notes & binder divider tabs — with her-era words throughout.", preview: "tp-her-era" },
+  { id: "memoir", name: "Memoir", desc: "The exhibition envelope: sage invitation, lavender window, pink penguin arch & embossed paper — in clean, readable type.", preview: "tp-memoir" },
 ];
-const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", dreamer: "#dfbeb6", "her-era": "#ece7da" };
+const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", dreamer: "#dfbeb6", "her-era": "#ece7da", memoir: "#f4f2ec" };
 // Extra fonts are only downloaded when their theme is picked (keep in sync with the snippet in index.html).
 const THEME_FONTS = {
   christmas: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap",
@@ -45,6 +46,8 @@ const THEME_FONTS = {
   dreamer: "https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Silkscreen:wght@400;700&display=swap",
   // One minimalist sans carries all reading text; only the login script wordmark loads a display face.
   "her-era": "https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap",
+  // One minimalist sans carries all reading text; only the "To Her, A Memoir" wordmark loads a display face.
+  memoir: "https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap",
 };
 // Content-type colors per theme (default: PALETTE).
 const THEME_PALETTES = {
@@ -60,6 +63,8 @@ const THEME_PALETTES = {
   dreamer: ["#8e2f4f", "#5c3327", "#7a4a63", "#9c4a56", "#4a3b47", "#87566b", "#6e3a34", "#93546a", "#59344a", "#7d4a3f"],
   // Desk browns, khaki, slate blue-grey and dusty mauve sampled from the planner boards.
   "her-era": ["#504030", "#6f5a44", "#5d6b73", "#83566b", "#77683f", "#4a4238", "#7d6a4f", "#66513a", "#596254", "#7a4a5e"],
+  // Exhibition ink, sage, slate and dusty plum sampled from the invitation boards.
+  memoir: ["#3a382f", "#5a5e52", "#7a6a72", "#6b725f", "#4a4d42", "#8a5a6b", "#5d6b73", "#77683f", "#66513a", "#71586a"],
 };
 const THEME_CONFETTI = {
   christmas: ["#9b3348", "#2c614b", "#d9b86e", "#fffdf6", "#a8c9af"],
@@ -70,6 +75,7 @@ const THEME_CONFETTI = {
   minimalist: ["#e7a6bc", "#efb7c9", "#171a17", "#fbfcf7", "#d8b4fe", "#f2c4d4"],
   dreamer: ["#402018", "#e9aebd", "#dfbeb6", "#8f766d", "#fffdf8", "#aebdc4", "#e3d9cf"],
   "her-era": ["#504030", "#615346", "#bbb7ab", "#b5bfc1", "#decccc", "#f8f7f3", "#a9bfd2"],
+  memoir: ["#e3e5da", "#b3bac4", "#dfc7cf", "#2e2c28", "#fdfdf9", "#c9aeb8"],
 };
 
 function currentTheme() {

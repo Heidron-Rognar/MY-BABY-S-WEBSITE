@@ -90,8 +90,8 @@ test("local midnight is independent of UTC and daylight-saving days can be 23 or
 });
 
 test("every theme has a greeting and salutations follow the local time", () => {
-  const labels = new Set(["rose", "rose-dark", "matcha", "bookish", "cyber", "christmas", "beach", "dreamer", "her-era"].map((t) => greetingForTheme(t).label));
-  assert.equal(labels.size, 9);
+  const labels = new Set(["rose", "rose-dark", "matcha", "bookish", "cyber", "christmas", "beach", "dreamer", "her-era", "memoir"].map((t) => greetingForTheme(t).label));
+  assert.equal(labels.size, 10);
   assert.equal(greetingForTheme("auto"), greetingForTheme("unknown"));
   assert.equal(salutation(day(0, 9)), "Good morning");
   assert.equal(salutation(day(0, 12)), "Good afternoon");
@@ -128,7 +128,7 @@ test("card preserves the verse when switching themes and refreshes at midnight, 
   const first = verseText();
   assert.equal(elements.get("daily-inspiration").hidden, false);
   assert.equal(elements.get("daily-date").dateTime, "2026-11-21");
-  for (theme of ["matcha", "bookish", "cyber", "christmas", "beach", "dreamer", "her-era", "rose-dark", "auto"]) {
+  for (theme of ["matcha", "bookish", "cyber", "christmas", "beach", "dreamer", "her-era", "memoir", "rose-dark", "auto"]) {
     await controller.refresh();
     assert.equal(verseText(), first);
     assert.equal(elements.get("daily-title").textContent, greetingForTheme(theme).title);

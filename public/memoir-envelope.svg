@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70" preserveAspectRatio="none">
+  <rect x="0" y="0" width="100" height="70" fill="#e3e5da"/>
+  <polygon points="0,0 100,0 50,26" fill="#dde0d2" stroke="#b4b8a4" stroke-width="0.5"/>
+  <polyline points="0,70 50,26 100,70" fill="none" stroke="#b4b8a4" stroke-width="0.5"/>
+  <rect x="13" y="16" width="47" height="27" fill="#b3bac4"/>
+  <rect x="17" y="33" width="31" height="10" fill="#fdfdf9"/>
+</svg>
