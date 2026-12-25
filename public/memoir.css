@@ -62,12 +62,20 @@
 /* Top bar: the exhibition envelope itself, window and all. */
 [data-theme="memoir"] .app { max-width: 1060px; padding: 0 20px 120px; }
 [data-theme="memoir"] .topbar {
-  /* Clean sage card: the envelope art belongs to the login, not stretched behind the wordmark. */
+  /* Clean sage card with the board's envelope tucked behind the search window at the right —
+     proportional and clipped, never stretched across the wordmark. */
+  position: relative; overflow: hidden;
   margin-top: 16px; padding: 18px 16px 16px;
   background: linear-gradient(180deg, #e9ebe0, #dde0d2);
   border: 1px solid #c2c5b2; border-radius: 5px;
   box-shadow: var(--shadow);
 }
+[data-theme="memoir"] .topbar::after {
+  content: ""; position: absolute; top: -34px; right: -10px;
+  width: 330px; height: 189px; opacity: 0.5; pointer-events: none;
+  background: url('/memoir-envelope.svg') center / 100% 100% no-repeat;
+}
+[data-theme="memoir"] .topbar > * { position: relative; z-index: 1; }
 [data-theme="memoir"] .brand { align-items: center; }
 [data-theme="memoir"] .brand #brand-name { font-size: 0; line-height: 1; }
 [data-theme="memoir"] .brand #brand-name::before {
@@ -329,4 +337,5 @@
   [data-theme="memoir"] .memoir-penguins { width: 122px; height: 142px; background-position: center 12px; background-size: 108px auto; }
   [data-theme="memoir"] .fab { padding: 12px 16px; }
   [data-theme="memoir"] .memoir-login-script { font-size: 44px; margin-top: 34px; }
+  [data-theme="memoir"] .topbar::after { top: -18px; right: -24px; width: 210px; height: 120px; opacity: 0.35; }
 }
