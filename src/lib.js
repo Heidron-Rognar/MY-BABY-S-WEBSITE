@@ -20,7 +20,7 @@ export const DEFAULT_SETTINGS = {
   completion_stamps: { enabled: true, style: "post-paris" },
   caption_templates: [],
   content_types: ["Showcase", "Relatable", "Trend", "Motivational", "Feedbacks", "Educational", "Personal/Brand", "Mini Quiz"],
-  platforms: ["Instagram", "TikTok", "Facebook", "YouTube", "Threads", "X"],
+  platforms: ["TikTok"],
   reminder_offsets: [1440, 60, 0], // minutes before the post: 1 day, 1 hour, at post time
   digest_hour: 8, // daily "today's posts" message at 8 AM local time; -1 = off
   digest_when_empty: false,
