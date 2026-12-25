@@ -34,7 +34,7 @@
           bookish: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap",
           cyber: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
           matcha: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap",
-          dreamer: "https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+          dreamer: "https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Silkscreen:wght@400;700&display=swap"
         };
         if (fonts[t]) {
           var l = document.createElement("link");
@@ -54,7 +54,9 @@
         <span class="bk-only bk-kicker" aria-hidden="true">The private collection</span>
         <span class="xm-only xm-login-kicker" aria-hidden="true">A little season of stories</span>
         <span class="beach-only beach-login-kicker" aria-hidden="true">A little closer to the sea</span>
-        <span class="dreamer-only dreamer-login-kicker" aria-hidden="true">A LITTLE POCKET OF PRETTY CAPTIONS</span>
+        <span class="dreamer-only dreamer-login-kicker" aria-hidden="true">Graphic design</span>
+        <span class="dreamer-only dreamer-envelope-word" aria-hidden="true">Portfolio</span>
+        <span class="dreamer-only dreamer-stars" aria-hidden="true"></span>
         <h1>Caption Studio</h1>
         <span class="mt-only mt-fleuron" aria-hidden="true">❦</span>
         <span class="cy-only cy-bracket" aria-hidden="true">[キャプション]</span>
@@ -103,6 +105,12 @@
           <blockquote><p id="daily-verse-text"></p></blockquote>
           <figcaption><cite id="daily-verse-reference"></cite><span class="daily-version"> · WEB</span></figcaption>
         </figure>
+        <div class="dreamer-only dreamer-crossword" aria-hidden="true">
+          <span class="blank"></span><span class="blank"></span><span>I</span><span>T</span><span>S</span><span class="blank"></span><span>A</span><span>L</span><span>L</span>
+          <span>R</span><span>O</span><span>U</span><span>N</span><span>D</span><span class="blank"></span><span>Y</span><span>O</span><span>U</span>
+          <span>A</span><span>L</span><span>L</span><span class="blank"></span><span>T</span><span>H</span><span>E</span><span class="blank"></span><span class="blank"></span>
+          <span class="blank"></span><span class="blank"></span><span class="blank"></span><span class="blank"></span><span>T</span><span>I</span><span>M</span><span>E</span><span class="blank"></span>
+        </div>
         <div class="daily-actions">
           <button type="button" id="daily-fav-btn" class="daily-fav-btn" aria-pressed="false">♡ Favorite</button>
           <button type="button" id="daily-favs-toggle" class="daily-favs-toggle" aria-expanded="false" hidden>♥ Favorites (0)</button>
@@ -189,8 +197,8 @@
               <span>A note from the shore</span>
             </div>
             <div class="dreamer-only dreamer-letter-head" aria-hidden="true">
-              <small>FROM YOUR LITTLE WRITING DESK ✿</small>
-              <span>Notes from a dreamer</span>
+              <small>LONG STORY SHORT</small>
+              <span>do a little, do it daily</span>
             </div>
             <textarea id="f-caption" rows="8" maxlength="10000" aria-label="Caption" placeholder="Write your caption here… ✨"></textarea>
             <div class="caption-tools">

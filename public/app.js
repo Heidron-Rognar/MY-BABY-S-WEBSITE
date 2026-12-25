@@ -30,9 +30,9 @@ const THEMES = [
   { id: "beach", name: "Beach", desc: "Crystal-clear water, pearl seashells & a sunlit shoreline writing desk.", preview: "tp-beach" },
   { id: "christmas", name: "Christmas", desc: "Evergreen, cranberry & golden details. A little holiday magic for your captions.", preview: "tp-christmas" },
   { id: "minimalist", name: "Minimalist", desc: "Crisp grid, inked panels & a soft pastel pink accent.", preview: "tp-minimalist" },
-  { id: "dreamer", name: "Dreamer", desc: "Blush envelopes, file-folder tabs & pixel flowers. A chic scrapbook in rose, chocolate and cream.", preview: "tp-dreamer" },
+  { id: "dreamer", name: "Dreamer", desc: "The board itself: Portfolio envelope, pixel dream-er bar, folder tabs & crossword tiles — in clean, readable type.", preview: "tp-dreamer" },
 ];
-const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", dreamer: "#f7e8e6" };
+const THEME_BG = { rose: "#fff7f3", "rose-dark": "#1b1517", cyber: "#121316", matcha: "#f3eee1", bookish: "#f2eadb", beach: "#e7f5f1", christmas: "#f3f6ef", minimalist: "#f7f8f3", dreamer: "#dfbeb6" };
 // Extra fonts are only downloaded when their theme is picked (keep in sync with the snippet in index.html).
 const THEME_FONTS = {
   christmas: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap",
@@ -40,7 +40,8 @@ const THEME_FONTS = {
   cyber: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
   matcha:
     "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap",
-  dreamer: "https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap",
+  // Only the board's two wordmarks get display faces; all reading text is Plus Jakarta Sans (loaded globally).
+  dreamer: "https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Silkscreen:wght@400;700&display=swap",
 };
 // Content-type colors per theme (default: PALETTE).
 const THEME_PALETTES = {
@@ -62,7 +63,7 @@ const THEME_CONFETTI = {
   cyber: ["#f5c400", "#f5c400", "#f2f2f2", "#ffe27a", "#8d9096"],
   matcha: ["#6b8f47", "#9cb86a", "#c5d8a4", "#f3eee1", "#e8b4b8", "#4e6b3a"],
   minimalist: ["#e7a6bc", "#efb7c9", "#171a17", "#fbfcf7", "#d8b4fe", "#f2c4d4"],
-  dreamer: ["#b23a5e", "#efa8bf", "#6b3a2a", "#f3d9d9", "#fffaf5", "#8e2f4f"],
+  dreamer: ["#402018", "#e9aebd", "#dfbeb6", "#8f766d", "#fffdf8", "#aebdc4", "#e3d9cf"],
 };
 
 function currentTheme() {

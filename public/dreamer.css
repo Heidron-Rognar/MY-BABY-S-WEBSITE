@@ -1,118 +1,129 @@
-/* Dreamer: a chic scrapbook of blush envelopes, file-folder tabs, polka-dot paper
-   and pixel flowers — deep rose and chocolate ink on cream. Opt-in only. */
+/* Dreamer: the mood board copied panel by panel — pink Portfolio envelope, pixel
+   "dream-er" bar in chocolate brown, file-folder tabs, pink tin stripes and the
+   crossword-tile daily card. Colors are sampled from the board itself.
+   All reading text uses one clean sans (Plus Jakarta Sans, loaded for every theme);
+   the script and pixel faces appear only in the board's own wordmarks. */
 .dreamer-only { display: none !important; }
 
-/* Picker swatch: a crossword grid of pink tiles with a pixel flower. */
-.tp-dreamer {
-  background:
-    linear-gradient(#e3b3c2 1px, transparent 1px) 0 0 / 16px 16px,
-    linear-gradient(90deg, #e3b3c2 1px, transparent 1px) 0 0 / 16px 16px,
-    #fff6f1;
-  border: 1px solid #d9a7b4; border-radius: 6px;
-}
-.tp-dreamer i { background: #3d2126; border-radius: 2px; }
-.tp-dreamer i:nth-child(1) { width: 58%; height: 10px; }
-.tp-dreamer i:nth-child(2) { width: 82%; height: 5px; background: #b23a5e; opacity: 0.8; }
+/* Picker swatch: the pixel dream-er panel in miniature. */
+.tp-dreamer { background: #402018; border-radius: 3px; }
+.tp-dreamer i { background: #f4eee1; border-radius: 1px; }
+.tp-dreamer i:nth-child(1) { width: 62%; height: 12px; }
+.tp-dreamer i:nth-child(2) { width: 84%; height: 6px; background: #e9aebd; opacity: 1; }
 .tp-dreamer em { width: 34px; height: 34px; background: url('/dreamer-flower.svg') center / contain no-repeat; border-radius: 0; }
 
 :root[data-theme="dreamer"] {
-  --bg: #f7e8e6;
-  --bg-2: #f3d9d9;
-  --surface: #fffaf5;
-  --surface-2: #f9e9e4;
-  --text: #3d2126;
-  --muted: #7c545c;
-  --line: #e7c4c4;
-  --accent: #b23a5e;
-  --accent-2: #6b3a2a;
-  --accent-soft: #f9dee3;
+  --bg: #fffdf8;
+  --bg-2: #f7e8e6;
+  --surface: #fffdf8;
+  --surface-2: #f7f1ea;
+  --text: #402018;
+  --muted: #6f5a52;
+  --line: #d8c8c0;
+  --accent: #8e2f4f;
+  --accent-2: #402018;
+  --accent-soft: #f6e3e8;
   --ok: #8e2f4f;
-  --ok-soft: #f9dee3;
+  --ok-soft: #f6e3e8;
   --warn: #8a5a17;
   --warn-soft: #f7ecd8;
   --danger: #b42345;
-  --shadow: 0 2px 3px #8e2f4f0d, 0 8px 24px #8e2f4f14;
-  --shadow-lg: 0 24px 70px #5c332740;
-  --radius: 18px;
-  --radius-sm: 10px;
-  --font: "Quicksand", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --script: "Parisienne", "Segoe Script", cursive;
+  --tile: #e9aebd;
+  --folder-beige: #e3d9cf;
+  --folder-blue: #aebdc4;
+  --folder-pink: #e4cdd0;
+  --shadow: 0 2px 3px #4020180d, 0 8px 24px #40201814;
+  --shadow-lg: 0 24px 70px #40201840;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --script: "Pinyon Script", cursive;
   --pixel: "Silkscreen", ui-monospace, monospace;
   color-scheme: light;
 }
 
 [data-theme="dreamer"] body {
-  background:
-    radial-gradient(#b23a5e17 1.4px, transparent 1.6px) 0 0 / 22px 22px,
-    linear-gradient(150deg, #f9ecea, var(--bg) 55%, #f5dede);
+  /* The tin's pink-and-white stripes, spread across the whole board. */
+  background: repeating-linear-gradient(90deg, #f6dfe3 0 16px, #fffafb 16px 32px);
   background-attachment: fixed;
+  font-size: 15.5px;
 }
-[data-theme="dreamer"] ::selection { background: #e7a6bc; color: var(--text); }
-[data-theme="dreamer"] :is(h1, .brand, .panel h2, .cal-head h2, .day-head h3, .card-title, .title-input, .editor-head h2) {
-  font-family: var(--script); font-weight: 400; letter-spacing: 0.01em;
+[data-theme="dreamer"] ::selection { background: #e9aebd; color: #402018; }
+[data-theme="dreamer"] :is(h1, h2, h3, .brand, .card-title, .title-input) {
+  font-family: var(--font); font-weight: 700; letter-spacing: -0.02em;
 }
 [data-theme="dreamer"] :is(button, a, input, select, textarea):focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px;
 }
 
-/* Top bar: cream paper with a strip of washi tape. */
+/* Top bar: the pixel "dream-er" panel, chocolate brown and cream. */
 [data-theme="dreamer"] .app { max-width: 1060px; padding: 0 20px 120px; }
 [data-theme="dreamer"] .topbar {
-  position: relative; margin-top: 14px; padding: 14px 16px;
-  background: var(--surface); border: 1px solid #dfb3c0; border-radius: 18px; box-shadow: var(--shadow);
+  margin-top: 14px; padding: 12px 16px;
+  background: #402018; border: 1px solid #402018; border-radius: 4px;
+  box-shadow: var(--shadow);
 }
-[data-theme="dreamer"] .topbar::before {
-  content: ""; position: absolute; top: -10px; left: 50%; width: 92px; height: 20px;
-  transform: translateX(-50%) rotate(-2deg); pointer-events: none;
-  background: #e7a6bc59; border-left: 1px dashed #b23a5e40; border-right: 1px dashed #b23a5e40;
+[data-theme="dreamer"] .brand { align-items: center; }
+[data-theme="dreamer"] .brand #brand-name { font-size: 0; }
+[data-theme="dreamer"] .brand #brand-name::before {
+  content: "dream-er"; font-family: var(--pixel); font-weight: 700;
+  font-size: 19px; letter-spacing: 0.02em; color: #f4eee1;
 }
-[data-theme="dreamer"] .brand { font-size: 31px; line-height: 1; }
 [data-theme="dreamer"] :is(.brand-mark, .login-card .logo-badge) {
-  font-size: 0; border-radius: 50%; border: 1px solid #dfb3c0;
-  background: var(--surface-2) url('/dreamer-flower.svg') center / 72% no-repeat;
+  font-size: 0; border: 0; background: transparent url('/dreamer-flower.svg') center / contain no-repeat;
 }
-[data-theme="dreamer"] .search svg { color: var(--accent); }
+[data-theme="dreamer"] .search svg { color: #402018; }
 [data-theme="dreamer"] .search input {
-  padding: 10px 13px 10px 38px; border: 1px solid #dfb3c0; border-radius: 999px; background: var(--surface);
+  padding: 9px 13px 9px 38px; border: 1px solid #fffdf8; border-radius: 8px;
+  background: #fffdf8; color: #402018;
 }
-[data-theme="dreamer"] .search input::placeholder { color: var(--muted); font-style: italic; }
+[data-theme="dreamer"] .search input::placeholder { color: #8a736a; font-style: italic; }
 [data-theme="dreamer"] .icon-btn {
-  border: 1px solid #dfb3c0; border-radius: 50%; background: var(--surface); color: var(--accent);
+  border: 1px solid #e9aebd; border-radius: 8px; background: transparent; color: #f4eee1;
 }
-[data-theme="dreamer"] .icon-btn:hover { background: var(--accent-soft); color: var(--text); }
+[data-theme="dreamer"] .icon-btn:hover { background: #ffffff1f; color: #e9aebd; }
 
-/* Folder tabs along the top of the filing drawer. */
-[data-theme="dreamer"] .tabs { gap: 6px; padding: 12px 2px 0; border-bottom: 2px solid var(--line); }
+/* Navigation: actual file folders, tab bumps and all, in the board's folder colors. */
+[data-theme="dreamer"] .tabs { gap: 6px; padding: 14px 2px 0; border-bottom: 2px solid #b9a49c; }
 [data-theme="dreamer"] .tabs a {
-  padding: 8px 15px 7px; border: 1px solid var(--line); border-bottom: 0;
-  border-radius: 14px 14px 0 0; background: var(--surface-2); color: var(--muted); font-weight: 600;
+  position: relative; padding: 9px 16px 8px; margin-bottom: -2px;
+  border: 1px solid #40201826; border-bottom: 0; border-radius: 12px 18px 0 0;
+  color: #402018; font-weight: 700; font-size: 14px;
 }
-[data-theme="dreamer"] .tabs a:hover { background: var(--accent-soft); color: var(--text); }
-[data-theme="dreamer"] .tabs a.active { background: var(--surface); color: var(--accent); box-shadow: none; }
-[data-theme="dreamer"] .count { background: var(--accent-soft); color: var(--ok); }
-[data-theme="dreamer"] .tabs a.active .count { background: var(--accent); color: var(--surface); }
+[data-theme="dreamer"] .tabs a::before {
+  content: ""; position: absolute; top: -8px; left: 12px; width: 46%; height: 9px;
+  background: inherit; border: 1px solid #40201826; border-bottom: 0; border-radius: 9px 14px 0 0;
+}
+[data-theme="dreamer"] .tabs a:nth-child(1) { background: var(--folder-beige); }
+[data-theme="dreamer"] .tabs a:nth-child(2) { background: #e9dad7; }
+[data-theme="dreamer"] .tabs a:nth-child(3) { background: var(--folder-blue); }
+[data-theme="dreamer"] .tabs a:nth-child(4) { background: var(--folder-pink); }
+[data-theme="dreamer"] .tabs a:hover { filter: brightness(1.04); color: #402018; }
+[data-theme="dreamer"] .tabs a.active { background: var(--surface); color: #402018; box-shadow: none; z-index: 1; }
+[data-theme="dreamer"] .count { background: #402018; color: #f4eee1; font-size: 11px; }
+[data-theme="dreamer"] .tabs a.active .count { background: var(--tile); color: #402018; }
 
-/* Buttons, fields and chips: round, rose and chocolate. */
-[data-theme="dreamer"] .btn { border-radius: 999px; font-weight: 700; }
-[data-theme="dreamer"] .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--surface); box-shadow: 0 4px 14px #b23a5e33; }
-[data-theme="dreamer"] .btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
-[data-theme="dreamer"] .btn-ghost { border: 1px solid var(--line); background: var(--surface); }
-[data-theme="dreamer"] .btn-ghost:hover { background: var(--accent-soft); border-color: #dfb3c0; }
+/* Buttons, fields and chips: plain, round-cornered, easy to read. */
+[data-theme="dreamer"] .btn { border-radius: 10px; font-weight: 700; }
+[data-theme="dreamer"] .btn-primary { background: #402018; border: 1px solid #402018; color: #fffdf8; box-shadow: var(--shadow); }
+[data-theme="dreamer"] .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+[data-theme="dreamer"] .btn-ghost { border: 1px solid #b9a49c; background: var(--surface); color: #402018; }
+[data-theme="dreamer"] .btn-ghost:hover { background: var(--accent-soft); border-color: var(--accent); }
 [data-theme="dreamer"] .btn-danger-ghost { color: var(--danger); }
 [data-theme="dreamer"] :is(.field input, .field select, .field textarea, .input, .date-row input,
   .adder input, .adder select, .tag-editor input, .recovery-banner select, .calendar-move select) {
-  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text);
+  border: 1px solid #b9a49c; border-radius: 8px; background: var(--surface); color: var(--text);
 }
 [data-theme="dreamer"] :is(.field input:focus, .field select:focus, .field textarea:focus, .input:focus,
-  textarea:focus, input:focus) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  textarea:focus, input:focus) { border-color: var(--accent); box-shadow: 0 0 0 3px #e9aebd80; }
 [data-theme="dreamer"] .field > span,
 [data-theme="dreamer"] .group-label,
 [data-theme="dreamer"] .custom-row .label {
-  font-family: var(--pixel); font-size: 10px; font-weight: 400; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--muted);
+  font-family: var(--font); font-size: 12px; font-weight: 800; letter-spacing: 0.07em;
+  text-transform: uppercase; color: #6f5a52;
 }
-[data-theme="dreamer"] .chip { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 600; }
-[data-theme="dreamer"] .chip:hover { background: var(--accent-soft); border-color: #dfb3c0; }
+[data-theme="dreamer"] .chip { border: 1px solid #b9a49c; border-radius: 999px; background: var(--surface); font-weight: 600; }
+[data-theme="dreamer"] .chip:hover { background: var(--accent-soft); border-color: var(--accent); }
 [data-theme="dreamer"] .chip[aria-pressed="true"],
 [data-theme="dreamer"] .chip[aria-checked="true"] {
   background: var(--chip-color, var(--accent)); border-color: var(--chip-color, var(--accent)); color: var(--surface);
@@ -120,158 +131,214 @@
 [data-theme="dreamer"] .chip[aria-pressed="true"] .dot,
 [data-theme="dreamer"] .chip[aria-checked="true"] .dot { background: var(--surface); }
 
-/* Caption cards: cream keepsakes with a colored spine. */
-[data-theme="dreamer"] .day-head { align-items: baseline; }
-[data-theme="dreamer"] .day-head h3 { font-size: 30px; }
+/* Caption cards: cream paper keepsakes pinned inside the striped tin. */
+[data-theme="dreamer"] .day-head {
+  align-items: baseline; width: fit-content; max-width: 100%; flex-wrap: wrap;
+  margin-bottom: 10px; padding: 8px 14px; background: var(--folder-beige);
+  border: 1px solid #40201826; border-radius: 12px 18px 4px 4px;
+}
+[data-theme="dreamer"] .day-head h3 { font-size: 15px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+[data-theme="dreamer"] .day-head .muted { font-size: 12px; font-weight: 600; color: #6f5a52; }
 [data-theme="dreamer"] .cards { gap: 14px; }
 [data-theme="dreamer"] .card {
-  border: 1px solid #dfb3c0; border-radius: 16px; background: var(--surface);
-  box-shadow: 0 3px 0 -1px var(--surface), 0 4px 0 0 #ecd2d8, var(--shadow);
+  border: 1px solid #a97c84; border-radius: 6px; background: var(--surface);
+  box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--tile), var(--shadow);
 }
-[data-theme="dreamer"] .card:hover { transform: translateY(-2px); box-shadow: 0 3px 0 -1px var(--surface), 0 4px 0 0 #ecd2d8, 0 14px 28px #8e2f4f1f; }
-[data-theme="dreamer"] .card:focus-visible { outline: 3px solid var(--accent-soft); }
+[data-theme="dreamer"] .card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--tile), 0 14px 28px #40201826; }
+[data-theme="dreamer"] .card:focus-visible { outline: 3px solid var(--tile); }
 [data-theme="dreamer"] .card-main { padding: 16px; }
-[data-theme="dreamer"] .card-time { color: var(--accent); font-family: var(--pixel); font-size: 11px; font-weight: 400; }
-[data-theme="dreamer"] .card-title { font-size: 25px; margin-top: 4px; }
-[data-theme="dreamer"] .card-caption { color: var(--text); line-height: 1.7; }
-[data-theme="dreamer"] .card-notes { border-color: #dfb3c0; background: var(--surface-2); }
-[data-theme="dreamer"] .card-thumb { border: 3px solid var(--surface); border-radius: 12px; box-shadow: var(--shadow); }
-[data-theme="dreamer"] .badge { border-radius: 999px; }
+[data-theme="dreamer"] .card-time { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+[data-theme="dreamer"] .card-title { font-size: 17px; margin-top: 4px; }
+[data-theme="dreamer"] .card-caption { color: var(--text); font-size: 14.5px; line-height: 1.65; }
+[data-theme="dreamer"] .card-notes { border-color: #c9a196; background: #fff6f3; }
+[data-theme="dreamer"] .card-notes a { color: var(--accent); }
+[data-theme="dreamer"] .card-thumb { border: 3px solid var(--surface); border-radius: 4px; box-shadow: var(--shadow); }
+[data-theme="dreamer"] .badge { border-radius: 6px; font-weight: 700; }
 [data-theme="dreamer"] .badge.type {
-  border: 1px solid var(--type-color);
+  border: 1px solid #c98a9c;
   background: color-mix(in srgb, var(--type-color) 18%, var(--surface)); color: var(--text);
 }
-[data-theme="dreamer"] .status { border-radius: 999px; }
+[data-theme="dreamer"] .status { border-radius: 6px; font-weight: 700; }
 [data-theme="dreamer"] .status-idea { background: #f3e2ee; color: #6d4661; }
 [data-theme="dreamer"] .status-draft { background: var(--warn-soft); color: var(--warn); }
-[data-theme="dreamer"] .status-ready { background: var(--accent-soft); color: var(--ok); }
-[data-theme="dreamer"] .status-posted { background: var(--surface-2); color: var(--muted); }
-[data-theme="dreamer"] .mini-btn { border-radius: 999px; font-weight: 700; }
+[data-theme="dreamer"] .status-ready { background: var(--tile); color: #402018; }
+[data-theme="dreamer"] .status-posted { background: var(--folder-beige); color: #5c4a44; }
+[data-theme="dreamer"] .mini-btn { border-radius: 8px; font-weight: 700; }
 [data-theme="dreamer"] .mini-btn:hover { background: var(--accent-soft); }
-[data-theme="dreamer"] .mini-btn.ok { color: var(--ok); }
+[data-theme="dreamer"] .mini-btn.ok { color: var(--accent); }
 [data-theme="dreamer"] .mini-btn.danger { color: var(--danger); }
-[data-theme="dreamer"] .card.selected { box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
+[data-theme="dreamer"] .card.selected { border-color: var(--accent); box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--tile), 0 0 0 3px var(--tile); }
 
-/* Panels and calendar: file folders of cream paper. */
+/* Panels and calendar: folder fronts and crossword-grid paper. */
 [data-theme="dreamer"] :is(.panel, .cal, .empty-state) {
-  border: 1px solid #dfb3c0; border-radius: 6px 18px 18px 18px;
+  border: 1px solid #b9a49c; border-radius: 10px 18px 18px 18px;
   background: var(--surface); box-shadow: var(--shadow);
 }
-[data-theme="dreamer"] .panel h2 { font-size: 32px; }
-[data-theme="dreamer"] .theme-card { border-radius: 14px; }
-[data-theme="dreamer"] .theme-card:hover { border-color: #dfb3c0; }
-[data-theme="dreamer"] .theme-card[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-[data-theme="dreamer"] .check { border-radius: 12px; }
+[data-theme="dreamer"] .panel h2 { font-size: 20px; }
+[data-theme="dreamer"] .theme-card { border-radius: 10px; }
+[data-theme="dreamer"] .theme-card:hover { border-color: var(--accent); }
+[data-theme="dreamer"] .theme-card[aria-checked="true"] { border-color: #402018; box-shadow: 0 0 0 3px var(--tile); }
+[data-theme="dreamer"] .check { border-radius: 8px; }
 [data-theme="dreamer"] .check:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 [data-theme="dreamer"] .tag { border-radius: 999px; }
-[data-theme="dreamer"] .posted-control-card { border-radius: 16px; }
-[data-theme="dreamer"] .posted-control-card[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-[data-theme="dreamer"] .cal { overflow: hidden; }
-[data-theme="dreamer"] .cal-head h2 { font-size: 34px; }
-[data-theme="dreamer"] .cal-dow { font-family: var(--pixel); font-size: 10px; background: var(--accent-soft); color: var(--text); }
-[data-theme="dreamer"] .cal-cell:hover { background: var(--accent-soft); }
-[data-theme="dreamer"] .cal-cell.selected { background: var(--accent-soft); }
-[data-theme="dreamer"] .cal-cell.today .cal-num { background: var(--accent); color: var(--surface); }
+[data-theme="dreamer"] .posted-control-card { border-radius: 12px; }
+[data-theme="dreamer"] .posted-control-card[aria-checked="true"] { border-color: #402018; box-shadow: 0 0 0 3px var(--tile); }
+[data-theme="dreamer"] .cal {
+  overflow: hidden; background:
+    linear-gradient(#8f8d8626 1px, transparent 1px) 0 0 / 100% 34px,
+    linear-gradient(90deg, #8f8d8626 1px, transparent 1px) 0 0 / 34px 100%,
+    #f4f1ea;
+  border-color: #8f8d86; border-radius: 4px;
+}
+[data-theme="dreamer"] .cal-head h2 { font-size: 24px; }
+[data-theme="dreamer"] .cal-dow { background: #402018; color: #f4eee1; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+[data-theme="dreamer"] .cal-cell { border-color: #cfc9bd; }
+[data-theme="dreamer"] .cal-cell:hover { background: #f3e3e8; }
+[data-theme="dreamer"] .cal-cell.selected { background: #e9aebd66; }
+[data-theme="dreamer"] .cal-cell.today .cal-num { background: #402018; color: #fffdf8; border-radius: 6px; }
 [data-theme="dreamer"] .cal-item {
-  border-radius: 10px; border-color: color-mix(in srgb, var(--type-color) 55%, var(--accent));
-  background: color-mix(in srgb, var(--type-color) 16%, var(--surface)); color: var(--text);
+  border-radius: 4px; border-color: #c98a9c;
+  background: var(--tile); color: #402018; font-weight: 700;
 }
 [data-theme="dreamer"] .empty-state .big {
   font-size: 0; width: 56px; height: 52px; margin: 0 auto 10px;
   background: url('/dreamer-flower.svg') center / contain no-repeat;
 }
 
-/* The daily verse arrives like a little pink envelope, tape and all. */
+/* The daily verse on crossword paper, under a row of pink letter tiles copied
+   tile-for-tile from the board: "ITS ALL AROUND YOU ALL THE TIME". */
 [data-theme="dreamer"] .daily-inspiration {
-  --daily-ink: var(--text); --daily-muted: var(--muted);
-  border: 2px solid #dfb3c0; border-radius: 18px;
+  --daily-ink: #402018; --daily-muted: #6f5a52;
+  border: 1px solid #8f8d86; border-radius: 4px;
   background:
-    radial-gradient(#b23a5e12 1.2px, transparent 1.4px) 0 0 / 18px 18px,
-    linear-gradient(160deg, #fffaf5, #f9e9e4);
+    linear-gradient(#8f8d8626 1px, transparent 1px) 0 0 / 100% 34px,
+    linear-gradient(90deg, #8f8d8626 1px, transparent 1px) 0 0 / 34px 100%,
+    #f4f1ea;
   box-shadow: var(--shadow);
 }
-[data-theme="dreamer"] .daily-inspiration::after {
-  content: ""; position: absolute; top: -9px; left: 38px; width: 84px; height: 18px;
-  transform: rotate(-4deg); pointer-events: none;
-  background: #e7a6bc59; border-left: 1px dashed #b23a5e40; border-right: 1px dashed #b23a5e40;
+[data-theme="dreamer"] .daily-inspiration h2 { font-size: 27px; line-height: 1.25; }
+[data-theme="dreamer"] .daily-label {
+  font-family: var(--font); font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: #402018;
 }
-[data-theme="dreamer"] .daily-inspiration h2 {
-  font-family: var(--script); font-weight: 400; font-size: clamp(32px, 4.5vw, 42px); line-height: 1.2;
+[data-theme="dreamer"] .daily-ornament { display: none; }
+[data-theme="dreamer"] .dreamer-crossword {
+  display: grid !important; grid-template-columns: repeat(9, 26px); gap: 2px; justify-content: center;
+  margin: 6px auto 2px;
 }
-[data-theme="dreamer"] .daily-label { font-family: var(--pixel); font-size: 10px; font-weight: 400; color: var(--ok); }
-[data-theme="dreamer"] .daily-ornament {
-  font-size: 0; width: 128px; height: 32px; justify-content: space-between;
-  background: url('/dreamer-flower.svg') center / 30px 30px no-repeat;
+[data-theme="dreamer"] .dreamer-crossword span {
+  width: 26px; height: 26px; display: grid; place-items: center;
+  background: var(--tile); color: #402018; font-size: 13px; font-weight: 800; line-height: 1;
 }
-[data-theme="dreamer"] .daily-ornament::before,
-[data-theme="dreamer"] .daily-ornament::after { background: #c98a9c; }
+[data-theme="dreamer"] .dreamer-crossword span.blank { background: transparent; }
 [data-theme="dreamer"] .daily-reading p { line-height: 1.8; }
 [data-theme="dreamer"] .daily-fav-btn, [data-theme="dreamer"] .daily-favs-toggle {
-  font-family: var(--pixel); font-size: 11px; font-weight: 400; letter-spacing: 0.04em;
+  font-family: var(--font); font-size: 13px; font-weight: 700; border-radius: 8px;
+  border-color: #c98a9c; color: #402018; background: var(--surface);
 }
-[data-theme="dreamer"] .daily-favs-head { font-family: var(--pixel); font-weight: 400; }
+[data-theme="dreamer"] .daily-fav-btn:hover, [data-theme="dreamer"] .daily-favs-toggle:hover { background: var(--accent-soft); }
+[data-theme="dreamer"] .daily-fav-btn[aria-pressed="true"] { background: var(--tile); border-color: #c98a9c; color: #402018; }
+[data-theme="dreamer"] .daily-favs-head {
+  font-family: var(--font); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #402018;
+}
 
-/* Editor: a lined letter pad at a little writing desk. */
-[data-theme="dreamer"] .editor { border: 1px solid #dfb3c0; border-radius: 20px; background: var(--surface); }
-[data-theme="dreamer"] .editor::backdrop { background: #5c332755; backdrop-filter: blur(3px); }
-[data-theme="dreamer"] .editor-head { border-bottom: 1px solid var(--line); background: var(--surface-2); }
-[data-theme="dreamer"] .editor-head h2 { font-size: 30px; }
-[data-theme="dreamer"] .title-input { font-size: 32px; }
+/* Editor: the scrapbook folder page — beige folder head, lined paper, and the
+   board's own words across the top: "do a little, do it daily". */
+[data-theme="dreamer"] .editor {
+  border: 1px solid #a97c84; border-radius: 10px 18px 18px 18px; background: var(--surface);
+}
+[data-theme="dreamer"] .editor::backdrop { background: #40201866; backdrop-filter: blur(3px); }
+[data-theme="dreamer"] .editor-head { border-bottom: 1px solid #b9a49c; background: var(--folder-beige); }
+[data-theme="dreamer"] .editor-head h2 { font-size: 18px; }
+[data-theme="dreamer"] .title-input { font-size: 20px; }
 [data-theme="dreamer"] .caption-wrap {
-  min-width: 0; border: 1px solid #dfb3c0; border-radius: 16px; background: #fffdf9;
-  box-shadow: 0 4px 0 0 #ecd2d8;
+  min-width: 0; border: 1px solid #b9a49c; border-radius: 6px; background: #fffdf8;
+  box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6px #ecd2d8;
 }
 [data-theme="dreamer"] .dreamer-letter-head {
-  display: grid !important; gap: 4px; padding: 20px 64px 4px 20px; color: var(--accent);
-  background: url('/dreamer-flower.svg') right 16px top 14px / 36px 36px no-repeat;
+  display: grid !important; gap: 2px; padding: 20px 58px 2px 20px; color: #402018;
+  background: url('/dreamer-flower.svg') right 16px top 16px / 32px 32px no-repeat;
 }
-[data-theme="dreamer"] .dreamer-letter-head small { font-family: var(--pixel); font-size: 9px; letter-spacing: 0.14em; }
-[data-theme="dreamer"] .dreamer-letter-head span { font-family: var(--script); font-size: 30px; line-height: 1.2; }
+[data-theme="dreamer"] .dreamer-letter-head small {
+  font-family: var(--font); font-size: 10px; font-weight: 800; letter-spacing: 0.16em;
+}
+[data-theme="dreamer"] .dreamer-letter-head span {
+  font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 27px; line-height: 1.25;
+}
 [data-theme="dreamer"] .caption-wrap textarea,
 [data-theme="dreamer"] .notes textarea {
-  background-color: transparent; font-size: 16px; line-height: 1.75;
-  background-image: repeating-linear-gradient(transparent 0, transparent 27px, #e9c6cf66 28px);
+  background-color: transparent; font-size: 16px; line-height: 1.75; color: #402018;
+  background-image: repeating-linear-gradient(transparent 0, transparent 27px, #d8cfc6 28px);
   background-attachment: local; background-position: 0 6px;
 }
+[data-theme="dreamer"] .notes textarea { background-color: #f7f1ea; }
 [data-theme="dreamer"] .caption-wrap textarea:focus,
-[data-theme="dreamer"] .notes textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-[data-theme="dreamer"] .notes-links a { background: var(--accent-soft); color: var(--ok); }
-[data-theme="dreamer"] .segmented { border-radius: 999px; }
-[data-theme="dreamer"] .segmented button[aria-checked="true"] { background: var(--accent); color: var(--surface); box-shadow: none; }
-[data-theme="dreamer"] .img-tile, [data-theme="dreamer"] .img-add { border: 1px solid #dfb3c0; background: var(--surface); }
-[data-theme="dreamer"] .bulk-bar { border: 1px solid #dfb3c0; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-lg); }
-[data-theme="dreamer"] .fab { background: var(--accent); color: var(--surface); box-shadow: 0 10px 28px #b23a5e59; }
-[data-theme="dreamer"] .toast { border-radius: 999px; background: var(--text); color: var(--surface); }
+[data-theme="dreamer"] .notes textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #e9aebd80; }
+[data-theme="dreamer"] .notes-links a {
+  background: var(--tile); color: #402018; border: 1px solid #c98a9c; border-radius: 6px; font-weight: 700;
+}
+[data-theme="dreamer"] .segmented { border-radius: 999px; background: var(--folder-beige); }
+[data-theme="dreamer"] .segmented button[aria-checked="true"] { background: #402018; color: #fffdf8; box-shadow: none; }
+[data-theme="dreamer"] .img-tile, [data-theme="dreamer"] .img-add { border: 1px solid #b9a49c; background: var(--surface); }
+[data-theme="dreamer"] .bulk-bar { border: 1px solid #a97c84; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-lg); }
+[data-theme="dreamer"] .fab {
+  background: var(--tile); color: #402018; border: 1px solid #c98a9c;
+  border-radius: 12px; box-shadow: var(--shadow);
+}
+[data-theme="dreamer"] .toast { border-radius: 10px; background: #402018; color: #f4eee1; }
 [data-theme="dreamer"] .toast.error { background: var(--danger); }
 
-/* Login: a blush envelope, sealed with a pixel flower. */
+/* Login: the board's pink envelope itself, on its torn polka-dot paper,
+   with the script "Portfolio" across the flap and the gold stars. */
 [data-theme="dreamer"] .login-card {
-  position: relative; overflow: hidden; padding: 38px 30px 30px;
-  border: 1px solid #dfb3c0; border-radius: 22px; background: #fffaf5; box-shadow: var(--shadow-lg);
+  position: relative; z-index: 0; overflow: hidden; padding: 36px 30px 30px;
+  border: 1px solid #b99289; border-radius: 6px;
+  background: #dfbeb6 url('/dreamer-envelope.svg') center / 100% 100% no-repeat;
+  box-shadow: var(--shadow-lg); text-align: center;
 }
-[data-theme="dreamer"] .login-card::before {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 92px; pointer-events: none;
-  clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(#f6dcdf, #eec3cf);
+[data-theme="dreamer"] .login-card::after {
+  content: ""; position: absolute; z-index: -1; inset: 4% -14% -12% 20%;
+  transform: rotate(4deg); pointer-events: none;
+  background: radial-gradient(#fffdf8 1.6px, transparent 1.8px) 0 0 / 15px 15px, #8f766d;
+  border-radius: 3px; outline: 2px dashed #fffdf8; outline-offset: -6px;
 }
 [data-theme="dreamer"] .login-card > * { position: relative; }
-[data-theme="dreamer"] .login-card h1 { font-size: 48px; margin-top: 14px; }
+[data-theme="dreamer"] .login-card .logo-badge { display: none; }
 [data-theme="dreamer"] .dreamer-login-kicker {
-  display: block !important; font-family: var(--pixel); font-size: 10px; letter-spacing: 0.14em;
-  color: var(--ok); margin-bottom: 8px;
+  display: block !important; font-family: var(--font); font-size: 11px; font-weight: 600;
+  font-style: italic; letter-spacing: 0.06em; color: #7a5a52; margin-bottom: 2px;
 }
-[data-theme="dreamer"] .login-card .field > span { color: var(--muted); }
+[data-theme="dreamer"] .dreamer-envelope-word {
+  display: block !important; font-family: var(--script); font-size: 62px; line-height: 1.3;
+  color: #402018; margin: 2px 0 4px; text-shadow: 1px 1px 0 #fffdf866;
+}
+[data-theme="dreamer"] .dreamer-stars {
+  display: block !important; position: absolute; inset: 0; pointer-events: none;
+}
+[data-theme="dreamer"] .dreamer-stars::before {
+  content: "★"; position: absolute; top: 26px; right: 30px; color: #c9a227; font-size: 20px;
+}
+[data-theme="dreamer"] .dreamer-stars::after {
+  content: "★"; position: absolute; bottom: -18px; left: -8px; color: #c9a227; font-size: 26px;
+}
+[data-theme="dreamer"] .login-card h1 { font-size: 24px; margin: 6px 0 4px; }
+[data-theme="dreamer"] .login-card .field { text-align: left; }
+[data-theme="dreamer"] .login-card .field > span { color: #5c4038; }
+[data-theme="dreamer"] .login-card .field input { background: #fffdf8; }
+[data-theme="dreamer"] .login-card .muted { color: #6f5a52; }
 
 @media (max-width: 640px) {
   [data-theme="dreamer"] .app { padding: 0 12px 110px; }
-  [data-theme="dreamer"] .topbar { margin-top: 12px; padding: 12px; }
-  [data-theme="dreamer"] .brand { font-size: 27px; }
-  [data-theme="dreamer"] :is(.brand-mark, .login-card .logo-badge) { width: 32px; height: 32px; }
-  [data-theme="dreamer"] .tabs a { padding: 7px 10px; font-size: 13px; }
+  [data-theme="dreamer"] .topbar { margin-top: 12px; padding: 11px 12px; }
+  [data-theme="dreamer"] .brand #brand-name::before { font-size: 16px; }
+  [data-theme="dreamer"] .tabs a { padding: 8px 11px 7px; font-size: 13px; }
   [data-theme="dreamer"] .card-main { padding: 14px; }
   [data-theme="dreamer"] .editor { border: 0; }
-  [data-theme="dreamer"] .dreamer-letter-head { padding: 16px 52px 2px 16px; }
+  [data-theme="dreamer"] .dreamer-letter-head { padding: 16px 50px 2px 16px; }
+  [data-theme="dreamer"] .dreamer-letter-head span { font-size: 23px; }
   [data-theme="dreamer"] .caption-wrap textarea,
   [data-theme="dreamer"] .notes textarea { padding: 14px; font-size: 16px; }
-  [data-theme="dreamer"] .fab { padding: 14px; }
-  [data-theme="dreamer"] .login-card h1 { font-size: 42px; }
+  [data-theme="dreamer"] .dreamer-crossword { grid-template-columns: repeat(9, 22px); }
+  [data-theme="dreamer"] .dreamer-crossword span { width: 22px; height: 22px; font-size: 11px; }
+  [data-theme="dreamer"] .fab { padding: 12px 16px; }
+  [data-theme="dreamer"] .dreamer-envelope-word { font-size: 50px; }
 }

@@ -10,20 +10,49 @@ const css = readFileSync(new URL("../public/dreamer.css", import.meta.url), "utf
 
 test("Dreamer has its own picker entry, browser color, palette, confetti and fonts", () => {
   assert.match(app, /id: "dreamer", name: "Dreamer"/);
-  assert.match(app, /dreamer: "#f7e8e6"/);
+  assert.match(app, /dreamer: "#dfbeb6"/);
   assert.match(app, /const THEME_PALETTES = \{[\s\S]*?dreamer: \[/);
   assert.match(app, /const THEME_CONFETTI = \{[\s\S]*?dreamer: \[/);
   const fonts = runInNewContext(`(${app.match(/const THEME_FONTS = (\{\s*christmas:[\s\S]*?\n\});/)[1]})`);
   const families = new URL(fonts.dreamer).searchParams.getAll("family");
-  assert.ok(families.some((f) => f.startsWith("Parisienne")));
-  assert.ok(families.some((f) => f.startsWith("Quicksand:")));
-  assert.ok(families.some((f) => f.startsWith("Silkscreen:")));
-  assert.match(css, /--font: "Quicksand"/);
-  assert.match(css, /--script: "Parisienne"/);
+  // Only the board's two wordmarks load display faces; everything readable is the global sans.
+  assert.deepEqual(families.map((f) => f.split(":")[0]).sort(), ["Pinyon Script", "Silkscreen"]);
+  assert.doesNotMatch(fonts.dreamer, /Parisienne|Quicksand/);
+  assert.match(css, /--font: "Plus Jakarta Sans"/);
+  assert.match(css, /--script: "Pinyon Script"/);
   assert.match(css, /--pixel: "Silkscreen"/);
+  assert.match(css, /:is\(h1, h2, h3, \.brand, \.card-title, \.title-input\) \{\s*font-family: var\(--font\)/);
   assert.match(html, /href="\/dreamer\.css"/);
   assert.match(html, /dreamer-letter-head/);
-  assert.equal(greetingForTheme("dreamer").label, "A LITTLE DREAM");
+  assert.equal(greetingForTheme("dreamer").label, "LONG STORY SHORT");
+  assert.equal(greetingForTheme("dreamer").title, "do a little, do it daily");
+});
+
+test("Dreamer copies the board's panels: envelope, pixel bar, folder tabs, tin stripes and crossword tiles", () => {
+  // Login: the pink Portfolio envelope on torn polka-dot paper.
+  assert.match(html, /dreamer-envelope-word" aria-hidden="true">Portfolio<\/span>/);
+  assert.match(html, /dreamer-login-kicker" aria-hidden="true">Graphic design<\/span>/);
+  assert.match(css, /#dfbeb6 url\('\/dreamer-envelope\.svg'\)/);
+  assert.ok(existsSync(new URL("../public/dreamer-envelope.svg", import.meta.url)));
+  const envelope = readFileSync(new URL("../public/dreamer-envelope.svg", import.meta.url), "utf8");
+  assert.doesNotMatch(envelope, /<script|href="(?:https?:|\/\/)/);
+  assert.match(css, /radial-gradient\(#fffdf8 1\.6px, transparent 1\.8px\) 0 0 \/ 15px 15px, #8f766d/);
+  // Top bar: the pixel dream-er panel, sampled chocolate brown #402018 with cream pixel letters.
+  assert.match(css, /content: "dream-er"; font-family: var\(--pixel\)/);
+  assert.match(css, /background: #402018; border: 1px solid #402018/);
+  // Tabs: file folders in the board's beige, blush, blue and pink.
+  for (const color of ["#e3d9cf", "#e9dad7", "#aebdc4", "#e4cdd0"]) assert.ok(css.includes(color), `${color} folder color present`);
+  assert.match(css, /\.tabs a::before \{[^}]*border-radius: 9px 14px 0 0/);
+  // Body: the tin's pink-and-white stripes.
+  assert.match(css, /repeating-linear-gradient\(90deg, #f6dfe3 0 16px, #fffafb 16px 32px\)/);
+  // Editor letter head: the board's exact words.
+  assert.match(html, /<span>do a little, do it daily<\/span>/);
+  assert.match(html, /<small>LONG STORY SHORT<\/small>/);
+  // Daily card: crossword tiles spelling the board's closing lines, tile for tile.
+  assert.match(html, /dreamer-crossword/);
+  assert.match(html, /<span>I<\/span><span>T<\/span><span>S<\/span><span class="blank"><\/span><span>A<\/span><span>L<\/span><span>L<\/span>/);
+  assert.match(html, /<span>T<\/span><span>I<\/span><span>M<\/span><span>E<\/span>/);
+  assert.match(css, /background: var\(--tile\); color: #402018/);
 });
 
 test("Dreamer decorations are hidden elsewhere, local, and every override is scoped (no animation)", () => {
