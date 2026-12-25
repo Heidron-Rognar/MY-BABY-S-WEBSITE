@@ -70,10 +70,10 @@ test("calendar move updates only the schedule and returns existing reminder, tex
   assert.equal(post.status, "ready"); assert.notEqual(post.updated_at, move().expected_updated_at);
 });
 
-test("calendar move rejects stale, posted, archived, unscheduled, invalid, and missing captions", async () => {
+test("calendar move rejects stale, posted, archived, invalid, and missing captions", async () => {
   for (const [overrides, body, expected] of [
     [{ status: "posted" }, move(), 409], [{ archived_at: "2026-11-20" }, move(), 409],
-    [{ scheduled_at: null }, move(), 409], [{}, move({ expected_updated_at: "stale" }), 409],
+    [{}, move({ expected_updated_at: "stale" }), 409],
     [{}, move({ scheduled_at: "bad" }), 400], [{}, move({ scheduled_at: null }), 400],
   ]) {
     const env = fixture(overrides); const cookie = await login(env);

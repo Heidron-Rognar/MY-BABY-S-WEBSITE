@@ -40,6 +40,22 @@ export function writeDrafts(storage, drafts) {
   } catch { return false; }
 }
 
+// Give an unscheduled caption a first posting time on a chosen local day (default 18:00,
+// the usual posting hour). Same wall-clock/DST validation as a move.
+export function scheduleOnLocalDay(day, hours = 18, minutes = 0) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Choose a valid calendar day");
+  if (!Number.isInteger(hours) || hours < 0 || hours > 23 || !Number.isInteger(minutes) || minutes < 0 || minutes > 59) {
+    throw new Error("Choose a valid posting time");
+  }
+  const [year, month, date] = day.split("-").map(Number);
+  const scheduled = new Date(year, month - 1, date, hours, minutes, 0, 0);
+  if (scheduled.getFullYear() !== year || scheduled.getMonth() !== month - 1 || scheduled.getDate() !== date ||
+      scheduled.getHours() !== hours || scheduled.getMinutes() !== minutes) {
+    throw new Error("That posting time does not exist on this day. Choose a time in the editor.");
+  }
+  return scheduled.toISOString();
+}
+
 // Preserve wall-clock posting time in the device timezone, not a fixed UTC offset.
 // Reject nonexistent DST times rather than silently moving a caption by an hour.
 export function moveToLocalDay(scheduledAt, day) {

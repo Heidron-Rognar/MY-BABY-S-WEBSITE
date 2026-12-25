@@ -864,7 +864,8 @@ async function handleApi(request, env, url) {
     const existing = await getPost(env, id);
     if (!existing) return error("Post not found", 404);
     if (existing.status === "posted" || existing.archived_at) return error("Posted or archived captions cannot be moved", 409);
-    if (!existing.scheduled_at) return error("Schedule this caption in the editor first", 409);
+    // Unscheduled captions may be scheduled here too (dragged onto a calendar day); the
+    // caller supplies their first posting time.
     if (body.expected_updated_at !== existing.updated_at) return error("This caption changed. Refresh the calendar and try again.", 409);
     const input = normalizePostInput({ ...existing, scheduled_at: body.scheduled_at, has_images: existing.images.length > 0 });
     if (input.error || !body.scheduled_at || !input.value.scheduled_at) return error("Choose a valid scheduled date");

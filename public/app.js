@@ -1,6 +1,6 @@
 // Caption Studio — front-end (no build step, plain JS)
 import { createCalendarStamps } from "./calendar-stamps.js";
-import { RECOVERY_KEY, cleanDraft, draftKey, readDrafts, writeDrafts, moveToLocalDay } from "./planning-tools.js";
+import { RECOVERY_KEY, cleanDraft, draftKey, readDrafts, writeDrafts, moveToLocalDay, scheduleOnLocalDay } from "./planning-tools.js";
 import { applyBrandIcon, initBrandIconControls } from "./branding.js";
 import { initBackupTools } from "./backup-ui.js";
 import { initDailyInspiration } from "./daily-inspiration.js";
@@ -178,7 +178,7 @@ function readAdder(root, existing) {
 const state = {
   posts: [],
   settings: null,
-  view: "upcoming",
+  view: "calendar",
   search: "",
   typeFilter: null,
   calMonth: startOfMonth(new Date()),
@@ -421,7 +421,7 @@ window.addEventListener("hashchange", route);
 
 function route() {
   if ($("#app").hidden) return;
-  const hash = location.hash.replace(/^#/, "") || "upcoming";
+  const hash = location.hash.replace(/^#/, "") || "calendar";
   const postMatch = hash.match(/^post\/(\d+)$/);
   if (postMatch) {
     const post = state.posts.find((p) => p.id === Number(postMatch[1]));
@@ -437,7 +437,8 @@ function route() {
     render();
     return;
   }
-  const nextView = ["upcoming", "calendar", "ideas", "posted", "settings"].includes(hash) ? hash : "upcoming";
+  // One planner tab: the old Upcoming/Ideas hashes land on the calendar view.
+  const nextView = ["posted", "settings"].includes(hash) ? hash : "calendar";
   if (nextView !== "calendar") { movePostId = null; clearCalendarDrag(); calendarStamps.leave(); }
   if (nextView !== state.view) state.selected.clear();
   state.view = nextView;
@@ -452,10 +453,8 @@ function render() {
   renderTypeFilter();
   const view = $("#view");
   if (state.view === "settings") return renderSettings(view);
-  if (state.view === "calendar") return renderCalendar(view);
-  if (state.view === "ideas") return renderIdeas(view);
   if (state.view === "posted") return renderPosted(view);
-  return renderUpcoming(view);
+  return renderCalendar(view);
 }
 
 function updateCounts() {
@@ -463,8 +462,7 @@ function updateCounts() {
   const ideas = state.posts.filter((p) => !p.scheduled_at && p.status !== "posted").length;
   const posted = state.posts.filter((p) => p.status === "posted" && !p.archived_at).length;
   const set = (k, n) => ($(`[data-count="${k}"]`).textContent = n ? String(n) : "");
-  set("upcoming", upcoming);
-  set("ideas", ideas);
+  set("calendar", upcoming + ideas);
   set("posted", posted);
   rareStamp?.refresh();
 }
@@ -504,7 +502,7 @@ $("#search").addEventListener("input", (e) => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
     state.search = e.target.value;
-    if (state.view === "settings") location.hash = "#upcoming";
+    if (state.view === "settings") location.hash = "#calendar";
     else render();
   }, 120);
 });
@@ -584,72 +582,9 @@ function cardHTML(p, { showDate = false, selectable = false } = {}) {
   </article>`;
 }
 
-function groupByDay(posts) {
-  const groups = new Map();
-  for (const p of posts) {
-    const d = new Date(p.scheduled_at);
-    const k = dayKey(d);
-    if (!groups.has(k)) groups.set(k, { date: startOfDay(d), posts: [] });
-    groups.get(k).posts.push(p);
-  }
-  return [...groups.values()];
-}
-
-function dayGroupsHTML(groups) {
-  return groups
-    .map(({ date, posts }) => {
-      const [h, sub] = dayHeading(date);
-      return `<section class="day-group">
-        <div class="day-head"><h3>${esc(h)}</h3><span class="muted">${esc(sub)}</span></div>
-        <div class="cards">${posts.map((p) => cardHTML(p)).join("")}</div>
-      </section>`;
-    })
-    .join("");
-}
-
 function emptyHTML(emoji, title, text, withButton = true) {
   return `<div class="empty-state"><div class="big">${emoji}</div><h3>${esc(title)}</h3><p>${esc(text)}</p>
   ${withButton ? `<button class="btn btn-primary" data-act="new">+ New caption</button>` : ""}</div>`;
-}
-
-function renderUpcoming(view) {
-  const now = new Date();
-  const today = startOfDay(now);
-  const scheduled = state.posts
-    .filter((p) => p.scheduled_at && p.status !== "posted" && matchesSearch(p))
-    .sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
-  const overdue = scheduled.filter((p) => new Date(p.scheduled_at) < today);
-  const upcoming = scheduled.filter((p) => new Date(p.scheduled_at) >= today);
-
-  if (!scheduled.length) {
-    view.innerHTML = state.search || state.typeFilter
-      ? emptyHTML("🔍", "No matches", "Try a different search or filter.", false)
-      : emptyHTML("🗓️", "Nothing scheduled yet", "Write a caption, pick a date and I'll remind you on Telegram.");
-    return;
-  }
-  let html = "";
-  if (overdue.length) {
-    html += `<section class="day-group">
-      <div class="day-head overdue"><h3>Overdue</h3><span class="muted">past date, not marked posted</span></div>
-      <div class="cards">${overdue.map((p) => cardHTML(p, { showDate: true })).join("")}</div>
-    </section>`;
-  }
-  html += dayGroupsHTML(groupByDay(upcoming));
-  view.innerHTML = html;
-}
-
-function renderIdeas(view) {
-  const posts = state.posts
-    .filter((p) => !p.scheduled_at && p.status !== "posted" && matchesSearch(p))
-    .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
-  if (!posts.length) {
-    view.innerHTML = state.search || state.typeFilter
-      ? emptyHTML("🔍", "No matches", "Try a different search or filter.", false)
-      : emptyHTML("💡", "No ideas parked here", "Captions without a date land here — perfect for random thoughts you'll schedule later.");
-    return;
-  }
-  view.innerHTML = `<p class="muted small" style="margin:0 4px 12px">Captions without a posting date. Open one and pick a date to schedule it.</p>
-    <div class="cards">${posts.map((p) => cardHTML(p)).join("")}</div>`;
 }
 
 function renderPosted(view) {
@@ -867,6 +802,25 @@ function renderCalendar(view) {
       <span class="cal-num">${d.getDate()}</span>${items}${more}${dots}</button>${calendarStamps.dayHTML(k)}</div>`;
   }
 
+  const drafts = state.posts
+    .filter((p) => !p.scheduled_at && p.status !== "posted" && !p.archived_at && matchesSearch(p))
+    .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  const tray = drafts.length
+    ? `<section class="draft-tray day-group">
+      <div class="day-head"><h3>Unscheduled drafts</h3><span class="muted">drag onto a day above to schedule</span></div>
+      <div class="draft-chips">${drafts.map((p) => `<span class="draft-chip" draggable="${!calendarStamps.isArranging()}" data-id="${p.id}" title="Drag onto a calendar day to schedule — click to open"><span class="dot" style="background:${typeColor(p.content_type)}"></span>${esc(p.title || p.content_type || p.caption.slice(0, 40) || "Untitled draft")}</span>`).join("")}</div>
+    </section>`
+    : "";
+  const coming = state.posts
+    .filter((p) => p.scheduled_at && p.status !== "posted" && !p.archived_at && matchesSearch(p))
+    .sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
+  const comingUp = coming.length
+    ? `<section class="day-group">
+      <div class="day-head"><h3>Coming up</h3><span class="muted">${coming.length} scheduled — the date is on each card</span></div>
+      <div class="cards">${coming.map((p) => cardHTML(p, { showDate: true })).join("")}</div>
+    </section>`
+    : "";
+
   let panel = "";
   if (state.calSelected) {
     const [y, m, dd] = state.calSelected.split("-").map(Number);
@@ -887,19 +841,21 @@ function renderCalendar(view) {
       <button class="icon-btn" data-cal="-1" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
       <button class="icon-btn" data-cal="1" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
     </div>
-    ${calendarStamps.controlsHTML()}
-    <section class="planning-panel calendar-move" aria-label="Move a scheduled caption" aria-busy="${calendarMoveBusy}" ${calendarStamps.isArranging() ? "hidden" : ""}>
-      <p class="small" id="calendar-move-help" role="status">${calendarMoveBusy ? "Moving caption…" : movePostId ? "Choose a destination day below. Press Enter or tap a day to move your caption." : "Drag an unposted caption to a day, or choose one here and then tap a destination. Posting times use this device’s time zone."}</p>
-      <label for="calendar-move-choice" class="sr-only">Caption to move</label>
+    <div class="cal" aria-describedby="calendar-move-help">${dows}${cells}</div>
+    ${panel}
+    ${tray}
+    ${comingUp}
+    <section class="planning-panel calendar-move" aria-label="Schedule or move a caption" aria-busy="${calendarMoveBusy}" ${calendarStamps.isArranging() ? "hidden" : ""}>
+      <p class="small" id="calendar-move-help" role="status">${calendarMoveBusy ? "Moving caption…" : movePostId ? "Choose a destination day. Press Enter or tap a day to schedule or move your caption." : "Drag a draft or caption onto a day, or choose one here and then tap a destination. New captions post at 6:00 PM unless you set a time in the editor."}</p>
+      <label for="calendar-move-choice" class="sr-only">Caption to schedule or move</label>
       <select id="calendar-move-choice" ${calendarMoveBusy ? "disabled" : ""} aria-describedby="calendar-move-help">
-        <option value="">Choose a scheduled caption</option>
-        ${state.posts.filter((p) => p.scheduled_at && p.status !== "posted" && !p.archived_at).map((p) => `<option value="${p.id}" ${movePostId === p.id ? "selected" : ""}>${esc(p.title || p.content_type || p.caption.slice(0, 35) || "Untitled")} · ${esc(fmtDate(new Date(p.scheduled_at)))}</option>`).join("")}
+        <option value="">Choose a caption</option>
+        ${state.posts.filter((p) => p.scheduled_at && p.status !== "posted" && !p.archived_at).map((p) => `<option value="${p.id}" ${movePostId === p.id ? "selected" : ""}>${esc(p.title || p.content_type || p.caption.slice(0, 35) || "Untitled")} · ${esc(fmtDate(new Date(p.scheduled_at)))}</option>`).join("")}${state.posts.filter((p) => !p.scheduled_at && p.status !== "posted" && !p.archived_at).map((p) => `<option value="${p.id}" ${movePostId === p.id ? "selected" : ""}>${esc(p.title || p.content_type || p.caption.slice(0, 35) || "Untitled")} · no date yet</option>`).join("")}
       </select>
       <button type="button" class="btn btn-primary btn-sm" id="calendar-start-move" ${calendarMoveBusy ? "disabled" : ""}>Choose destination</button>
       ${movePostId ? '<button type="button" class="btn btn-ghost btn-sm" id="calendar-cancel-move">Cancel move</button>' : ""}
     </section>
-    <div class="cal" aria-describedby="calendar-move-help">${dows}${cells}</div>
-    ${panel}`;
+    ${calendarStamps.controlsHTML()}`;
   calendarStamps.mount();
 }
 
@@ -911,14 +867,20 @@ let calendarMoveBusy = false;
 async function rescheduleFromCalendar(id, day) {
   if (calendarMoveBusy) return;
   const post = state.posts.find((p) => p.id === Number(id));
-  if (!post || post.status === "posted" || post.archived_at || !post.scheduled_at) return toast("Only scheduled, unposted captions can be moved", "error");
+  if (!post || post.status === "posted" || post.archived_at) return toast("Only unposted captions can be scheduled", "error");
+  const scheduling = !post.scheduled_at;
   let scheduledAt;
-  try { scheduledAt = moveToLocalDay(post.scheduled_at, day); }
+  try { scheduledAt = scheduling ? scheduleOnLocalDay(day) : moveToLocalDay(post.scheduled_at, day); }
   catch (err) { return toast(err.message, "error"); }
   if (scheduledAt === post.scheduled_at) { movePostId = null; render(); return; }
   const target = new Date(scheduledAt);
   const past = target < new Date() ? "\nThis is in the past; due reminders may be sent on the next reminder check." : "";
-  if (!confirm(`Move “${post.title || post.content_type || "Untitled caption"}” to ${fmtDate(target)}, ${fmtTime(target)}?\nThe local posting time and reminder offsets will be kept. Reminders will follow the new date.${past}`)) return;
+  const detail = scheduling
+    ? `to ${fmtDate(target)} at ${fmtTime(target)}?
+New captions post at 6:00 PM — change the time anytime in the editor.`
+    : `to ${fmtDate(target)}, ${fmtTime(target)}?
+The local posting time and reminder offsets will be kept.`;
+  if (!confirm(`${scheduling ? "Schedule" : "Move"} “${post.title || post.content_type || "Untitled caption"}” ${detail} Reminders will follow the new date.${past}`)) return;
   calendarMoveBusy = true;
   render();
   try {
@@ -926,7 +888,7 @@ async function rescheduleFromCalendar(id, day) {
     upsertLocal(moved);
     state.calSelected = day;
     movePostId = null;
-    toast("Caption moved — reminders follow the new date");
+    toast(scheduling ? "Caption scheduled — reminders follow the new date" : "Caption moved — reminders follow the new date");
   } catch (err) {
     toast(err.message, "error");
     try { await loadPosts(); } catch { /* Keep the unchanged calendar if offline. */ }
@@ -946,7 +908,7 @@ calendarView.addEventListener("click", (event) => {
   if (event.target.closest("#calendar-cancel-move")) { movePostId = null; render(); }
 });
 calendarView.addEventListener("dragstart", (event) => {
-  const item = event.target.closest('.cal-item[draggable="true"]');
+  const item = event.target.closest('.cal-item[draggable="true"], .draft-chip[draggable="true"]');
   if (!item || calendarMoveBusy || calendarStamps.isArranging()) return;
   dragPostId = Number(item.dataset.id);
   event.dataTransfer.effectAllowed = "move";
@@ -1014,6 +976,12 @@ $("#view").addEventListener("click", async (e) => {
     state.calSelected = state.calSelected === cell.dataset.day ? null : cell.dataset.day;
     render();
     $(".cal-day-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+  const draftChip = e.target.closest(".draft-chip");
+  if (draftChip) {
+    const post = state.posts.find((p) => p.id === Number(draftChip.dataset.id));
+    if (post) return openEditor(post);
     return;
   }
   const card = e.target.closest(".card");
@@ -1141,7 +1109,7 @@ async function undoPosted(id, status) {
 
 $("#fab").addEventListener("click", () => {
   const day = state.view === "calendar" && state.calSelected ? state.calSelected : null;
-  openEditor(null, { day, ideas: state.view === "ideas" });
+  openEditor(null, { day });
 });
 
 /* ------------------------------------------------------------------ */

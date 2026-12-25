@@ -1,0 +1,111 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import worker from "../src/worker.js";
+import { scheduleOnLocalDay, moveToLocalDay } from "../public/planning-tools.js";
+
+const app = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+const css = readFileSync(new URL("../public/styles.css", import.meta.url), "utf8");
+
+test("one planner tab: Upcoming and Ideas tabs are gone, old hashes land on the calendar", () => {
+  assert.doesNotMatch(html, /data-view="upcoming"|data-view="ideas"/);
+  assert.match(html, /href="#calendar" data-view="calendar">Calendar <span class="count" data-count="calendar"><\/span><\/a>/);
+  assert.match(app, /const nextView = \["posted", "settings"\]\.includes\(hash\) \? hash : "calendar";/);
+  assert.doesNotMatch(app, /function renderUpcoming|function renderIdeas|dayGroupsHTML/);
+  assert.match(app, /set\("calendar", upcoming \+ ideas\);/);
+});
+
+test("calendar renders first, then the day panel, draggable drafts tray and flat Coming-up list; stamps go last", () => {
+  const gridAt = app.indexOf('<div class="cal" aria-describedby="calendar-move-help">');
+  const panelAt = app.indexOf("${panel}", gridAt);
+  const trayAt = app.indexOf("${tray}", gridAt);
+  const comingAt = app.indexOf("${comingUp}", gridAt);
+  const stampsAt = app.indexOf("${calendarStamps.controlsHTML()}", gridAt);
+  assert.ok(gridAt > 0 && panelAt > gridAt && trayAt > panelAt && comingAt > trayAt && stampsAt > comingAt, "grid → day panel → drafts → coming up → stamps");
+  // Drafts are draggable chips; scheduled cards show their date on the card, with no per-date headings.
+  assert.match(app, /class="draft-chip" draggable=/);
+  assert.match(app, /from ".*planning-tools\.js"/);
+  assert.match(app, /scheduleOnLocalDay\(day\)/);
+  assert.match(app, /cardHTML\(p, \{ showDate: true \}\)/);
+  assert.doesNotMatch(app, /day-head"><h3>\$\{esc\(h\)\}<\/h3><span class="muted">\$\{esc\(sub\)\}<\/span><\/div>\s*<div class="cards">\$\{posts\.map\(\(p\) => cardHTML\(p\)\)/);
+  assert.match(css, /\.draft-chip \{/);
+  assert.match(css, /\.cal-cell\.drop-target \{/);
+});
+
+test("scheduleOnLocalDay gives a draft the default 6:00 PM local posting time", () => {
+  const iso = scheduleOnLocalDay("2027-01-27");
+  const d = new Date(iso);
+  assert.equal(d.getFullYear(), 2027);
+  assert.equal(d.getMonth(), 0);
+  assert.equal(d.getDate(), 27);
+  assert.equal(d.getHours(), 18);
+  assert.equal(d.getMinutes(), 0);
+  assert.equal(scheduleOnLocalDay("2027-01-27", 9, 30), new Date(2027, 0, 27, 9, 30).toISOString());
+  assert.throws(() => scheduleOnLocalDay("2027-13-40"), /valid calendar day|does not exist/);
+  assert.throws(() => scheduleOnLocalDay("2027-01-27", 24), /valid posting time/);
+  // Moving an already-scheduled caption still preserves its wall-clock time.
+  const moved = new Date(moveToLocalDay("2027-01-27T18:00:00.000Z", "2027-02-01"));
+  assert.equal(moved.getDate(), 1);
+  assert.equal(moved.getHours(), new Date("2027-01-27T18:00:00.000Z").getHours());
+});
+
+// Minimal D1 double (mirrors planning-api.test.js) for the reschedule endpoint.
+function fixture(overrides = {}) {
+  const db = {
+    row: { id: 7, title: "Draft", caption: "Caption", content_type: "Motivational", platforms: '["TikTok"]', status: "draft", notes: "", reminder_offsets: '[60,0]', scheduled_at: null, updated_at: "2026-11-21T10:00:00.000Z", archived_at: null, ...overrides },
+    settings: new Map([["content_types_version", "2"]]),
+    updates: 0,
+    async batch(statements) { return Promise.all(statements.map((s) => s.run())); },
+    prepare(sql) {
+      return {
+        values: [],
+        bind(...values) { this.values = values; return this; },
+        async all() {
+          if (sql.startsWith("PRAGMA")) return { results: ["reminder_offsets", "archived_at"].map((name) => ({ name })) };
+          if (sql.includes("FROM settings")) return { results: [...db.settings].map(([key, value]) => ({ key, value })) };
+          if (sql.includes("FROM images")) return { results: [] };
+          throw new Error(`Unexpected all: ${sql}`);
+        },
+        async first() {
+          const v = this.values;
+          if (sql.includes("FROM settings")) return { value: "2" };
+          if (sql.includes("FROM posts WHERE id = ?")) return db.row && v[0] === db.row.id ? { ...db.row } : null;
+          if (sql.startsWith("UPDATE posts SET scheduled_at = ?")) {
+            const [scheduled_at, updated_at, id, expected] = v;
+            if (!db.row || db.row.id !== id || db.row.updated_at !== expected) return null;
+            db.updates++;
+            db.row = { ...db.row, scheduled_at, updated_at };
+            return { ...db.row };
+          }
+          throw new Error(`Unexpected first: ${sql}`);
+        },
+        async run() {
+          if (sql.startsWith("INSERT INTO settings")) db.settings.set(this.values[0], this.values[1]);
+          return { success: true };
+        },
+      };
+    },
+  };
+  return { DB: db, APP_PASSWORD: "test-only-password" };
+}
+
+async function login(env) {
+  const response = await worker.fetch(new Request("https://studio.test/api/login", { method: "POST", body: JSON.stringify({ password: env.APP_PASSWORD }) }), env);
+  assert.equal(response.status, 200);
+  return response.headers.get("set-cookie").split(";")[0];
+}
+
+test("reschedule endpoint schedules an unscheduled draft (drag onto a day)", async () => {
+  const env = fixture();
+  const cookie = await login(env);
+  const response = await worker.fetch(new Request("https://studio.test/api/posts/7/reschedule", {
+    method: "POST",
+    headers: { cookie, "content-type": "application/json" },
+    body: JSON.stringify({ scheduled_at: "2027-01-27T18:00:00.000Z", expected_updated_at: "2026-11-21T10:00:00.000Z" }),
+  }), env);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.post.scheduled_at, "2027-01-27T18:00:00.000Z");
+  assert.equal(env.DB.updates, 1);
+});
