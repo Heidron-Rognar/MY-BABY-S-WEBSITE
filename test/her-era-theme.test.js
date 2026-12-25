@@ -42,6 +42,10 @@ test("Her Era copies the boards' pieces on light polka paper — with new words"
   // Top bar: the application form's own wordmark and member fine print, now in the one sans.
   assert.match(css, /content: "Her Era Club"; font-family: var\(--font\)/);
   assert.match(css, /content: "MEMBER Nº 01 · MAIN CHARACTER"/);
+  // The logo is only the dotted lace heart — transparent, no photo box behind it (top bar and picker alike).
+  assert.match(css, /\.brand-mark \{[^}]*background: transparent url\('\/her-era-heart\.svg'\) center \/ contain no-repeat/);
+  assert.match(css, /\.tp-her-era em \{[^}]*background: transparent url\('\/her-era-heart\.svg'\) center \/ contain no-repeat/);
+  assert.doesNotMatch(css, /#b8bbbf url\('\/her-era-heart\.svg'\)/);
   // Tabs: binder divider tabs in the board's sampled tab colors, slanted edge and all.
   for (const color of ["#b5bfc1", "#615346", "#b5a68f", "#decccc"]) assert.ok(css.includes(color), `${color} tab color present`);
   // Realistic folders: shaded gradient fronts, a raised tab bump, and the pop/lift animation.
