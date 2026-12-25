@@ -1049,6 +1049,17 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .cal-item[draggable="true"] { cursor: grab; }
 .cal-cell.drop-target { outline: 3px solid var(--accent); outline-offset: -3px; background: var(--accent-soft); }
 .cal-item.drag-source { opacity: .5; }
+.draft-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.draft-chip {
+  display: inline-flex; align-items: center; gap: 7px; max-width: 100%;
+  padding: 7px 12px; border: 1.5px dashed var(--line); border-radius: 999px;
+  background: var(--surface); font-size: 13px; font-weight: 600;
+  cursor: grab; user-select: none; box-shadow: var(--shadow);
+}
+.draft-chip:hover { border-color: var(--accent); }
+.draft-chip:active { cursor: grabbing; }
+.draft-chip .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.draft-chip.drag-source { opacity: .5; }
 .editor-body { grid-auto-rows: max-content; }
 @media (max-width: 640px) { .recovery-banner select, .calendar-move select { flex-basis: 100%; } }
 
