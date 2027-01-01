@@ -228,13 +228,14 @@
 [data-theme="memoir"] .daily-ornament { display: none; }
 [data-theme="memoir"] .memoir-penguins {
   display: block !important; position: relative;
-  width: 150px; height: 172px; margin: 4px auto 2px;
-  background: var(--pink) url('/memoir-penguins.png') center 16px / 132px auto no-repeat;
+  width: 150px; height: 172px; margin: 4px auto 2px; overflow: hidden;
+  background: url('/memoir-penguins.png') center / cover no-repeat;
   border: 1px solid #c9aeb8; border-radius: 999px 999px 6px 6px;
   box-shadow: var(--shadow);
 }
 [data-theme="memoir"] .memoir-penguins::after {
-  content: "THE ONE."; position: absolute; left: 0; right: 0; bottom: 12px; text-align: center;
+  content: "THE ONE."; position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 0 10px; text-align: center;
+  background: linear-gradient(180deg, transparent, rgba(244, 242, 236, 0.9) 60%);
   font-family: var(--font); font-size: 9px; font-weight: 700; letter-spacing: 0.3em; color: #2e2c28;
 }
 [data-theme="memoir"] .daily-reading p { font-size: 16.5px; line-height: 1.75; }
@@ -330,7 +331,7 @@
   [data-theme="memoir"] .memoir-letter-head span { font-size: 33px; }
   [data-theme="memoir"] .caption-wrap textarea,
   [data-theme="memoir"] .notes textarea { padding: 14px; font-size: 16px; }
-  [data-theme="memoir"] .memoir-penguins { width: 122px; height: 142px; background-position: center 12px; background-size: 108px auto; }
+  [data-theme="memoir"] .memoir-penguins { width: 122px; height: 142px; }
   [data-theme="memoir"] .fab { padding: 12px 16px; }
   [data-theme="memoir"] .memoir-login-script { font-size: 44px; margin-top: 34px; }
   [data-theme="memoir"] .topbar::after { top: -18px; right: -24px; width: 210px; height: 120px; opacity: 0.35; }

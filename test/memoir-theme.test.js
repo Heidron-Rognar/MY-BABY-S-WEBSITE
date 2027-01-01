@@ -44,6 +44,9 @@ test("Memoir copies the boards exactly: sage envelope + window, script wordmark,
   assert.match(css, /content: "THE ONE\."/);
   assert.match(css, /url\('\/memoir-penguins\.png'\)/);
   assert.ok(existsSync(new URL("../public/memoir-penguins.png", import.meta.url)), "penguins are the board photo crop, not a redrawn graphic");
+  // Daily arch: the photo fills the arch edge to edge (cover), with the caption on a soft bottom fade.
+  assert.match(css, /\.memoir-penguins \{[^}]*background: url\('\/memoir-penguins\.png'\) center \/ cover no-repeat;/);
+  assert.match(css, /\.memoir-penguins::after \{[^}]*linear-gradient\(180deg, transparent, rgba\(244, 242, 236, 0\.9\) 60%\)/);
   // Top bar: clean sage with the envelope tucked proportionally behind the search at the right — never stretched across the wordmark.
   assert.match(css, /\.topbar \{[^}]*overflow: hidden;[^}]*background: linear-gradient\(180deg, #e9ebe0, #dde0d2\)/);
   assert.match(css, /\.topbar::after \{[^}]*top: -34px; right: -10px;[^}]*width: 330px; height: 189px;[^}]*url\('\/memoir-envelope\.svg'\)/);
