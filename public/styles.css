@@ -228,6 +228,12 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .status-draft { background: var(--warn-soft); color: var(--warn); }
 .status-ready { background: var(--ok-soft); color: var(--ok); }
 .status-posted { background: var(--surface-2); color: var(--muted); }
+.card-status-select {
+  appearance: none; -webkit-appearance: none; border: 0; font-family: inherit; cursor: pointer; padding-right: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23817d72' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 7px center; background-size: 10px 6px;
+}
+.card-status-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .status-idea { background: #2c2445; color: #b9a6ff; } }
 [data-theme="rose-dark"] .status-idea { background: #2c2445; color: #b9a6ff; }
 
