@@ -124,6 +124,12 @@ test("ready captions are marked at a glance on the calendar", () => {
   assert.doesNotMatch(css, /padding-left: 11px/);
 });
 
+test("a post-login session failure is explained, and the status filter tolerates a missing row", () => {
+  assert.match(app, /session did not stick/);
+  assert.match(app, /if \(!row\) return;/);
+  assert.match(app, /\$\("#status-filter"\)\?\.addEventListener/);
+});
+
 test("posts filter and group by status, not content type", () => {
   assert.match(app, /p\.status !== state\.statusFilter/);
   assert.match(app, /All statuses/);
