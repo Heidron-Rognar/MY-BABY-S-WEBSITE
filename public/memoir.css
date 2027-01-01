@@ -229,7 +229,7 @@
 [data-theme="memoir"] .memoir-penguins {
   display: block !important; position: relative;
   width: 150px; height: 172px; margin: 4px auto 2px; overflow: hidden;
-  background: url('/memoir-penguins.png') center / cover no-repeat;
+  background: var(--pink) url('/memoir-penguins.png') center / cover no-repeat;
   border: 1px solid #c9aeb8; border-radius: 999px 999px 6px 6px;
   box-shadow: var(--shadow);
 }
