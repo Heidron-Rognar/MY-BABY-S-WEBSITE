@@ -469,6 +469,7 @@ function route() {
 }
 
 function render() {
+  closeStatusMenus();
   $$(".tabs a").forEach((a) => a.classList.toggle("active", a.dataset.view === state.view));
   $("#settings-link").classList.toggle("active", state.view === "settings");
   if (state.view !== "posted") state.selected.clear();
@@ -589,7 +590,7 @@ function cardHTML(p, { showDate = false, selectable = false, draggable = false }
         ${when ? `<span class="card-time">${esc(when)}</span>` : ""}
         ${d && p.status !== "posted" ? `<span class="muted small" ${overdue ? 'style="color:var(--danger)"' : ""}>${esc(relativeFromNow(d))}</span>` : ""}
         <span class="spacer" style="flex:1"></span>
-        <select class="status status-${p.status} card-status-select" data-status-select draggable="false" aria-label="Change status (currently ${STATUS_LABELS[p.status]})" title="Change status">${Object.entries(STATUS_LABELS).map(([k, label]) => `<option value="${k}"${k === p.status ? " selected" : ""}>${label}</option>`).join("")}</select>
+        <button type="button" class="status status-${p.status} status-menu-btn" data-act="status-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Change status (currently ${STATUS_LABELS[p.status]})" title="Change status">${STATUS_LABELS[p.status]}<span class="status-menu-chev" aria-hidden="true"></span></button>
       </div>
       <div class="card-content">
         <div class="card-text">
@@ -1061,7 +1062,6 @@ calendarView.addEventListener("drop", (event) => {
 /* ---------- global click handling for views ---------- */
 
 $("#view").addEventListener("click", async (e) => {
-  if (e.target.closest("[data-status-select]")) return; // the status picker handles itself — don't also open the caption
   if (e.target.closest("a")) return; // a notes link opens in its own tab — don't also open the caption
   if (calendarStamps.isArranging() && e.target.closest(".cal-cell")) return;
   const act = e.target.closest("[data-act]");
@@ -1070,6 +1070,7 @@ $("#view").addEventListener("click", async (e) => {
     const card = act.closest(".card");
     const post = card ? state.posts.find((p) => p.id === Number(card.dataset.id)) : null;
     if (await handlePostedAction(act)) return;
+    if (act.dataset.act === "status-menu" && post) return openStatusMenu(act, post);
     if (act.dataset.act === "copy" && post) return copyText(post.caption);
     if (act.dataset.act === "posted" && post) return markPosted(post, act);
     if (act.dataset.act === "delete-post" && post) return deleteCaptions([post.id]);
@@ -1111,18 +1112,48 @@ $("#view").addEventListener("click", async (e) => {
   }
 });
 
-/* Status pill on each card is a picker: choosing saves right away, no editor needed. */
-$("#view").addEventListener("change", async (e) => {
-  const pick = e.target.closest("[data-status-select]");
-  if (!pick) return;
-  const card = pick.closest(".card");
-  const post = card ? state.posts.find((p) => p.id === Number(card.dataset.id)) : null;
-  if (!post || pick.value === post.status) return;
-  const next = pick.value;
-  pick.disabled = true;
+/* Status pill on each card opens a small menu: choosing saves right away, no editor needed.
+   The menu lives on <body> (portaled) so a card's own overflow can never clip it. */
+const statusMenuEl = document.createElement("div");
+statusMenuEl.className = "status-menu-list";
+statusMenuEl.setAttribute("role", "menu");
+statusMenuEl.setAttribute("aria-label", "Change status");
+statusMenuEl.hidden = true;
+document.body.append(statusMenuEl);
+let statusMenuFor = null;
+
+function closeStatusMenus() {
+  statusMenuEl.hidden = true;
+  statusMenuFor = null;
+  $$(".status-menu-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
+}
+
+function openStatusMenu(btn, post) {
+  const wasOpenFor = statusMenuFor?.id === post.id && !statusMenuEl.hidden;
+  closeStatusMenus();
+  if (wasOpenFor) return;
+  statusMenuFor = post;
+  statusMenuEl.innerHTML = Object.entries(STATUS_LABELS)
+    .map(([k, label]) => `<button type="button" role="menuitemradio" aria-checked="${k === post.status}" data-status-value="${k}" class="status-menu-item"><span class="dot" style="--chip-color:${STATUS_FILTER_COLORS[k]}"></span>${label}${k === post.status ? '<span class="status-menu-check">✓</span>' : ""}</button>`)
+    .join("");
+  btn.setAttribute("aria-expanded", "true");
+  statusMenuEl.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const mw = statusMenuEl.offsetWidth;
+  const mh = statusMenuEl.offsetHeight;
+  let top = r.bottom + 6;
+  if (top + mh > innerHeight - 8) top = Math.max(8, r.top - mh - 6);
+  const left = Math.min(Math.max(8, r.right - mw), Math.max(8, innerWidth - mw - 8));
+  statusMenuEl.style.top = `${top}px`;
+  statusMenuEl.style.left = `${left}px`;
+}
+
+async function setCardStatus(post, next, fromEl) {
+  closeStatusMenus();
+  if (!next || next === post.status) return;
+  if (next === "posted") return markPosted(post, fromEl);
+  const previous = post.status;
   try {
-    if (next === "posted") return markPosted(post, pick);
-    const previous = post.status;
     const { post: updated } = await api(`/api/posts/${post.id}`, { method: "PATCH", body: { status: next } });
     upsertLocal(updated);
     render();
@@ -1130,10 +1161,30 @@ $("#view").addEventListener("change", async (e) => {
   } catch (err) {
     toast(err.message, "error");
     render();
-  } finally {
-    pick.disabled = false;
   }
+}
+
+statusMenuEl.addEventListener("click", (e) => {
+  const item = e.target.closest("[data-status-value]");
+  if (!item) return;
+  const post = statusMenuFor ? state.posts.find((p) => p.id === statusMenuFor.id) : null;
+  const next = item.dataset.statusValue;
+  closeStatusMenus();
+  if (post) setCardStatus(post, next, item);
 });
+document.addEventListener("click", (e) => {
+  if (statusMenuEl.hidden) return;
+  if (e.target.closest(".status-menu-btn") || e.target.closest(".status-menu-list")) return;
+  closeStatusMenus();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || statusMenuEl.hidden) return;
+  const id = statusMenuFor?.id;
+  closeStatusMenus();
+  if (id != null) $(`.card[data-id="${id}"] .status-menu-btn`)?.focus();
+});
+addEventListener("scroll", () => closeStatusMenus(), { passive: true });
+addEventListener("resize", () => closeStatusMenus());
 
 $("#view").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.target.classList.contains("card")) e.target.click();

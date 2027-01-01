@@ -228,12 +228,16 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .status-draft { background: var(--warn-soft); color: var(--warn); }
 .status-ready { background: var(--ok-soft); color: var(--ok); }
 .status-posted { background: var(--surface-2); color: var(--muted); }
-.card-status-select {
-  appearance: none; -webkit-appearance: none; border: 0; font-family: inherit; cursor: pointer; padding-right: 20px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23817d72' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 7px center; background-size: 10px 6px;
-}
-.card-status-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.status-menu-btn { display: inline-flex; align-items: center; border: 0; font-family: inherit; cursor: pointer; }
+.status-menu-btn:hover { filter: brightness(0.97); }
+.status-menu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.status-menu-chev { width: 6px; height: 6px; margin-left: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-1px); opacity: 0.65; flex: none; }
+.status-menu-list { position: fixed; z-index: 200; min-width: 140px; padding: 6px; display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 32px rgba(46, 44, 40, 0.18); }
+.status-menu-list[hidden] { display: none; }
+.status-menu-item { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 600; text-align: left; cursor: pointer; }
+.status-menu-item:hover { background: var(--surface-2); }
+.status-menu-item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--chip-color, var(--accent)); flex: none; }
+.status-menu-check { margin-left: auto; font-weight: 800; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .status-idea { background: #2c2445; color: #b9a6ff; } }
 [data-theme="rose-dark"] .status-idea { background: #2c2445; color: #b9a6ff; }
 
