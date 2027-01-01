@@ -20,7 +20,7 @@ test("the original tabs are back: Upcoming, Calendar, Ideas & drafts, Posted", (
   assert.match(app, /function renderIdeas\(view\)/);
   // Upcoming is one flat list with the date on each card — no per-date category headings.
   const upcomingFn = app.slice(app.indexOf("function renderUpcoming"), app.indexOf("function renderIdeas"));
-  assert.match(upcomingFn, /cardHTML\(p, \{ showDate: true \}\)/);
+  assert.match(upcomingFn, /cardsGroupedByStatus\(scheduled, \{ showDate: true \}\)/);
   assert.doesNotMatch(upcomingFn, /day-head|dayGroupsHTML|groupByDay/);
 });
 
@@ -121,6 +121,16 @@ test("ready captions are marked at a glance on the calendar", () => {
   assert.match(css, /\.cal-ready-sparkle \{ position: absolute; top: 1px; right: 2px; width: 16px; height: 16px; color: #d99a26;/);
   assert.doesNotMatch(css, /\.cal-item\.ready \{ background: color-mix/);
   assert.doesNotMatch(css, /padding-left: 11px/);
+});
+
+test("posts filter and group by status, not content type", () => {
+  assert.match(app, /p\.status !== state\.statusFilter/);
+  assert.match(app, /All statuses/);
+  assert.doesNotMatch(app, /All types/);
+  assert.doesNotMatch(app, /state\.typeFilter/);
+  assert.match(app, /function cardsGroupedByStatus/);
+  assert.match(html, /id="status-filter"[^>]*aria-label="Filter by status"/);
+  assert.match(css, /\.status-group \{/);
 });
 
 test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {
