@@ -57,6 +57,7 @@ test("Memoir copies the boards exactly: sage envelope + window, script wordmark,
   assert.match(css, /\[data-theme="memoir"\] \.cal-ready-sparkle \{ color: #b76a84; \}/);
   // Idea filter pill follows Memoir's pink family instead of the violet status color.
   assert.match(css, /\[data-theme="memoir"\] \.chip\[data-status="idea"\] \{ --chip-color: #a15c76 !important; \}/);
+  assert.match(css, /\[data-theme="memoir"\] \.status-menu-item\[data-status-value="idea"\] \.dot \{ background: #a15c76; \}/);
   // Editor letter head carries the board's salutation.
   assert.match(html, /<span>To Her,<\/span>/);
   assert.match(html, /<small>DEAR HER — EVERY CAPTION, A CHAPTER<\/small>/);
