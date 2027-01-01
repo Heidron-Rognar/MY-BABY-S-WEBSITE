@@ -210,6 +210,8 @@
   background: var(--pink); color: #2e2c28; font-weight: 700;
 }
 [data-theme="memoir"] .cal-ready-sparkle { color: #b76a84; }
+/* The Idea filter pill wears deeper Memoir pink instead of violet. */
+[data-theme="memoir"] .chip[data-status="idea"] { --chip-color: #a15c76 !important; }
 [data-theme="memoir"] .empty-state .big {
   font-size: 0; width: 64px; height: 50px; margin: 0 auto 10px;
   background: url('/memoir-penguins.png') center / contain no-repeat;

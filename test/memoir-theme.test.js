@@ -55,6 +55,8 @@ test("Memoir copies the boards exactly: sage envelope + window, script wordmark,
   assert.doesNotMatch(css, /memoir-swirls/);
   // Ready sparkle wears a deeper shade of the Memoir pink — never gold.
   assert.match(css, /\[data-theme="memoir"\] \.cal-ready-sparkle \{ color: #b76a84; \}/);
+  // Idea filter pill follows Memoir's pink family instead of the violet status color.
+  assert.match(css, /\[data-theme="memoir"\] \.chip\[data-status="idea"\] \{ --chip-color: #a15c76 !important; \}/);
   // Editor letter head carries the board's salutation.
   assert.match(html, /<span>To Her,<\/span>/);
   assert.match(html, /<small>DEAR HER — EVERY CAPTION, A CHAPTER<\/small>/);
