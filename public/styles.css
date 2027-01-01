@@ -188,6 +188,9 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .day-head.overdue h3 { color: var(--danger); }
 
 .cards { display: grid; gap: 10px; }
+.status-group { margin: 20px 4px 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.status-group:first-child { margin-top: 4px; }
+.status-group-count { opacity: 0.75; font-weight: 600; }
 .card {
   position: relative; display: grid; grid-template-columns: 4px 1fr; gap: 0;
   background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; cursor: pointer;

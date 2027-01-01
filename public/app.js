@@ -117,6 +117,8 @@ if (document.documentElement.dataset.theme && !THEMES.some((t) => t.id === docum
 }
 applyThemeChrome();
 const STATUS_LABELS = { idea: "Idea", draft: "Draft", ready: "Ready", posted: "Posted" };
+const STATUS_FILTER_ORDER = ["ready", "draft", "idea", "posted"];
+const STATUS_FILTER_COLORS = { ready: "var(--ok)", draft: "var(--warn)", idea: "#6a4fd1", posted: "var(--muted)" };
 // Captions are posted to TikTok only, so the editor warns against TikTok's character limit.
 const TIKTOK_CHAR_LIMIT = 4000;
 const REMINDER_CHOICES = [
@@ -193,7 +195,7 @@ const state = {
   settings: null,
   view: "upcoming",
   search: "",
-  typeFilter: null,
+  statusFilter: null,
   calMonth: startOfMonth(new Date()),
   calSelected: null,
   calSideBySide: readCalendarSideBySide(),
@@ -338,7 +340,7 @@ function captionStats(text) {
 }
 
 function matchesSearch(p) {
-  if (state.typeFilter && p.content_type !== state.typeFilter) return false;
+  if (state.statusFilter && p.status !== state.statusFilter) return false;
   const q = state.search.trim().toLowerCase();
   if (!q) return true;
   return [p.title, p.caption, p.notes, p.content_type, ...(p.platforms || []), STATUS_LABELS[p.status]]
@@ -464,7 +466,7 @@ function render() {
   $("#settings-link").classList.toggle("active", state.view === "settings");
   if (state.view !== "posted") state.selected.clear();
   $("#fab").hidden = state.view === "settings" || state.selected.size > 0;
-  renderTypeFilter();
+  renderStatusFilter();
   const view = $("#view");
   if (state.view === "settings") return renderSettings(view);
   if (state.view === "calendar") return renderCalendar(view);
@@ -484,33 +486,40 @@ function updateCounts() {
   rareStamp?.refresh();
 }
 
-function renderTypeFilter() {
-  const row = $("#type-filter");
+function renderStatusFilter() {
+  const row = $("#status-filter");
   if (state.view === "settings") {
     row.innerHTML = "";
     return;
   }
   const inArchive = state.view === "posted" && state.postedTab === "archived";
-  const used = new Set(state.posts.filter((p) => !p.archived_at || inArchive).map((p) => p.content_type).filter(Boolean));
-  const types = [...(state.settings?.content_types || []).filter((t) => used.has(t)), ...[...used].filter((t) => !(state.settings?.content_types || []).includes(t))];
-  if (types.length < 2 && !state.typeFilter) {
+  const pool = state.posts.filter((p) => {
+    if (p.archived_at && !inArchive) return false;
+    if (state.view === "posted") return p.status === "posted";
+    if (state.view === "calendar") return true;
+    return p.status !== "posted";
+  });
+  const used = new Set(pool.map((p) => p.status));
+  if (state.statusFilter && !used.has(state.statusFilter)) state.statusFilter = null;
+  const statuses = STATUS_FILTER_ORDER.filter((s) => used.has(s));
+  if (statuses.length < 2 && !state.statusFilter) {
     row.innerHTML = "";
     return;
   }
   row.innerHTML =
-    `<button class="chip" aria-pressed="${!state.typeFilter}" data-type="">All types</button>` +
-    types
+    `<button class="chip" aria-pressed="${!state.statusFilter}" data-status="">All statuses</button>` +
+    statuses
       .map(
-        (t) =>
-          `<button class="chip" style="--chip-color:${typeColor(t)}" aria-pressed="${state.typeFilter === t}" data-type="${esc(t)}"><span class="dot"></span>${esc(t)}</button>`
+        (s) =>
+          `<button class="chip" style="--chip-color:${STATUS_FILTER_COLORS[s]}" aria-pressed="${state.statusFilter === s}" data-status="${s}"><span class="dot"></span>${STATUS_LABELS[s]}</button>`
       )
       .join("");
 }
 
-$("#type-filter").addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-type]");
+$("#status-filter").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-status]");
   if (!btn) return;
-  state.typeFilter = btn.dataset.type || null;
+  state.statusFilter = btn.dataset.status || null;
   render();
 });
 
@@ -604,17 +613,29 @@ function emptyHTML(emoji, title, text, withButton = true) {
   ${withButton ? `<button class="btn btn-primary" data-act="new">+ New caption</button>` : ""}</div>`;
 }
 
+/** Cards grouped under status headings (Ready first) when posts span statuses; a flat list otherwise. */
+function cardsGroupedByStatus(posts, opts = {}) {
+  const present = STATUS_FILTER_ORDER.filter((s) => posts.some((p) => p.status === s));
+  if (present.length < 2) return `<div class="cards">${posts.map((p) => cardHTML(p, opts)).join("")}</div>`;
+  return present
+    .map((s) => {
+      const group = posts.filter((p) => p.status === s);
+      return `<h3 class="status-group">${STATUS_LABELS[s]} <span class="status-group-count">· ${group.length}</span></h3><div class="cards">${group.map((p) => cardHTML(p, opts)).join("")}</div>`;
+    })
+    .join("");
+}
+
 function renderUpcoming(view) {
   const scheduled = state.posts
     .filter((p) => p.scheduled_at && p.status !== "posted" && matchesSearch(p))
     .sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
   if (!scheduled.length) {
-    view.innerHTML = state.search || state.typeFilter
+    view.innerHTML = state.search || state.statusFilter
       ? emptyHTML("🔍", "No matches", "Try a different search or filter.", false)
       : emptyHTML("🗓️", "Nothing scheduled yet", "Write a caption, pick a date and I'll remind you on Telegram.");
     return;
   }
-  view.innerHTML = `<div class="cards">${scheduled.map((p) => cardHTML(p, { showDate: true })).join("")}</div>`;
+  view.innerHTML = cardsGroupedByStatus(scheduled, { showDate: true });
 }
 
 function renderIdeas(view) {
@@ -622,13 +643,13 @@ function renderIdeas(view) {
     .filter((p) => !p.scheduled_at && p.status !== "posted" && matchesSearch(p))
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
   if (!posts.length) {
-    view.innerHTML = state.search || state.typeFilter
+    view.innerHTML = state.search || state.statusFilter
       ? emptyHTML("🔍", "No matches", "Try a different search or filter.", false)
       : emptyHTML("💡", "No ideas parked here", "Captions without a date land here — perfect for random thoughts you'll schedule later.");
     return;
   }
   view.innerHTML = `<p class="muted small" style="margin:0 4px 12px">Captions without a posting date. Drag one onto a day in the Calendar tab, or open it and pick a date to schedule it.</p>
-    <div class="cards">${posts.map((p) => cardHTML(p)).join("")}</div>`;
+    ${cardsGroupedByStatus(posts)}`;
 }
 
 function renderPosted(view) {
@@ -662,7 +683,7 @@ function renderPosted(view) {
   let body;
   if (!posts.length) {
     body =
-      state.search || state.typeFilter
+      state.search || state.statusFilter
         ? emptyHTML("🔍", "No matches", "Try a different search or filter.", false)
         : archivedTab
           ? emptyHTML("🗄️", "Archive is empty", "Archived posts are kept here, out of the way. Nothing is ever deleted by archiving.", false)
@@ -673,7 +694,7 @@ function renderPosted(view) {
         ? "Archived posts are hidden from Posted and the calendar. Tick some to restore or permanently delete them."
         : "Tick posts to archive or delete just those, or use “Archive all”. Archived posts are kept; deleted ones are gone for good."
     }</p>
-    <div class="cards">${posts.map((p) => cardHTML(p, { showDate: true, selectable: true })).join("")}</div>`;
+    ${cardsGroupedByStatus(posts, { showDate: true, selectable: true })}`;
   }
   view.innerHTML = toolbar + body + `<div class="bulk-bar" id="bulk-bar" hidden></div>`;
   updateSelectionUI();
@@ -2304,7 +2325,7 @@ function bindSettings() {
     setTheme(card.dataset.themeId);
     $$("#theme-grid [data-theme-id]").forEach((c) => c.setAttribute("aria-checked", String(c.dataset.themeId === currentTheme())));
     renderTagEditors(); // content-type colors follow the theme
-    renderTypeFilter();
+    renderStatusFilter();
     toast(`Theme: ${THEMES.find((t) => t.id === currentTheme()).name}`);
   });
 
