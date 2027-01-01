@@ -97,7 +97,7 @@ test("Title + type chips show the content type as its own row, and it is the def
   assert.match(app, /return \["title", "type", "both"\]\.includes\(v\) \? v : "both";/);
   assert.match(app, /typeRow = `<span class="cal-item-type">/);
   assert.match(app, /class="cal-item-main"/);
-  assert.match(app, /\$\{typeRow\}<\/span>/);
+  assert.match(app, /\$\{typeRow\}\$\{p\.status === "ready"/);
   assert.match(css, /\.cal-item-type \{ display: block;/);
   assert.match(css, /\.cal-item-type::before \{/);
   assert.match(css, /\.cal-item-main \{ display: block;/);
@@ -116,11 +116,11 @@ test("calendar header controls share one uniform height in every theme", () => {
 test("ready captions are marked at a glance on the calendar", () => {
   assert.match(app, /p\.status === "ready" \? " ready" : ""/);
   assert.match(app, /"Ready to post · drag to another day to reschedule"/);
-  assert.doesNotMatch(app, /cal-ready-sparkle/);
-  assert.match(css, /\.cal-item\.ready \{ background: color-mix\(in srgb, var\(--type-color\) 40%, transparent\); box-shadow: inset 0 0 0 999px rgba\(46, 44, 40, 0\.16\); \}/);
-  assert.doesNotMatch(css, /\.cal-item\.ready::/);
+  assert.match(app, /cal-ready-sparkle/);
+  assert.match(css, /\.cal-item\.ready \{ position: relative; padding-right: 20px; \}/);
+  assert.match(css, /\.cal-ready-sparkle \{ position: absolute; top: 1px; right: 2px; width: 16px; height: 16px; color: #d99a26;/);
+  assert.doesNotMatch(css, /\.cal-item\.ready \{ background: color-mix/);
   assert.doesNotMatch(css, /padding-left: 11px/);
-  assert.doesNotMatch(css, /cal-ready-sparkle/);
 });
 
 test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {

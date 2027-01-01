@@ -845,7 +845,7 @@ function renderCalendar(view) {
         const hint = `${typeName || "Caption"}${p.title ? ` — ${p.title}` : ""} · ${p.status === "posted" ? "Posted caption" : p.status === "ready" ? "Ready to post · drag to another day to reschedule" : "drag to another day to reschedule"}`;
         return `<span class="cal-item ${p.status === "posted" ? "posted" : ""}${p.status === "ready" ? " ready" : ""}" style="--type-color:${typeColor(p.content_type)}" data-id="${p.id}" draggable="${p.status !== "posted" && !calendarStamps.isArranging()}" title="${esc(hint)}"><span class="cal-item-main">${esc(
           fmtTime(new Date(p.scheduled_at)).replace(/\s?([AP])M/i, (_, a) => a.toLowerCase())
-        )} ${esc(label)}</span>${typeRow}</span>`;
+        )} ${esc(label)}</span>${typeRow}${p.status === "ready" ? '<span class="cal-ready-sparkle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg></span>' : ""}</span>`;
       })
       .join("");
     const more = posts.length > 3 ? `<span class="cal-more">+${posts.length - 3} more</span>` : "";
