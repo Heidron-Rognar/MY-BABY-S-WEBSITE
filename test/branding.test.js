@@ -44,9 +44,13 @@ test("custom overrides are opt-in, suppress theme ornaments, and keep images wit
   assert.match(html, /The login screen and app icon stay unchanged/);
 });
 
-test("the app icon is the cream-and-sage S monogram, not the old gradient notebook", () => {
-  const icon = readFileSync(new URL("../public/icon.svg", import.meta.url), "utf8");
-  assert.match(icon, /#f7f3ea/);
-  assert.match(icon, /stroke="#4a4d42"/);
-  assert.doesNotMatch(icon, /e2557c|f08a5d/);
+test("the app icon is the vintage D monogram in pale cream", () => {
+  const icon = readFileSync(new URL("../public/icon.png", import.meta.url));
+  assert.ok(icon.length > 1000, "icon.png exists and is a real image");
+  const page = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  assert.match(page, /rel="icon" href="\/icon\.png" type="image\/png"/);
+  assert.doesNotMatch(page, /icon\.svg/);
+  const manifest = readFileSync(new URL("../public/manifest.webmanifest", import.meta.url), "utf8");
+  assert.match(manifest, /"src": "\/icon\.png", "sizes": "512x512"/);
+  assert.match(manifest, /"theme_color": "#edeae4"/);
 });
