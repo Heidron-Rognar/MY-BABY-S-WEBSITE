@@ -368,7 +368,14 @@ async function boot() {
     const me = await api("/api/me");
     state.settings = me.settings;
   } catch (err) {
-    if (!$("#login").hidden) return;
+    if (!$("#login").hidden) {
+      // A post-login boot only lands here when /api/me still rejects us — the
+      // session cookie did not stick (e.g. the site is framed cross-site).
+      // Say so instead of silently staying on the login screen.
+      $("#login-error").textContent =
+        "Your password was accepted, but the session did not stick. Please try again — and open the site in a regular browser tab, not inside a preview frame.";
+      return;
+    }
     $("#login").hidden = false;
     if (!/log in/i.test(err.message)) $("#login-error").textContent = err.message;
     return;
@@ -488,6 +495,7 @@ function updateCounts() {
 
 function renderStatusFilter() {
   const row = $("#status-filter");
+  if (!row) return;
   if (state.view === "settings") {
     row.innerHTML = "";
     return;
@@ -516,7 +524,7 @@ function renderStatusFilter() {
       .join("");
 }
 
-$("#status-filter").addEventListener("click", (e) => {
+$("#status-filter")?.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-status]");
   if (!btn) return;
   state.statusFilter = btn.dataset.status || null;
