@@ -43,3 +43,10 @@ test("custom overrides are opt-in, suppress theme ornaments, and keep images wit
   assert.match(html, /Use original theme icon/);
   assert.match(html, /The login screen and app icon stay unchanged/);
 });
+
+test("the app icon is the cream-and-sage S monogram, not the old gradient notebook", () => {
+  const icon = readFileSync(new URL("../public/icon.svg", import.meta.url), "utf8");
+  assert.match(icon, /#f7f3ea/);
+  assert.match(icon, /stroke="#4a4d42"/);
+  assert.doesNotMatch(icon, /e2557c|f08a5d/);
+});
