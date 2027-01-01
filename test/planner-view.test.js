@@ -140,6 +140,16 @@ test("posts filter and group by status, not content type", () => {
   assert.match(css, /\.status-group \{/);
 });
 
+test("the status badge on a card is a picker that saves without opening the editor", () => {
+  assert.match(app, /class="status status-\$\{p\.status\} card-status-select"/);
+  assert.match(app, /data-status-select/);
+  assert.match(app, /\$\("#view"\)\.addEventListener\("change"/);
+  assert.match(app, /body: \{ status: next \}/);
+  assert.match(app, /closest\("\[data-status-select\]"\)\) return;/);
+  assert.doesNotMatch(app, /<span class="status status-\$\{p\.status\}">/);
+  assert.match(css, /\.card-status-select \{/);
+});
+
 test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {
   const iso = scheduleOnLocalDay("2027-01-27");
   const d = new Date(iso);

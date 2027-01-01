@@ -589,7 +589,7 @@ function cardHTML(p, { showDate = false, selectable = false, draggable = false }
         ${when ? `<span class="card-time">${esc(when)}</span>` : ""}
         ${d && p.status !== "posted" ? `<span class="muted small" ${overdue ? 'style="color:var(--danger)"' : ""}>${esc(relativeFromNow(d))}</span>` : ""}
         <span class="spacer" style="flex:1"></span>
-        <span class="status status-${p.status}">${STATUS_LABELS[p.status]}</span>
+        <select class="status status-${p.status} card-status-select" data-status-select draggable="false" aria-label="Change status (currently ${STATUS_LABELS[p.status]})" title="Change status">${Object.entries(STATUS_LABELS).map(([k, label]) => `<option value="${k}"${k === p.status ? " selected" : ""}>${label}</option>`).join("")}</select>
       </div>
       <div class="card-content">
         <div class="card-text">
@@ -1061,6 +1061,7 @@ calendarView.addEventListener("drop", (event) => {
 /* ---------- global click handling for views ---------- */
 
 $("#view").addEventListener("click", async (e) => {
+  if (e.target.closest("[data-status-select]")) return; // the status picker handles itself — don't also open the caption
   if (e.target.closest("a")) return; // a notes link opens in its own tab — don't also open the caption
   if (calendarStamps.isArranging() && e.target.closest(".cal-cell")) return;
   const act = e.target.closest("[data-act]");
@@ -1107,6 +1108,30 @@ $("#view").addEventListener("click", async (e) => {
     }
     const post = state.posts.find((p) => p.id === Number(card.dataset.id));
     if (post) openEditor(post);
+  }
+});
+
+/* Status pill on each card is a picker: choosing saves right away, no editor needed. */
+$("#view").addEventListener("change", async (e) => {
+  const pick = e.target.closest("[data-status-select]");
+  if (!pick) return;
+  const card = pick.closest(".card");
+  const post = card ? state.posts.find((p) => p.id === Number(card.dataset.id)) : null;
+  if (!post || pick.value === post.status) return;
+  const next = pick.value;
+  pick.disabled = true;
+  try {
+    if (next === "posted") return markPosted(post, pick);
+    const previous = post.status;
+    const { post: updated } = await api(`/api/posts/${post.id}`, { method: "PATCH", body: { status: next } });
+    upsertLocal(updated);
+    render();
+    toast(previous === "posted" ? "Moved back — not posted" : `Status changed to ${STATUS_LABELS[next]}`);
+  } catch (err) {
+    toast(err.message, "error");
+    render();
+  } finally {
+    pick.disabled = false;
   }
 });
 
