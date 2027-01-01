@@ -116,8 +116,9 @@ test("calendar header controls share one uniform height in every theme", () => {
 test("ready captions are marked at a glance on the calendar", () => {
   assert.match(app, /p\.status === "ready" \? " ready" : ""/);
   assert.match(app, /"Ready to post · drag to another day to reschedule"/);
-  assert.match(css, /\.cal-item\.ready \{ background: color-mix\(in srgb, var\(--type-color\) 32%, transparent\); outline: 1\.5px dotted var\(--accent\); outline-offset: -1\.5px; \}/);
-  assert.doesNotMatch(css, /\.cal-item\.ready::after/);
+  assert.match(app, /cal-ready-sparkle/);
+  assert.match(css, /\.cal-ready-sparkle \{ display: inline-block;/);
+  assert.doesNotMatch(css, /\.cal-item\.ready \{/);
 });
 
 test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {
