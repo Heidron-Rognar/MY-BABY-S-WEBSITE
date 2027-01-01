@@ -118,7 +118,8 @@ test("ready captions are marked at a glance on the calendar", () => {
   assert.match(app, /"Ready to post · drag to another day to reschedule"/);
   assert.match(app, /cal-ready-sparkle/);
   assert.match(css, /\.cal-item\.ready \{ position: relative; padding-right: 20px; \}/);
-  assert.match(css, /\.cal-ready-sparkle \{ position: absolute; top: 1px; right: 2px; width: 16px; height: 16px; color: #d99a26;/);
+  assert.match(css, /\.cal-ready-sparkle \{ position: absolute; top: 1px; right: 2px; width: 16px; height: 16px; color: color-mix\(in srgb, var\(--type-color\) 60%, var\(--text\)\);/);
+  assert.doesNotMatch(css, /\.cal-ready-sparkle \{[^}]*#d99a26/);
   assert.doesNotMatch(css, /\.cal-item\.ready \{ background: color-mix/);
   assert.doesNotMatch(css, /padding-left: 11px/);
 });

@@ -53,6 +53,8 @@ test("Memoir copies the boards exactly: sage envelope + window, script wordmark,
   assert.match(css, /\.topbar > \* \{ position: relative; z-index: 1; \}/);
   // Plain paper: no swirl/scribble textures anywhere.
   assert.doesNotMatch(css, /memoir-swirls/);
+  // Ready sparkle wears a deeper shade of the Memoir pink — never gold.
+  assert.match(css, /\[data-theme="memoir"\] \.cal-ready-sparkle \{ color: #b76a84; \}/);
   // Editor letter head carries the board's salutation.
   assert.match(html, /<span>To Her,<\/span>/);
   assert.match(html, /<small>DEAR HER — EVERY CAPTION, A CHAPTER<\/small>/);

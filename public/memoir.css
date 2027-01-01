@@ -209,6 +209,7 @@
   border-radius: 2px; border-color: #c9aeb8;
   background: var(--pink); color: #2e2c28; font-weight: 700;
 }
+[data-theme="memoir"] .cal-ready-sparkle { color: #b76a84; }
 [data-theme="memoir"] .empty-state .big {
   font-size: 0; width: 64px; height: 50px; margin: 0 auto 10px;
   background: url('/memoir-penguins.png') center / contain no-repeat;
