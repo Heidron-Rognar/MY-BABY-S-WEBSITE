@@ -842,8 +842,8 @@ function renderCalendar(view) {
           label = titleText;
           typeRow = `<span class="cal-item-type">${esc(typeName)}</span>`;
         }
-        const hint = `${typeName || "Caption"}${p.title ? ` — ${p.title}` : ""} · ${p.status === "posted" ? "Posted caption" : "drag to another day to reschedule"}`;
-        return `<span class="cal-item ${p.status === "posted" ? "posted" : ""}" style="--type-color:${typeColor(p.content_type)}" data-id="${p.id}" draggable="${p.status !== "posted" && !calendarStamps.isArranging()}" title="${esc(hint)}"><span class="cal-item-main">${esc(
+        const hint = `${typeName || "Caption"}${p.title ? ` — ${p.title}` : ""} · ${p.status === "posted" ? "Posted caption" : p.status === "ready" ? "Ready to post · drag to another day to reschedule" : "drag to another day to reschedule"}`;
+        return `<span class="cal-item ${p.status === "posted" ? "posted" : ""}${p.status === "ready" ? " ready" : ""}" style="--type-color:${typeColor(p.content_type)}" data-id="${p.id}" draggable="${p.status !== "posted" && !calendarStamps.isArranging()}" title="${esc(hint)}"><span class="cal-item-main">${esc(
           fmtTime(new Date(p.scheduled_at)).replace(/\s?([AP])M/i, (_, a) => a.toLowerCase())
         )} ${esc(label)}</span>${typeRow}</span>`;
       })

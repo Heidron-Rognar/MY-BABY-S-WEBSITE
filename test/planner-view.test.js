@@ -113,6 +113,14 @@ test("calendar header controls share one uniform height in every theme", () => {
   assert.match(css, /\.cal-head button\.icon-btn \{ width: 36px; \}/);
 });
 
+test("ready captions are marked at a glance on the calendar", () => {
+  assert.match(app, /p\.status === "ready" \? " ready" : ""/);
+  assert.match(app, /"Ready to post · drag to another day to reschedule"/);
+  assert.match(css, /\.cal-item\.ready \{ box-shadow: inset 0 0 0 1\.5px var\(--accent\); \}/);
+  assert.match(css, /\.cal-item\.ready::after \{ content: "✓";/);
+  assert.match(css, /\.cal-item\.ready \.cal-item-main \{ padding-right: 14px; \}/);
+});
+
 test("scheduleOnLocalDay gives a draft the default 8:00 AM local posting time", () => {
   const iso = scheduleOnLocalDay("2027-01-27");
   const d = new Date(iso);
