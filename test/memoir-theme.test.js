@@ -48,9 +48,8 @@ test("Memoir copies the boards exactly: sage envelope + window, script wordmark,
   assert.match(css, /\.topbar \{[^}]*overflow: hidden;[^}]*background: linear-gradient\(180deg, #e9ebe0, #dde0d2\)/);
   assert.match(css, /\.topbar::after \{[^}]*top: -34px; right: -10px;[^}]*width: 330px; height: 189px;[^}]*url\('\/memoir-envelope\.svg'\)/);
   assert.match(css, /\.topbar > \* \{ position: relative; z-index: 1; \}/);
-  // Embossed calligraphy paper textures the page and the cards.
-  assert.match(css, /url\('\/memoir-swirls\.svg'\) top right \/ 480px auto repeat/);
-  assert.match(css, /\.card \{[^}]*url\('\/memoir-swirls\.svg'\) top right \/ 300px auto no-repeat/);
+  // Plain paper: no swirl/scribble textures anywhere.
+  assert.doesNotMatch(css, /memoir-swirls/);
   // Editor letter head carries the board's salutation.
   assert.match(html, /<span>To Her,<\/span>/);
   assert.match(html, /<small>DEAR HER — EVERY CAPTION, A CHAPTER<\/small>/);
@@ -66,7 +65,7 @@ test("Memoir decorations are hidden elsewhere, local, static, and every override
     }
   }
   assert.doesNotMatch(css, /animation\s*:|https?:/, "Memoir scenery is static and local");
-  for (const asset of ["memoir-envelope.svg", "memoir-swirls.svg"]) {
+  for (const asset of ["memoir-envelope.svg"]) {
     assert.ok(existsSync(new URL(`../public/${asset}`, import.meta.url)), `${asset} exists`);
     const svg = readFileSync(new URL(`../public/${asset}`, import.meta.url), "utf8");
     assert.match(svg, /<svg /);

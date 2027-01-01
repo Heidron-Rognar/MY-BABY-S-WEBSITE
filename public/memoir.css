@@ -44,11 +44,7 @@
 }
 
 [data-theme="memoir"] body {
-  /* The embossed calligraphy paper, spread quietly over the whole page. */
-  background:
-    url('/memoir-swirls.svg') top right / 480px auto repeat,
-    #f4f2ec;
-  background-attachment: fixed;
+  background: #f4f2ec;
   font-size: 15.5px;
 }
 [data-theme="memoir"] ::selection { background: var(--pink); color: #2e2c28; }
@@ -154,7 +150,7 @@
 [data-theme="memoir"] .cards { gap: 14px; }
 [data-theme="memoir"] .card {
   border: 1px solid #d9d5c9; border-radius: 3px;
-  background: url('/memoir-swirls.svg') top right / 300px auto no-repeat, var(--surface);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 [data-theme="memoir"] .card:hover { transform: translateY(-2px); box-shadow: 0 16px 34px #2e2c2424; }
@@ -222,7 +218,7 @@
 [data-theme="memoir"] .daily-inspiration {
   --daily-ink: #2e2c28; --daily-muted: #6d6a5f;
   border: 1px solid #d9d5c9; border-radius: 4px;
-  background: url('/memoir-swirls.svg') top left / 340px auto no-repeat, var(--surface);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 [data-theme="memoir"] .daily-inspiration h2 { font-size: 27px; line-height: 1.25; }
